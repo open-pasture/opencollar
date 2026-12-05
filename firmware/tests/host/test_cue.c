@@ -1,4 +1,5 @@
 /* Cue policy: the V0 tests (unchanged), kinds, holes, episodes, track mode */
+#include "json.h"
 #include "v0_fixtures.h"
 
 /* ---- V0 tests, as they were in test_main.c ---- */
@@ -530,6 +531,147 @@ static void test_escape_cycle_window_resets(void)
 	CHECK(!c.enforcement_off);
 }
 
+static enum geofence_state state_of(const char *s, const char *name, size_t step_i)
+{
+	if (strcmp(s, "unknown") == 0) {
+		return GEOFENCE_UNKNOWN;
+	}
+	if (strcmp(s, "inside") == 0) {
+		return GEOFENCE_INSIDE;
+	}
+	if (strcmp(s, "warning") == 0) {
+		return GEOFENCE_WARNING;
+	}
+	if (strcmp(s, "outside") == 0) {
+		return GEOFENCE_OUTSIDE;
+	}
+	CHECK_CASE(false, name, "step %zu: unknown state '%s'", step_i, s);
+	return GEOFENCE_UNKNOWN;
+}
+
+static void run_vector_case(const struct cue_config *cfg, const struct jval *k)
+{
+	struct cue c;
+	const char *name = jstr(k, "name");
+	double warn_m = jnum(k, "warn_m");
+	const struct jval *steps = jget(k, "steps");
+	const struct jval *expect = jget(k, "expect");
+
+	CHECK_CASE(steps->n == expect->n, name, "steps (%zu) != expect (%zu)", steps->n, expect->n);
+	cue_init(&c, cfg);
+
+	for (size_t i = 0; i < steps->n; i++) {
+		const struct jval *st = &steps->items[i];
+		const struct jval *ex = &expect->items[i];
+		const char *op = jstr(st, "op");
+		struct cue_command cmd = {0};
+
+		if (strcmp(op, "fix") == 0) {
+			struct geofence_result r = {
+				.state = state_of(jstr(st, "state"), name, i),
+				.margin_m = jnum(st, "margin_m"),
+				.nearest_ring = (int)jnum(st, "ring"),
+			};
+
+			cmd = cue_update(&c, &r, warn_m, (int64_t)jnum(st, "t_ms"));
+		} else if (strcmp(op, "rearm") == 0) {
+			cue_rearm_at(&c, (int64_t)jnum(st, "t_ms"));
+		} else if (strcmp(op, "clear_shutoff") == 0) {
+			cue_clear_shutoff_at(&c, (int64_t)jnum(st, "t_ms"));
+		} else if (strcmp(op, "mode") == 0) {
+			const char *m = jstr(st, "mode");
+
+			if (strcmp(m, "audio") == 0) {
+				cue_set_mode(&c, CUE_MODE_AUDIO);
+			} else if (strcmp(m, "track") == 0) {
+				cue_set_mode(&c, CUE_MODE_TRACK);
+			} else {
+				CHECK_CASE(false, name, "step %zu: unknown mode '%s'", i, m);
+			}
+		} else {
+			CHECK_CASE(false, name, "step %zu: unknown op '%s'", i, op);
+		}
+
+		const struct jval *want_cue = jget(ex, "cue");
+
+		if (want_cue->t == J_NULL) {
+			CHECK_CASE(!cmd.active, name, "step %zu: expected no cue, got %s level %u",
+				   i, cue_kind_str(cmd.kind), (unsigned)cmd.volume);
+		} else {
+			CHECK_CASE(cmd.active, name, "step %zu: expected cue %s level %u, got none",
+				   i, jstr(want_cue, "kind"), (unsigned)jnum(want_cue, "level"));
+			if (cmd.active) {
+				CHECK_CASE(strcmp(cue_kind_str(cmd.kind),
+						  jstr(want_cue, "kind")) == 0,
+					   name, "step %zu: kind '%s', want '%s'", i,
+					   cue_kind_str(cmd.kind), jstr(want_cue, "kind"));
+				CHECK_CASE(cmd.volume == (uint8_t)jnum(want_cue, "level"), name,
+					   "step %zu: level %u, want %u", i, (unsigned)cmd.volume,
+					   (unsigned)jnum(want_cue, "level"));
+			}
+		}
+
+		bool want_armed = jbool(ex, "armed");
+
+		CHECK_CASE(c.armed == want_armed, name, "step %zu: armed %d, want %d", i,
+			   (int)c.armed, (int)want_armed);
+
+		const struct jval *want_eps = jget(ex, "episodes");
+		struct episode got_eps[CUE_EPISODES_MAX];
+		size_t n_eps = 0;
+
+		while (n_eps < CUE_EPISODES_MAX && cue_take_episode(&c, &got_eps[n_eps])) {
+			n_eps++;
+		}
+		CHECK_CASE(n_eps == want_eps->n, name, "step %zu: %zu episodes, want %zu", i,
+			   n_eps, want_eps->n);
+		for (size_t e = 0; e < n_eps && e < want_eps->n; e++) {
+			const struct jval *we = &want_eps->items[e];
+			const struct episode *ge = &got_eps[e];
+
+			CHECK_CASE(ge->start == (int64_t)jnum(we, "start_ms"), name,
+				   "step %zu ep %zu: start %lld", i, e, (long long)ge->start);
+			CHECK_CASE(ge->end == (int64_t)jnum(we, "end_ms"), name,
+				   "step %zu ep %zu: end %lld", i, e, (long long)ge->end);
+			CHECK_CASE(ge->ring == (int)jnum(we, "ring"), name,
+				   "step %zu ep %zu: ring %d", i, e, ge->ring);
+			CHECK_CASE(ge->cues == (uint32_t)jnum(we, "cues"), name,
+				   "step %zu ep %zu: cues %u", i, e, (unsigned)ge->cues);
+			CHECK_CASE(ge->max_level == (uint8_t)jnum(we, "max_level"), name,
+				   "step %zu ep %zu: max_level %u", i, e, (unsigned)ge->max_level);
+			CHECK_CASE(fabs(ge->min_margin_m - jnum(we, "min_margin_m")) <= 1e-9, name,
+				   "step %zu ep %zu: min_margin_m %g", i, e, ge->min_margin_m);
+			CHECK_CASE(strcmp(episode_outcome_str(ge->outcome),
+					  jstr(we, "outcome")) == 0,
+				   name, "step %zu ep %zu: outcome '%s'", i, e,
+				   episode_outcome_str(ge->outcome));
+		}
+	}
+}
+
+static void test_vectors(void)
+{
+	struct jval *f = json_load(VECTORS "/cue.json");
+	const struct jval *jc = jget(f, "config");
+	const struct jval *cases = jget(f, "cases");
+	struct cue_config cfg = {
+		.warn_freq_hz = (uint16_t)jnum(jc, "warn_freq_hz"),
+		.outside_freq_hz = (uint16_t)jnum(jc, "outside_freq_hz"),
+		.beep_ms = (uint16_t)jnum(jc, "beep_ms"),
+		.max_active_ms = (uint32_t)jnum(jc, "max_active_ms"),
+		.rest_ms = (uint32_t)jnum(jc, "rest_ms"),
+		.outside_max_ms = (uint32_t)jnum(jc, "outside_max_ms"),
+		.max_outside_cues = (uint8_t)jnum(jc, "max_outside_cues"),
+		.escape_cycle_limit = (uint8_t)jnum(jc, "escape_cycle_limit"),
+		.escape_cycle_window_ms = (uint32_t)jnum(jc, "escape_cycle_window_ms"),
+	};
+
+	for (size_t i = 0; i < cases->n; i++) {
+		run_vector_case(&cfg, &cases->items[i]);
+	}
+	printf("%s: %zu cases\n", VECTORS "/cue.json", cases->n);
+}
+
 int main(void)
 {
 	test_cue_volume_ramps();
@@ -550,5 +692,6 @@ int main(void)
 	test_auto_shutoff_after_repeated_escapes();
 	test_boundary_does_not_reset_escape_counters();
 	test_escape_cycle_window_resets();
+	test_vectors();
 	return test_done("cue");
 }
