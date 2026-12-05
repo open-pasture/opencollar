@@ -1,6 +1,19 @@
 # Agents
 
-Project skills live in `.claude/skills/`. Read `.claude/skills/cody-mode/SKILL.md` before any work; it lists this repo's gates.
+Project skills live in `.claude/skills/`. Read `.claude/skills/cody-mode/SKILL.md` before any work.
+
+## Gates
+
+CI (`.github/workflows/ci.yml`) runs these. Run them before you push. This is the only gate list: `scripts/check-gate-list.py` fails when CI runs a repo tool this section doesn't name, so add a new CI step here in the same change.
+
+- `make -C firmware/tests/host`
+- `scripts/check-no-wall-clock.sh`
+- `scripts/check-vectors.sh origin/main`
+- `python3 -I protocol/reference/opencollar_decode.py --test protocol/vectors/v2/records.json`
+- `python3 -I protocol/reference/opencollar_decode.py --test-link protocol/vectors/v2/link.json`
+- `python3 -I protocol/conformance/check_cddl.py` (needs the `cddl` gem 0.12.14)
+- `python3 -I scripts/check-stl-watertight.py --base origin/main`
+- `python3 -I scripts/check-gate-list.py`
 
 ## Rules and what enforces them
 
@@ -9,4 +22,5 @@ Project skills live in `.claude/skills/`. Read `.claude/skills/cody-mode/SKILL.m
 | `firmware/tests/host/vectors/*.json` are byte copies of `protocol/vectors/` and every copy is loaded by a host test in `firmware/tests/host/Makefile` (`TESTS`); change the source, then copy | `scripts/check-vectors.sh` (CI: Protocol vectors) |
 | A change to `protocol/vectors/` adds a `protocol/CHANGELOG.md` line naming openpasture's `OPENCOLLAR_REF` pin, and that pin moves in an openpasture PR | `scripts/check-vectors.sh origin/main` (CI, on pull requests) |
 | Collar logic, host tests and protocol tools take time as an input and never read the wall clock, so fixed test dates never age out | `scripts/check-no-wall-clock.sh` (CI: Firmware host tests) |
+| The Gates section above names every repo tool a CI step runs | `scripts/check-gate-list.py` (CI: Firmware host tests) |
 | Committed binary STLs under `hardware/` are watertight with no zero-area faces and outward normals (active print STLs, new STLs, and any STL touched in a PR) | `scripts/check-stl-watertight.py --base origin/main` (CI: Hardware STLs) |

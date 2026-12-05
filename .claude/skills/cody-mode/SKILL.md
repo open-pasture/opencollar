@@ -67,10 +67,6 @@ Before modeling, restate the requested orientation and dimensions in your own wo
 ## This repo (opencollar)
 
 - No package manager or lockfile. C firmware builds with the system `cc` and `make`; Python tools run with `python3 -I` (stdlib only).
-- Gates, as CI runs them (`.github/workflows/ci.yml`):
-  - Firmware host tests: `make -C firmware/tests/host`
-  - Vector copies: every `firmware/tests/host/vectors/*.json` byte-matches `protocol/vectors/` (`cmp -s`).
-  - Reference reader: `python3 -I protocol/reference/opencollar_decode.py --test protocol/vectors/v2/records.json` and `--test-link protocol/vectors/v2/link.json`
-  - CDDL schema: `python3 -I protocol/conformance/check_cddl.py` (needs the `cddl` gem 0.12.14).
+- Gates: run every command under "Gates" in `AGENTS.md`. That's the one list; `scripts/check-gate-list.py` fails CI when it misses a tool CI runs.
 - `protocol/vectors/` is the source of truth, written by openpasture's Rust reference. Follow `protocol/vectors/README.md` to change vectors.
 - CAD runs in Blender (`hardware/rook/cad/build.sh`). Restate orientation and dimensions before any CAD change. Never print.
