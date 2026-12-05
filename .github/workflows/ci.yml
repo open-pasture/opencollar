@@ -22,6 +22,8 @@ jobs:
       - run: make -C firmware/tests/host
       - name: No wall clock in the collar logic, its tests or the protocol tools
         run: scripts/check-no-wall-clock.sh
+      - name: Welfare defaults restated in docs and comments match cue.h
+        run: python3 -I scripts/check-welfare-defaults.py
 
   vectors:
     name: Protocol vectors
