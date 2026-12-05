@@ -71,7 +71,7 @@ glyph cuts into z=0; column dimples removed).
 | Floor grooves + arrow | Route leads; orient crest cable |
 
 Print outside-face down, cavity up. **FDM needs supports** for cavity rails /
-cradle (re-slice — do not trust stale `F4_pod_left`).
+cradle (slice fresh; there is no committed pod plate).
 
 ## Test coupon + tri-axis scale
 

@@ -6,10 +6,10 @@ How to start a print: see `PRINTING.md`. Throughput notes: `THROUGHPUT.md`. Prin
 
 | Part | STLs | Sliced P2S/PLA 3mf | Profile |
 | --- | --- | --- | --- |
-| Cap (gable v3) | `../stl/node_v1_cap/` — base **76×160×41.4**, lid **76×160×7**, clamp bar 10×70×4 | `sliced/p2s_pla/F2_cap.gcode.3mf` — **STALE** (old 62×142 / dual-P122 cap from prints #1/#2; not the v3 76×160 gabled STLs). Re-slice. | Fit: `p2s_pla/` (supports off). Final: `p2s_asa/`. |
+| Cap (gable v3) | `../stl/node_v1_cap/` — base **76×160×41.4**, lid **76×160×7**, clamp bar 10×70×4 | Not sliced (the old 62×142 `F2_cap` plate was removed: it no longer matched these STLs). | Fit: `p2s_pla/` (supports off). Final: `p2s_asa/`. |
 | Cap (slim + saddle) **#1** | `../stl/node_v1_cap_saddle/` — base **76×160×19** (flat bed face + AID1 labels), saddle **76×80×5.9** (+pins), lid 7, clamp bar 10×70×4 | Not sliced yet (do not overwrite gable STLs). Build: `OC_CAP_STYLE=saddle ./build.sh node_v1 -- cap saddle`. | Fit: `p2s_pla/` (supports off; **base outside/bed face down, cavity up**; saddle flank-down / pins up). Final: `p2s_asa/` + **brim**. Bosses: lid **M3×16**, clamp **M3×14**. |
 | Test coupon **#4** + scale **#5** | `../stl/test_coupon/` — coupon ~**68.5×52×18** (insert ladder + gap pads + M3 gauge + e-foot); `scale_bar_xyz.stl` **100×50×20** (10 mm ticks) | Not sliced. Build: `./build.sh node_v1 -- coupon`. | Fit: `p2s_pla/` flat (scale Z-post up). |
-| Pod (×2) **#2 L / #3 R** | `../stl/node_v1_pod/` — `node_pod_base` (L) + `node_pod_base_R`, **92×68×24.5**, lid 6, clamp bar; AID1 cradle/rails/labels | `sliced/p2s_pla/F4_pod_left.gcode.3mf` — **STALE**. Re-slice. | Fit: `p2s_pla/` (**outside face down, cavity up**). Final: `p2s_asa/`. Lid bosses **M3×25**. See `../cad/ASSEMBLY-AIDS.md`. |
+| Pod (×2) **#2 L / #3 R** | `../stl/node_v1_pod/` — `node_pod_base` (L) + `node_pod_base_R`, **92×68×24.5**, lid 6, clamp bar; AID1 cradle/rails/labels | Not sliced (the old `F4_pod_left` plate was removed: it no longer matched these STLs). | Fit: `p2s_pla/` (**outside face down, cavity up**). Final: `p2s_asa/`. Lid bosses **M3×25**. See `../cad/ASSEMBLY-AIDS.md`. |
 | Counterweight | `../stl/node_v1_cw/` | `sliced/p2s_pla/F3_counterweight.gcode.3mf` | Fit: `p2s_pla/`. Final: `p2s_asa/`. |
 
 **PROPOSED ALTERNATIVE, NOT APPROVED** (Adafruit 353 battery pod 100×90×26 + cue pod 92×68×26; was `node_v1_pod_battery` / `node_v1_pod_cue`): `../stl/alt_pods_unapproved/`. Dual-cell `../stl/node_v1_pod/` remains the plan of record.

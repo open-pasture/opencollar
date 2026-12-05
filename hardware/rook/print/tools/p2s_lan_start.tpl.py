@@ -1,8 +1,8 @@
 # Transient P2S start-print script. __CODE__ is substituted on the box; never store the substituted copy.
 import socket, ssl, struct, json, time, os, sys, hashlib, subprocess
 IP="192.168.1.248"; SER="22E8AJ673000665"; USER="bblp"; CODE="__CODE__"
-F=os.path.expanduser("~/Documents/openpasture/opencollar/hardware/rook/print/sliced/p2s_pla/F2_cap.gcode.3mf")
-NAME="F2_cap.gcode.3mf"
+F=os.path.expanduser(sys.argv[1])  # a committed plate, e.g. hardware/rook/print/sliced/p2s_pla/F3_counterweight.gcode.3mf
+NAME=os.path.basename(F)
 def scrub(s): return str(s).replace(CODE,"***")
 ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
 def vl(n):
@@ -64,7 +64,7 @@ r=subprocess.run(["curl","-K","-"],input=cfg.encode(),capture_output=True)
 print("curl exit",r.returncode,scrub(r.stderr.decode()[:300]))
 if r.returncode!=0: sys.exit(5)
 md5=hashlib.md5(open(F,"rb").read()).hexdigest()
-pub(m,{"print":{"sequence_id":"20","command":"project_file","param":"Metadata/plate_1.gcode","project_id":"0","profile_id":"0","task_id":"0","subtask_id":"0","subtask_name":"F2_cap","file":"","url":"ftp:///"+NAME,"md5":md5,"timelapse":False,"bed_type":"auto","bed_levelling":True,"flow_cali":True,"vibration_cali":True,"layer_inspect":True,"use_ams":True,"ams_mapping":[0],"skip_objects":None}})
+pub(m,{"print":{"sequence_id":"20","command":"project_file","param":"Metadata/plate_1.gcode","project_id":"0","profile_id":"0","task_id":"0","subtask_id":"0","subtask_name":NAME.split(".")[0],"file":"","url":"ftp:///"+NAME,"md5":md5,"timelapse":False,"bed_type":"auto","bed_levelling":True,"flow_cali":True,"vibration_cali":True,"layer_inspect":True,"use_ams":True,"ams_mapping":[0],"skip_objects":None}})
 print("print command sent; waiting")
 time.sleep(25)
 p=status(m,15); print("POST:"); show(p) if p else print("no status")
