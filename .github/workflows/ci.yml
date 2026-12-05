@@ -22,6 +22,8 @@ jobs:
       - run: make -C firmware/tests/host
       - name: No wall clock in the collar logic, its tests or the protocol tools
         run: scripts/check-no-wall-clock.sh
+      - name: Workflow YAML, pinned actions, and shell syntax
+        run: python3 -I scripts/check-workflows.py
 
   vectors:
     name: Protocol vectors
