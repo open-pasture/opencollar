@@ -22,6 +22,8 @@ jobs:
       - run: make -C firmware/tests/host
       - name: No wall clock in the collar logic, its tests or the protocol tools
         run: scripts/check-no-wall-clock.sh
+      - name: Shared little-endian codec in firmware sources
+        run: scripts/check-firmware-endian.sh
 
   vectors:
     name: Protocol vectors
