@@ -68,6 +68,13 @@ def main():
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     doc = open(args.doc, encoding="utf-8").read()
 
+    # The rule table below Gates also mentions scripts, but is not a runnable checklist.
+    _, heading, gates = doc.partition("\n## Gates\n")
+    if not heading:
+        print(f"FAIL {args.doc} has no Gates section")
+        return 1
+    doc = gates.split("\n## ", 1)[0]
+
     tools = {}
     for wf in sorted(glob.glob(".github/workflows/*.yml") + glob.glob(".github/workflows/*.yaml")):
         for lineno, cmd in run_lines(wf):

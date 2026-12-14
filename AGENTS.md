@@ -14,6 +14,11 @@ CI (`.github/workflows/ci.yml`) runs these. Run them before you push. This is th
 - `python3 -I protocol/conformance/check_cddl.py` (needs the `cddl` gem 0.12.14)
 - `python3 -I scripts/check-stl-watertight.py --base origin/main`
 - `python3 -I scripts/check-gate-list.py`
+- `python3 -I scripts/check-workflows.py`
+- `python3 -I scripts/check-welfare-defaults.py`
+- `scripts/check-firmware-endian.sh`
+- `python3 -I scripts/check-sliced-plates.py`
+- `python3 -I scripts/check-stl-print-bed.py`
 
 ## Rules and what enforces them
 
