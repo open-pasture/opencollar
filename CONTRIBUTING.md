@@ -2,6 +2,24 @@
 
 Issues and pull requests are welcome. Start with `docs/BUILD-LOG.md` to see where the build is.
 
+To compare a change with the baseline, follow the [iteration guide](docs/iteration.md) and record the evidence in the [experiment template](docs/experiment-template.md).
+
+## Test and share a change
+
+Start a branch from the latest `origin/main`. Run the [local gates](AGENTS.md#gates)
+before pushing. Open a draft pull request early and push follow-up commits
+to the same branch. CI checks branch pushes and pull requests separately
+so reviewers can check both the branch and its proposed merge. New pushes
+supersede stale runs. Each push to main keeps its own run.
+
+After the checks pass, the [CI run](https://github.com/open-pasture/opencollar/actions/workflows/ci.yml)
+offers an `iteration-<commit>` artifact for 14 days. Extract the download
+and unpack `iteration.tar.gz`. Start with `docs/iteration.md` inside it.
+To build the same package locally on Linux, run
+`scripts/check-iteration.sh /tmp/iteration.tar.gz`. This delivers the guide,
+template, example, tests and licence files. CI never flashes devices or
+publishes firmware.
+
 ## Licence
 
 By contributing, you agree that:

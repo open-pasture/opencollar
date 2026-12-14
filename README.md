@@ -26,6 +26,7 @@ Two collar types share as much as possible:
 ### Design and build docs
 
 - `docs/BUILD-LOG.md` — dated record of every step, result, and decision
+- [How to compare changes](docs/iteration.md) and [experiment template](docs/experiment-template.md)
 - `docs/WELFARE-POLICY.md` — cue limits, auto shut-off, and welfare events (review thresholds before pulse)
 - `docs/PROTOTYPE-V0.md` — current state of the V0 prototype
 - `docs/V1-DESIGN.md` — the V1 collar design and cost estimates
