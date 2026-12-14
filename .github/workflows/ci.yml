@@ -1,22 +1,31 @@
-# Firmware host tests, and the protocol's vectors: the firmware's copies must
-# match protocol/vectors/ (the source of truth), the independent Python reader
-# must agree with them (records, beacons, the slot schedule), and every v2
-# vector must get the CDDL schema's verdict it declares. The Rust reference,
-# its fuzz test and its copy check run in openpasture's CI.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
+  workflow_dispatch:
+
+# Supersede stale PR runs, but keep a distinct run for each main commit.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
+
+# A branch push must cover the whole branch, including its first commit.
+env:
+  BASE: >-
+    ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref)
+        || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before)
+        || 'origin/main' }}
 
 jobs:
   firmware:
     name: Firmware host tests
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: make -C firmware/tests/host
@@ -34,6 +43,7 @@ jobs:
   vectors:
     name: Protocol vectors
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -41,8 +51,6 @@ jobs:
       # The firmware's copies match protocol/vectors/, and a vector change carries the
       # openpasture OPENCOLLAR_REF note. Run the same locally: scripts/check-vectors.sh origin/main
       - name: Vector copies and the openpasture pin
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
         run: scripts/check-vectors.sh "$BASE"
       - name: Reference reader
         run: |
@@ -56,15 +64,31 @@ jobs:
   hardware-stl:
     name: Hardware STLs
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
       - name: Binary STL watertightness and mesh health
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
         run: python3 -I scripts/check-stl-watertight.py --base "$BASE"
       - name: Sliced plates match the committed STLs
         run: python3 -I scripts/check-sliced-plates.py
       - name: Active Rook STL print-bed placement (flat at z = 0)
         run: python3 -I scripts/check-stl-print-bed.py
+
+  iteration:
+    name: Iteration example
+    needs: [firmware, vectors, hardware-stl]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Test the standalone lab and prepare the archive
+        run: scripts/check-iteration.sh "$RUNNER_TEMP/iteration.tar.gz"
+      - name: Deliver the tested lab
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iteration-${{ github.sha }}
+          path: ${{ runner.temp }}/iteration.tar.gz
+          if-no-files-found: error
+          retention-days: 14
