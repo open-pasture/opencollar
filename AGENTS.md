@@ -24,3 +24,4 @@ CI (`.github/workflows/ci.yml`) runs these. Run them before you push. This is th
 | Collar logic, host tests and protocol tools take time as an input and never read the wall clock, so fixed test dates never age out | `scripts/check-no-wall-clock.sh` (CI: Firmware host tests) |
 | The Gates section above names every repo tool a CI step runs | `scripts/check-gate-list.py` (CI: Firmware host tests) |
 | Committed binary STLs under `hardware/` are watertight with no zero-area faces and outward normals (active print STLs, new STLs, and any STL touched in a PR) | `scripts/check-stl-watertight.py --base origin/main` (CI: Hardware STLs) |
+| `.github/workflows/*.yml` are valid YAML with SHA-pinned external actions, and workflow `run:` steps plus tracked `*.sh` scripts pass `bash -n` with no `yes \| ...` under `pipefail` | `python3 -I scripts/check-workflows.py` (CI: Firmware host tests) |
