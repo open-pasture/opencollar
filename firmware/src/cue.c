@@ -2,22 +2,16 @@
 
 #include <string.h>
 
-/* Conservative defaults when a caller leaves welfare fields at 0.
- * REVIEW: animal-welfare expertise before shipping pulse hardware. */
-#define WELFARE_DEFAULT_MAX_OUTSIDE_CUES 3
-#define WELFARE_DEFAULT_ESCAPE_CYCLE_LIMIT 3
-#define WELFARE_DEFAULT_ESCAPE_WINDOW_MS (24u * 60u * 60u * 1000u) /* 24 hours */
-
 static void apply_welfare_defaults(struct cue_config *cfg)
 {
 	if (cfg->max_outside_cues == 0) {
-		cfg->max_outside_cues = WELFARE_DEFAULT_MAX_OUTSIDE_CUES;
+		cfg->max_outside_cues = CUE_DEFAULT_MAX_OUTSIDE_CUES;
 	}
 	if (cfg->escape_cycle_limit == 0) {
-		cfg->escape_cycle_limit = WELFARE_DEFAULT_ESCAPE_CYCLE_LIMIT;
+		cfg->escape_cycle_limit = CUE_DEFAULT_ESCAPE_CYCLE_LIMIT;
 	}
 	if (cfg->escape_cycle_window_ms == 0) {
-		cfg->escape_cycle_window_ms = WELFARE_DEFAULT_ESCAPE_WINDOW_MS;
+		cfg->escape_cycle_window_ms = CUE_DEFAULT_ESCAPE_WINDOW_MS;
 	}
 }
 
