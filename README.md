@@ -2,7 +2,15 @@
 
 Open hardware virtual-fence collar. Off-the-shelf parts, open protocol, works with any software that speaks it.
 
-Two collar types share as much as possible:
+## Start here
+
+[open-pasture/opencollar](https://github.com/open-pasture/opencollar) is the source repository. Use `main` for merged work and [open pull requests](https://github.com/open-pasture/opencollar/pulls) for proposed changes.
+
+**[Raptor 1](hardware/raptor1/README.md)** is a bench experiment. The first question is whether a removable carrier can support repeatable GNSS recording over USB. Start with one fixture before repeating the test on five, then twenty. These are proposed batch sizes. The fixture is unbuilt and unsuitable for animal wear.
+
+Run `python3 -I hardware/raptor1/verify.py` from the repository root to check the synthetic example and packet without hardware. See the [iteration guide](docs/iteration.md) for comparing designs and [contributing guide](CONTRIBUTING.md) for CI and review.
+
+## Collar types
 
 - **Rook** — base-station collar (LTE-M + GPS, larger battery)
 - **Starling** — cheaper LoRa mesh-relay collar
@@ -16,6 +24,7 @@ Two collar types share as much as possible:
 | [`docs/starling/`](docs/starling/) | Starling collar docs (same) |
 | [`docs/assembly/`](docs/assembly/) | Assembly pointers |
 | [`docs/firmware/`](docs/firmware/) | Pilot firmware spec and Rook gap list |
+| [Raptor 1](hardware/raptor1/) | Bench card, batch estimates, fit template, synthetic data and offline checks |
 | [`hardware/common/`](hardware/common/) | Shared CAD (`dims`, strap/clamp/insert), shared STLs |
 | [`hardware/rook/`](hardware/rook/) | Rook Node V1 CAD, STLs, print profiles, fit audit |
 | [`hardware/starling/`](hardware/starling/) | Starling skeleton (reuses common) |

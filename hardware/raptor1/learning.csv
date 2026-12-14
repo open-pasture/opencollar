@@ -1,0 +1,7 @@
+unit_id,run_id,question,measure,observation,evidence_hash,r2_decision,retest
+R1-001,,Does the plate stay flat?,corner lift mm and failed grams,,,open,repeat after cooling
+R1-001,,Is the board supported without loading J2?,minimum clearance mm and port access,,,open,remove and refit
+R1-001,,Will the patch reach without tension?,free lead mm and patch stack mm,,,open,repeat after USB strain relief
+R1-001,,Does attachment move?,slip mm after three tilts and tape length cm,,,open,second operator
+R1-001,,Does GNSS capture survive restart?,time to first fix and missing seconds per run,,,open,two independent runs
+R1-001,,Can another builder repeat this?,hands-on minutes and rework count,,,open,R1-002
