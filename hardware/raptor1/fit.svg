@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="100mm" viewBox="-20 -17 150 100">
+<title>R1-A unpowered fit template, top view in mm</title>
+<g font-family="sans-serif" font-size="3.1" fill="#132940">
+<text y="-10" font-weight="bold">R1-A   /   DRY BENCH ONLY   /   TOP VIEW   /   mm</text>
+<text y="-4">110 × 56 plate   ·   44.45 nominal strap runs left to right underneath</text>
+<path fill="#e6edf1" d="M-20 5.775H130V50.225H-20Z"/>
+<path fill="white" fill-opacity=".7" stroke="#132940" stroke-width=".3" d="M4 0H106L110 4V52L106 56H4L0 52V4Z"/>
+<path stroke="#517580" stroke-dasharray="1 1" stroke-width=".2" d="M0 5.775H110M0 50.225H110"/>
+<path fill="#f7dfac" d="M10 0h12.7v56H10ZM87 0h12.7v56H87Z"/>
+<text x="6" y="11">wrap first</text><text x="84" y="11">wrap first</text>
+<g fill="#ddf2ef" stroke="#0d615c" stroke-width=".25">
+<rect y="17.84" width="55.88" height="20.32"/>
+<rect x="68" y="12" width="32" height="32" fill="white" stroke-dasharray="1 1"/>
+<rect x="71.5" y="15.5" width="25" height="25"/>
+</g>
+<text x="-15" y="29">USB →</text>
+<text x="5" y="26">nRF9151   /   55.88 × 20.32</text>
+<text x="5" y="32">Check J2 below</text>
+<text x="75" y="26">25 × 25</text><text x="74" y="32">sky face up</text>
+<text x="3" y="64">Check full patch assembly inside dashed 32 × 32 box and coax reach.</text>
+<path stroke="#132940" stroke-width=".3" d="M0 70v4m0-2h50m0-2v4"/>
+<text x="54" y="73">50 mm   /   verify scale at 100%</text>
+</g></svg>

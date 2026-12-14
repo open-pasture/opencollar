@@ -1,0 +1,3 @@
+<inf> opencollar: searching: 3 tracked, 0 in fix
+<inf> opencollar: fix 0.000001,-0.000002 acc=5.9m sats=6 (no boundary) at=2026-01-01T00:00:00Z
+<inf> opencollar: fix 0.000003,-0.000004 acc=4.1m sats=7 (no boundary) at=2026-01-01T00:00:02Z

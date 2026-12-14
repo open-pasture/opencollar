@@ -7,6 +7,7 @@ Project skills live in `.claude/skills/`. Read `.claude/skills/cody-mode/SKILL.m
 CI (`.github/workflows/ci.yml`) runs these. Run them before you push. This is the only gate list: `scripts/check-gate-list.py` fails when CI runs a repo tool this section doesn't name, so add a new CI step here in the same change.
 
 - `scripts/check-iteration.sh`
+- `python3 -I hardware/raptor1/verify.py`
 - `make -C firmware/tests/host`
 - `scripts/check-no-wall-clock.sh`
 - `scripts/check-vectors.sh origin/main`

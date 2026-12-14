@@ -71,6 +71,8 @@ jobs:
           fetch-depth: 0
       - name: Binary STL watertightness and mesh health
         run: python3 -I scripts/check-stl-watertight.py --base "$BASE"
+      - name: Verify Raptor 1 bench packet and synthetic GNSS export
+        run: python3 -I hardware/raptor1/verify.py
       - name: Sliced plates match the committed STLs
         run: python3 -I scripts/check-sliced-plates.py
       - name: Active Rook STL print-bed placement (flat at z = 0)

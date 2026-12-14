@@ -1,8 +1,8 @@
 # OpenCollar repository structure
 
-Map of the repo after the Rook / Starling hardware split. **Firmware and protocol trees are unchanged on this PR**; the firmware section below is the **target** layout owned by op-firmware (see [`firmware/ARCHITECTURE.md`](../firmware/ARCHITECTURE.md) and [`docs/firmware/`](firmware/)).
+The [Raptor 1 bench packet](../hardware/raptor1/README.md) lives alongside the Rook and Starling designs. See the [firmware architecture](../firmware/ARCHITECTURE.md) for the target firmware layout.
 
-## Final tree (hardware + docs this PR; firmware target annotated)
+## Repository map
 
 ```
 opencollar/
@@ -15,6 +15,7 @@ opencollar/
 │   ├── firmware/                  ← pilot spec + Rook gap list (from PR #8)
 │   └── …                          ← existing design / build docs
 ├── hardware/
+│   ├── raptor1/                  ← bench fixture and offline checks
 │   ├── common/                    ← shared parametric CAD, STLs, fastener standard
 │   │   ├── cad/lib/               ← oc.py, dims.py, collar.py
 │   │   ├── cad/parts/             ← fit_test, seal_box, top_unit, bay
