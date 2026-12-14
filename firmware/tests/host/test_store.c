@@ -258,8 +258,44 @@ static void test_empty_store_no_cues(void)
 	CHECK(cues == 0);
 }
 
+static void test_endian_codec(void)
+{
+	uint8_t b[8];
+
+	proto_put_u16(b, 0x89ABu);
+	CHECK(b[0] == 0xABu && b[1] == 0x89u);
+	CHECK(proto_get_u16(b) == 0x89ABu);
+	proto_put_u16(b, 0u);
+	CHECK(proto_get_u16(b) == 0u);
+	proto_put_u16(b, UINT16_MAX);
+	CHECK(proto_get_u16(b) == UINT16_MAX);
+
+	proto_put_u32(b, 0x89ABCDEFu);
+	CHECK(b[0] == 0xEFu && b[1] == 0xCDu && b[2] == 0xABu && b[3] == 0x89u);
+	CHECK(proto_get_u32(b) == 0x89ABCDEFu);
+	proto_put_u32(b, 0u);
+	CHECK(proto_get_u32(b) == 0u);
+	proto_put_u32(b, UINT32_MAX);
+	CHECK(proto_get_u32(b) == UINT32_MAX);
+
+	proto_put_u64(b, 0x0123456789ABCDEFULL);
+	CHECK(b[0] == 0xEFu && b[1] == 0xCDu && b[2] == 0xABu && b[3] == 0x89u &&
+	      b[4] == 0x67u && b[5] == 0x45u && b[6] == 0x23u && b[7] == 0x01u);
+	CHECK(proto_get_u64(b) == 0x0123456789ABCDEFULL);
+	proto_put_u64(b, UINT64_MAX);
+	CHECK(proto_get_u64(b) == UINT64_MAX);
+
+	const int64_t i64_vals[] = {0, 1, -1, T0, -T0, INT64_MIN, INT64_MAX};
+
+	for (size_t i = 0; i < sizeof(i64_vals) / sizeof(i64_vals[0]); i++) {
+		proto_put_i64(b, i64_vals[i]);
+		CHECK(proto_get_i64(b) == i64_vals[i]);
+	}
+}
+
 int main(void)
 {
+	test_endian_codec();
 	test_power_cuts();
 	test_single_write();
 	test_bad_records_ignored();

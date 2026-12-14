@@ -21,41 +21,6 @@ const char *ack_status_str(enum ack_status s)
 
 /* ---- Record encoding ---- */
 
-static void put16(uint8_t *p, uint16_t v)
-{
-	p[0] = (uint8_t)v;
-	p[1] = (uint8_t)(v >> 8);
-}
-
-static void put32(uint8_t *p, uint32_t v)
-{
-	for (int k = 0; k < 4; k++) {
-		p[k] = (uint8_t)(v >> (8 * k));
-	}
-}
-
-static void put64(uint8_t *p, uint64_t v)
-{
-	for (int k = 0; k < 8; k++) {
-		p[k] = (uint8_t)(v >> (8 * k));
-	}
-}
-
-static uint16_t get16(const uint8_t *p)
-{
-	return (uint16_t)(p[0] | p[1] << 8);
-}
-
-static uint32_t get32(const uint8_t *p)
-{
-	return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
-}
-
-static uint64_t get64(const uint8_t *p)
-{
-	return (uint64_t)get32(p) | (uint64_t)get32(p + 4) << 32;
-}
-
 static uint32_t time32(int64_t t)
 {
 	return t < 0 ? 0 : (t > (int64_t)UINT32_MAX ? UINT32_MAX : (uint32_t)t);
@@ -66,12 +31,12 @@ static void put_double(uint8_t *p, double d)
 	uint64_t u;
 
 	memcpy(&u, &d, sizeof(u));
-	put64(p, u);
+	proto_put_u64(p, u);
 }
 
 static double get_double(const uint8_t *p)
 {
-	uint64_t u = get64(p);
+	uint64_t u = proto_get_u64(p);
 	double d;
 
 	memcpy(&d, &u, sizeof(d));
@@ -83,18 +48,18 @@ uint32_t slot_encode(const struct slot_hdr *h, const int32_t (*v)[2], uint8_t *o
 	uint32_t len = slot_bytes(h);
 
 	memset(out, 0, SLOT_HEADER_BYTES);
-	put32(out + 0, SLOT_MAGIC);
+	proto_put_u32(out + 0, SLOT_MAGIC);
 	out[4] = SLOT_FORMAT;
 	out[5] = h->flags;
 	out[6] = (uint8_t)(h->rings - 1);
 	out[7] = (uint8_t)h->ring_len[0];
-	put16(out + 8, h->total);
+	proto_put_u16(out + 8, h->total);
 	out[10] = h->command_id.len;
 	out[11] = h->herd_id.len;
-	put32(out + 12, h->version);
-	put32(out + 16, time32(h->effective_at));
-	put32(out + 20, time32(h->received_at));
-	put32(out + 24, time32(h->applied_at));
+	proto_put_u32(out + 12, h->version);
+	proto_put_u32(out + 16, time32(h->effective_at));
+	proto_put_u32(out + 20, time32(h->received_at));
+	proto_put_u32(out + 24, time32(h->applied_at));
 	put_double(out + 28, h->warn_m);
 	put_double(out + 36, h->hysteresis_m);
 	for (int k = 1; k < h->rings; k++) {
@@ -103,10 +68,10 @@ uint32_t slot_encode(const struct slot_hdr *h, const int32_t (*v)[2], uint8_t *o
 	memcpy(out + 60, h->command_id.s, h->command_id.len);
 	memcpy(out + 124, h->herd_id.s, h->herd_id.len);
 	for (uint32_t i = 0; i < h->total; i++) {
-		put32(out + SLOT_HEADER_BYTES + 8 * i, (uint32_t)v[i][0]);
-		put32(out + SLOT_HEADER_BYTES + 8 * i + 4, (uint32_t)v[i][1]);
+		proto_put_u32(out + SLOT_HEADER_BYTES + 8 * i, (uint32_t)v[i][0]);
+		proto_put_u32(out + SLOT_HEADER_BYTES + 8 * i + 4, (uint32_t)v[i][1]);
 	}
-	put32(out + 188, proto_crc32(0, out, len));
+	proto_put_u32(out + 188, proto_crc32(0, out, len));
 	return len;
 }
 
@@ -115,13 +80,13 @@ bool slot_decode(const uint8_t *rec, uint32_t len, struct slot_hdr *h, int32_t (
 	uint8_t crc[4];
 	uint32_t want, got;
 
-	if (len < SLOT_HEADER_BYTES || get32(rec) != SLOT_MAGIC || rec[4] != SLOT_FORMAT) {
+	if (len < SLOT_HEADER_BYTES || proto_get_u32(rec) != SLOT_MAGIC || rec[4] != SLOT_FORMAT) {
 		return false;
 	}
 	memset(h, 0, sizeof(*h));
 	h->flags = rec[5];
 	h->rings = (uint8_t)(rec[6] + 1);
-	h->total = get16(rec + 8);
+	h->total = proto_get_u16(rec + 8);
 	if (h->rings > SHAPE_MAX_RINGS || h->total > SHAPE_MAX_TOTAL ||
 	    len != limits_record_bytes(h->total) || rec[10] == 0 || rec[10] > PROTO_MAX_ID_BYTES ||
 	    rec[11] > PROTO_MAX_ID_BYTES || (rec[11] == 0) != !(h->flags & SLOT_F_HERD)) {
@@ -130,7 +95,7 @@ bool slot_decode(const uint8_t *rec, uint32_t len, struct slot_hdr *h, int32_t (
 
 	/* CRC over the record with its own field zeroed */
 	memcpy(crc, rec + 188, 4);
-	want = get32(crc);
+	want = proto_get_u32(crc);
 	got = proto_crc32(0, rec, 188);
 	got = proto_crc32(got, "\0\0\0\0", 4);
 	got = proto_crc32(got, rec + 192, len - 192);
@@ -158,10 +123,10 @@ bool slot_decode(const uint8_t *rec, uint32_t len, struct slot_hdr *h, int32_t (
 		return false;
 	}
 
-	h->version = get32(rec + 12);
-	h->effective_at = get32(rec + 16);
-	h->received_at = get32(rec + 20);
-	h->applied_at = get32(rec + 24);
+	h->version = proto_get_u32(rec + 12);
+	h->effective_at = proto_get_u32(rec + 16);
+	h->received_at = proto_get_u32(rec + 20);
+	h->applied_at = proto_get_u32(rec + 24);
 	h->warn_m = get_double(rec + 28);
 	h->hysteresis_m = get_double(rec + 36);
 	proto_id_set(&h->command_id, (const char *)rec + 60, rec[10]);
@@ -170,8 +135,8 @@ bool slot_decode(const uint8_t *rec, uint32_t len, struct slot_hdr *h, int32_t (
 	}
 	if (v) {
 		for (uint32_t i = 0; i < h->total; i++) {
-			v[i][0] = (int32_t)get32(rec + SLOT_HEADER_BYTES + 8 * i);
-			v[i][1] = (int32_t)get32(rec + SLOT_HEADER_BYTES + 8 * i + 4);
+			v[i][0] = (int32_t)proto_get_u32(rec + SLOT_HEADER_BYTES + 8 * i);
+			v[i][1] = (int32_t)proto_get_u32(rec + SLOT_HEADER_BYTES + 8 * i + 4);
 		}
 	}
 	return true;

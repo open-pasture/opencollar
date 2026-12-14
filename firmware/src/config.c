@@ -33,29 +33,6 @@
 
 static uint8_t buf[CONFIG_BYTES];
 
-static void put32(uint8_t *p, uint32_t v)
-{
-	for (int k = 0; k < 4; k++) {
-		p[k] = (uint8_t)(v >> (8 * k));
-	}
-}
-
-static uint32_t get32(const uint8_t *p)
-{
-	return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
-}
-
-static void put64(uint8_t *p, int64_t v)
-{
-	put32(p, (uint32_t)v);
-	put32(p + 4, (uint32_t)((uint64_t)v >> 32));
-}
-
-static int64_t get64(const uint8_t *p)
-{
-	return (int64_t)((uint64_t)get32(p) | (uint64_t)get32(p + 4) << 32);
-}
-
 /* ---- Parsing and checks ---- */
 
 static bool opt_u32(const char *w, const struct wire_span *sp, bool *has, uint32_t *v)
@@ -193,21 +170,21 @@ static void save(struct config *c)
 	flags |= c->trying ? F_TRYING : 0;
 	flags |= c->has_trial_since ? F_TRIAL_SINCE : 0;
 
-	put32(buf, CONFIG_MAGIC);
+	proto_put_u32(buf, CONFIG_MAGIC);
 	buf[4] = CONFIG_FORMAT;
 	buf[5] = flags;
 	buf[6] = c->herd.len;
-	put32(buf + OFF_VERSION, c->version);
-	put32(buf + OFF_REPORT, c->report_s);
-	put32(buf + OFF_POLL, c->poll_s);
-	put32(buf + OFF_FAST_REPORT, c->fast_report_s);
-	put32(buf + OFF_FAST_POLL, c->fast_poll_s);
-	put64(buf + OFF_FAST_UNTIL, c->fast_until);
-	put64(buf + OFF_TRIAL_SINCE, c->trial_since);
+	proto_put_u32(buf + OFF_VERSION, c->version);
+	proto_put_u32(buf + OFF_REPORT, c->report_s);
+	proto_put_u32(buf + OFF_POLL, c->poll_s);
+	proto_put_u32(buf + OFF_FAST_REPORT, c->fast_report_s);
+	proto_put_u32(buf + OFF_FAST_POLL, c->fast_poll_s);
+	proto_put_i64(buf + OFF_FAST_UNTIL, c->fast_until);
+	proto_put_i64(buf + OFF_TRIAL_SINCE, c->trial_since);
 	memcpy(buf + OFF_HERD, c->herd.s, c->herd.len);
 	put_str(buf + OFF_ENDPOINT, c->endpoint);
 	put_str(buf + OFF_TRIAL, c->trial);
-	put32(buf + OFF_CRC, proto_crc32(0, buf, OFF_CRC));
+	proto_put_u32(buf + OFF_CRC, proto_crc32(0, buf, OFF_CRC));
 	if (store_write(STORE_ID_CONFIG, buf, CONFIG_BYTES) != 0) {
 		c->store_errors++;
 	}
@@ -219,8 +196,8 @@ void config_load(struct config *c)
 	struct config t;
 
 	config_init(c);
-	if (len != CONFIG_BYTES || get32(buf) != CONFIG_MAGIC || buf[4] != CONFIG_FORMAT ||
-	    get32(buf + OFF_CRC) != proto_crc32(0, buf, OFF_CRC)) {
+	if (len != CONFIG_BYTES || proto_get_u32(buf) != CONFIG_MAGIC || buf[4] != CONFIG_FORMAT ||
+	    proto_get_u32(buf + OFF_CRC) != proto_crc32(0, buf, OFF_CRC)) {
 		return;
 	}
 
@@ -234,13 +211,13 @@ void config_load(struct config *c)
 	t.has_endpoint = flags & F_ENDPOINT;
 	t.trying = flags & F_TRYING;
 	t.has_trial_since = flags & F_TRIAL_SINCE;
-	t.version = get32(buf + OFF_VERSION);
-	t.report_s = get32(buf + OFF_REPORT);
-	t.poll_s = get32(buf + OFF_POLL);
-	t.fast_report_s = get32(buf + OFF_FAST_REPORT);
-	t.fast_poll_s = get32(buf + OFF_FAST_POLL);
-	t.fast_until = get64(buf + OFF_FAST_UNTIL);
-	t.trial_since = get64(buf + OFF_TRIAL_SINCE);
+	t.version = proto_get_u32(buf + OFF_VERSION);
+	t.report_s = proto_get_u32(buf + OFF_REPORT);
+	t.poll_s = proto_get_u32(buf + OFF_POLL);
+	t.fast_report_s = proto_get_u32(buf + OFF_FAST_REPORT);
+	t.fast_poll_s = proto_get_u32(buf + OFF_FAST_POLL);
+	t.fast_until = proto_get_i64(buf + OFF_FAST_UNTIL);
+	t.trial_since = proto_get_i64(buf + OFF_TRIAL_SINCE);
 	if (t.has_herd && !proto_id_set(&t.herd, (const char *)buf + OFF_HERD, buf[6])) {
 		return;
 	}
