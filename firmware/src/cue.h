@@ -41,6 +41,16 @@
 
 #include "geofence.h"
 
+/*
+ * Conservative welfare defaults, applied by cue_init() to welfare fields left
+ * at 0 and used by the device config. The only definition: docs and comments
+ * that restate them are checked by scripts/check-welfare-defaults.py.
+ * REVIEW: animal-welfare expertise before shipping pulse hardware.
+ */
+#define CUE_DEFAULT_MAX_OUTSIDE_CUES 3
+#define CUE_DEFAULT_ESCAPE_CYCLE_LIMIT 3
+#define CUE_DEFAULT_ESCAPE_WINDOW_MS (24u * 60u * 60u * 1000u) /* 24 hours */
+
 struct cue_config {
 	uint16_t warn_freq_hz;
 	uint16_t outside_freq_hz;

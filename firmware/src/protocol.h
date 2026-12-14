@@ -96,6 +96,55 @@ int proto_time_format(int64_t t, char *out, size_t cap);
 uint32_t proto_crc32(uint32_t crc, const void *data, size_t len);
 
 /*
+ * Little-endian integer encoding for persisted records and binary frames.
+ * Shared across storage modules so none re-implement byte shifts locally.
+ */
+static inline void proto_put_u16(uint8_t *p, uint16_t v)
+{
+	p[0] = (uint8_t)v;
+	p[1] = (uint8_t)(v >> 8);
+}
+
+static inline uint16_t proto_get_u16(const uint8_t *p)
+{
+	return (uint16_t)((uint16_t)p[0] | (uint16_t)p[1] << 8);
+}
+
+static inline void proto_put_u32(uint8_t *p, uint32_t v)
+{
+	p[0] = (uint8_t)v;
+	p[1] = (uint8_t)(v >> 8);
+	p[2] = (uint8_t)(v >> 16);
+	p[3] = (uint8_t)(v >> 24);
+}
+
+static inline uint32_t proto_get_u32(const uint8_t *p)
+{
+	return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+}
+
+static inline void proto_put_u64(uint8_t *p, uint64_t v)
+{
+	proto_put_u32(p, (uint32_t)v);
+	proto_put_u32(p + 4, (uint32_t)(v >> 32));
+}
+
+static inline uint64_t proto_get_u64(const uint8_t *p)
+{
+	return (uint64_t)proto_get_u32(p) | (uint64_t)proto_get_u32(p + 4) << 32;
+}
+
+static inline void proto_put_i64(uint8_t *p, int64_t v)
+{
+	proto_put_u64(p, (uint64_t)v);
+}
+
+static inline int64_t proto_get_i64(const uint8_t *p)
+{
+	return (int64_t)proto_get_u64(p);
+}
+
+/*
  * Standard base64 with padding, strict: the length must be a multiple of 4,
  * padding canonical and unused bits zero. Returns the decoded length, or -1.
  */
