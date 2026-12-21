@@ -1,5 +1,11 @@
 # Build log
 
+## 2026-12-21
+
+### opencollar (alpha) · First housing started
+
+We started one [Dimple 09D housing](../hardware/alpha/stl/Body.stl) in gray PETG on a P2S. Build 09D-001 began with the full shell to test a long print. The smaller registration test remains open. [Start there](../hardware/alpha/README.md) to check tolerances with less material. The printer acknowledged the job. Fit, component retention and field performance remain unverified.
+
 ## 2026-11-03
 
 ### Auto shut-off: caretaker re-arm only (Cody)
