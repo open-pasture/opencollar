@@ -1,0 +1,29 @@
+stage,item,quantity,unit,location,selection_or_check
+first,Plain PETG,1,kg,Printer,FirstFit estimate 14.10 g and complete retained set estimate 611.36 g including supports before samples and retries
+first,FirstFit.stl,1,pair,Bench,Print both pieces together at full scale
+first,Calipers with depth rod and flat reference,1,set,Bench,Measure holes seats and corner lift
+web,Web.stl,1,piece,Bench,Sacrificial strap fixture
+web,Nylon webbing,1,length,Open strap,Start with 44.45 mm wide offcut and measure compressed thickness at each station
+print,Body.stl,3,pieces,All,Qualify one before repeating
+print,Plate.stl,3,pieces,All,First one doubles as the web test plate
+print,A.stl,1,piece,A,Angled GNSS cap
+print,B.stl,1,piece,B,Plain solar cap
+print,C.stl,1,piece,C,Ballast cap
+print,Cassette.stl,1,piece,C,Check both tie channels
+fit,Brass M3 x 4 heat-set insert,24,pieces,All,Adafruit 4255 candidate plus extras for scrap tests
+fit,Stainless M3 x 6 low-profile button screw,12,pieces,All lids,Measure head against diameter 6.6 mm and depth 2 mm recess
+fit,Stainless M3 x 10 or x 12 low-profile button screw,12,pieces,All plates,Select after measuring compressed stack and available depth
+fit,Controlled insert iron with M3 tip and metric drivers,1,set,Bench,Practice on equivalent scrap first
+fit,Scale and catch tray and flush cutters and eye protection,1,set,Bench,Keep dummy loads contained
+fit,Inert flat shims,3–8,pieces,C,104 x 44 x 1.4 mm each with smooth edges
+fit,Locking cable tie,2,pieces per stack,C,Maximum modeled section 4.8 x 1.3 mm and head 8 x 9 x 6 mm
+optional,Silicone cord 2 mm,3,perimeter lengths,All,Measure groove first and check seating only
+optional,Panel.stl,1,piece,A and B,Reuse one dummy for both caps
+optional,Patch.stl,1,piece,A,Disconnected GNSS gauge
+optional,Board.stl,1,piece,Bench,Outline gauge only
+reference,Voltaic P124 solar panel,2,pieces,A and B,Use inert panel gauge first
+reference,Makerdiary nRF9151 Connect Kit,1,piece,A,External measurement only until a carrier fits headers and plugs
+reference,1575R-A GNSS patch,1,piece,A,Measure backing and cable exit
+reference,Flexible LTE antenna,1,piece,A,Check full package against recess before selection
+ASA,Light unfilled ASA,1,kg,Printer,After PETG passes and with suitable extraction
+ASA,Warp.stl,1,piece,Bench,Full footprint test before repeating the print and fit stages in ASA
