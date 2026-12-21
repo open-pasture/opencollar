@@ -33,6 +33,8 @@ The complete ten-piece set is an estimated **611 g of PETG and 18 h 13 min** on 
 
 Our first job, 09D-001, began with one full housing on a P2S. We skipped ahead in print order. The fit checks still apply. The next milestone is a repeatable PETG assembly, followed by a separate ASA fit trial. Drover 1 should stay reproducible with printed parts and off-the-shelf components. Drover 2 is the planned manufacturing design with molded parts and custom boards.
 
+We're aiming to assemble the first prototype in January 2027 and build five for a Missouri research farm by spring. The first collars will likely ship with GPS tracking, sound and vibration only. Electrical stimulation is planned for a later version and requires separate review and validation. None of these functions is included in this mechanical kit. We'll publish the Drover 1 firmware when it's ready.
+
 The repository's firmware and GNSS fixtures are separate experiments. Keep this assembly unpowered and off animals. A bench pass does not establish safe wear, waterproofing, battery life or containment.
 
 ## Files and reuse
