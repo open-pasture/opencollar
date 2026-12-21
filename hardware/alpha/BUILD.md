@@ -1,4 +1,4 @@
-# Build a Drover 1 mechanical prototype
+# Build an opencollar (alpha) mechanical prototype
 
 Start with two small pieces of PETG. The first test checks whether the lid can seat on its locating pins. The goal is a set of three empty pods on an open strap, supported on a bench.
 

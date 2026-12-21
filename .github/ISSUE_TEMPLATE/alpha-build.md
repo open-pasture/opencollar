@@ -1,7 +1,7 @@
 ---
-name: Drover 1 build report
+name: opencollar (alpha) build report
 about: Share a fit check, a failed print or a reproducible improvement
-title: "[Drover 1] "
+title: "[opencollar (alpha)] "
 ---
 
 ## What did you try?

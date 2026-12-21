@@ -1,4 +1,4 @@
-"""Check the Drover 1 bench kit and optionally write a reproducible ZIP."""
+"""Check the opencollar (alpha) bench kit and optionally write a reproducible ZIP."""
 import argparse
 import csv
 import hashlib
@@ -8,7 +8,7 @@ import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / "hardware/drover1"
+KIT = ROOT / "hardware/alpha"
 PARTS = "Body Plate A B C Cassette".split()
 GAUGES = "FirstFit Web Warp Nose Mate Panel Board Buckle Patch".split()
 IMAGES = "family collar test clamp web stack ballast start seat empty lid rf".split()
@@ -64,13 +64,13 @@ def main():
     if args.output:
         with zipfile.ZipFile(args.output, "w") as archive:
             for name, data in sorted(files.items()):
-                entry = zipfile.ZipInfo("Drover-1-09D/" + name)
+                entry = zipfile.ZipInfo("opencollar-alpha-09D/" + name)
                 entry.external_attr = 0o100644 << 16
                 archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED)
         with zipfile.ZipFile(args.output) as archive:
-            if archive.testzip() or any(archive.read("Drover-1-09D/" + k) != v for k, v in files.items()):
+            if archive.testzip() or any(archive.read("opencollar-alpha-09D/" + k) != v for k, v in files.items()):
                 raise ValueError("Archive readback failed")
-    print(f"Drover 1: checked {len(files)} files including 15 printable meshes")
+    print(f"opencollar (alpha): checked {len(files)} files including 15 printable meshes")
 
 
 if __name__ == "__main__":

@@ -30,8 +30,8 @@ By contributing, you agree that:
 
 Point 2 lets openpasture keep the project's licensing consistent and use improvements in future collars. You keep the copyright to your work.
 
-## Share a Drover 1 build
+## Share an opencollar (alpha) build
 
-Use the [bench record](hardware/drover1/REPORT.md) to describe a fit test. Include one measured failure and the exact revision before proposing a change. Keep photos free of identifying details.
+Use the [bench record](hardware/alpha/REPORT.md) to describe a fit test. Include one measured failure and the exact revision before proposing a change. Keep photos free of identifying details.
 
-From the repository root run `python3 -I scripts/package-drover.py Drover-1-09D.zip` to build the standalone kit. Omit the output name to check the inputs only. CI produces a kit per passing run. The exporter uses an explicit file list so printer jobs and private notes stay out. For changed geometry, follow the [CAD instructions](hardware/drover1/CAD.md), inspect the regenerated parts and update the printable hashes together.
+From the repository root run `python3 -I scripts/package-alpha.py opencollar-alpha-09D.zip` to build the standalone kit. Omit the output name to check the inputs only. CI produces a kit per passing run. The exporter uses an explicit file list so printer jobs and private notes stay out. For changed geometry, follow the [CAD instructions](hardware/alpha/CAD.md), inspect the regenerated parts and update the printable hashes together.

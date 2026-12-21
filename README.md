@@ -1,14 +1,14 @@
-# OpenCollar
+# opencollar (alpha)
 
 Open hardware virtual-fence collar. Off-the-shelf parts, open protocol, works with any software that speaks it.
 
-## Build Drover 1 with us
+## Build with us
 
-We've started printing the first Drover 1 housing. The goal is a cattle collar you can build with a home printer and off-the-shelf parts. Today's build is an **unpowered mechanical prototype**. You can check the fit before buying a single electronic component.
+We've started printing the first opencollar (alpha) housing. The goal is a cattle collar you can build with a home printer and off-the-shelf parts. Today's build is an **unpowered mechanical prototype**. You can check the fit before buying a single electronic component.
 
-[![Three Dimple 09D pods with two solar caps and a ballast cap, CAD render](hardware/drover1/images/family.jpg)](hardware/drover1/README.md)
+[![Three Dimple 09D pods with two solar caps and a ballast cap, CAD render](hardware/alpha/images/family.jpg)](hardware/alpha/README.md)
 
-**[Start with the two-piece fit test](hardware/drover1/README.md)** · [Illustrated build guide](hardware/drover1/BUILD.md) · [Parts list](hardware/drover1/BOM.csv) · [Report a build](https://github.com/open-pasture/opencollar/issues/new?template=drover-build.md)
+**[Start with the two-piece fit test](hardware/alpha/README.md)** · [Illustrated build guide](hardware/alpha/BUILD.md) · [Parts list](hardware/alpha/BOM.csv) · [Report a build](https://github.com/open-pasture/opencollar/issues/new?template=alpha-build.md)
 
 Help us find the first thing that doesn't fit. Share your printer, material, measurements and a photo of the joint. Keep tests on the bench. Animal use and field deployment are still open engineering work.
 
@@ -34,7 +34,7 @@ Run `python3 -I hardware/raptor1/verify.py` from the repository root to check th
 | [`docs/starling/`](docs/starling/) | Starling collar docs (same) |
 | [`docs/assembly/`](docs/assembly/) | Assembly pointers |
 | [`docs/firmware/`](docs/firmware/) | Pilot firmware spec and Rook gap list |
-| [Drover 1](hardware/drover1/) | Current printable build, Dimple 09D CAD, parts and fit checks |
+| [opencollar (alpha)](hardware/alpha/) | Current printable build, Dimple 09D CAD, parts and fit checks |
 | [Raptor 1](hardware/raptor1/) | Bench card, batch estimates, fit template, synthetic data and offline checks |
 | [`hardware/common/`](hardware/common/) | Shared CAD (`dims`, strap/clamp/insert), shared STLs |
 | [`hardware/rook/`](hardware/rook/) | Rook Node V1 CAD, STLs, print profiles, fit audit |

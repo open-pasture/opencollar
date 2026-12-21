@@ -1,4 +1,4 @@
-# Drover 1 · Bench record
+# opencollar (alpha) · Bench record
 
 Use one copy per attempt. Leave unmeasured fields blank. Keep failures for the next comparison.
 
@@ -16,4 +16,4 @@ Use one copy per attempt. Leave unmeasured fields blank. Keep failures for the n
 | Visible damage, support scars or interference | |
 | Result and one change for the next attempt | |
 
-Photograph the joint with a scale. Remove identifying details and location metadata before sharing. [Submit a build report](https://github.com/open-pasture/opencollar/issues/new?template=drover-build.md).
+Photograph the joint with a scale. Remove identifying details and location metadata before sharing. [Submit a build report](https://github.com/open-pasture/opencollar/issues/new?template=alpha-build.md).

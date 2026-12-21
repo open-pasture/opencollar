@@ -2,9 +2,9 @@
 
 ## 2026-12-21
 
-### Drover 1 · First housing started
+### opencollar (alpha) · First housing started
 
-We started one [Dimple 09D housing](../hardware/drover1/stl/Body.stl) in gray PETG on a P2S. Build 09D-001 began with the full shell to test a long print. The smaller registration test remains open. [Start there](../hardware/drover1/README.md) to check tolerances with less material. The printer acknowledged the job. Fit, component retention and field performance remain unverified.
+We started one [Dimple 09D housing](../hardware/alpha/stl/Body.stl) in gray PETG on a P2S. Build 09D-001 began with the full shell to test a long print. The smaller registration test remains open. [Start there](../hardware/alpha/README.md) to check tolerances with less material. The printer acknowledged the job. Fit, component retention and field performance remain unverified.
 
 ## 2026-11-03
 
