@@ -1,0 +1,40 @@
+Fixture sweep 300
+(1025, -2.0, 4, 'blank', 'blank', 0.97354, 1.55953)
+(1025, -2.0, 4, 'flush_reference', 'blank', 2.47263, 1.55953)
+(1025, -1.0, 4, 'blank', 'pad', 0.0, 1.54323)
+(1025, -1.0, 4, 'flush_reference', 'blank', 1.2365, 1.27996)
+(1025, 0.0, 4, 'blank', 'pad', 0.0, 2.5)
+(1025, 0.0, 4, 'flush_reference', 'pad+blank', 0.0, 1.0)
+(1025, 0.5, 4, 'blank', 'pad', 0.0, 2.62906)
+(1025, 0.5, 4, 'flush_reference', 'pad', 0.0, 1.12911)
+(1025, 1.0, 4, 'blank', 'pad', 0.0, 2.75791)
+(1025, 1.0, 4, 'flush_reference', 'pad', 0.0, 1.25814)
+(1025, 1.25, 4, 'blank', 'pad', 0.0, 2.82227)
+(1025, 1.25, 4, 'flush_reference', 'pad', 0.0, 1.32262)
+(1025, 2.0, 4, 'blank', 'pad', 0.0, 3.01499)
+(1025, 2.0, 4, 'flush_reference', 'pad', 0.0, 1.5159)
+flush_reference 0 0.0 0.0
+flush_reference -1 1.2365 1.2365
+flush_reference 1 0.0 0.0
+blank 0 0.0 0.0
+blank -1 0.0 0.0
+blank 1 0.0 0.0
+flush_reference touching 78 of 150 roll range 0.0 3.0
+blank touching 102 of 150 roll range -1.0 3.0
+Cell to lid (ignoring capture) 6.0 LED to lid 1.1999999999999993
+Nominal clip bore, cell OD, throat, spread per arm, residual radial gap after liner (19.6, 19, 16.22220700151493, 1.3888964992425343, 7.216449660063518e-16)
+Axial gaps at stop bounding planes 0.6000000000000014 1.3500000000000014
+Equivalent g 1
+cell 0.5394 N 1.665 kPa average shear assuming full load transfer
+carrier assumed 0.2452 N 1.202 kPa average shear assuming full load transfer
+Equivalent g 3
+cell 1.6181 N 4.994 kPa average shear assuming full load transfer
+carrier assumed 0.7355 N 3.605 kPa average shear assuming full load transfer
+Equivalent g 5
+cell 2.6968 N 8.324 kPa average shear assuming full load transfer
+carrier assumed 1.2258 N 6.009 kPa average shear assuming full load transfer
+Equivalent g 10
+cell 5.3937 N 16.647 kPa average shear assuming full load transfer
+carrier assumed 2.4517 N 12.018 kPa average shear assuming full load transfer
+Follower model extrema across hypothetical grid 0.06981 3.88221
+Selected solid PETG set only 286.991 g

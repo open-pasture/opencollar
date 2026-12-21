@@ -1,0 +1,9 @@
+group,rigid_crossings,wire_crossings
+switch,,180_wire29
+charger,78_bay,"117_wire4,121_wire8,158_wire21,159_wire22,174_wire23,175_wire24,176_wire25,177_wire26,178_wire27,179_wire28,180_wire29"
+controller,,"116_wire3,120_wire7,123_wire10,124_wire11,125_wire12,126_wire13,127_wire14,128_wire15,129_wire16,130_wire17,131_wire18,132_wire19,133_wire20,175_wire24,177_wire26,179_wire28,180_wire29"
+haptics,,"118_wire5,122_wire9,123_wire10,124_wire11,125_wire12,126_wire13,175_wire24,177_wire26,179_wire28,180_wire29"
+regulator,78_bay,"115_wire2,116_wire3,119_wire6,120_wire7"
+buzzer,,"127_wire14,128_wire15,129_wire16,130_wire17,131_wire18,132_wire19,133_wire20"
+cell,"151_clip,152_liner,153_clip,154_liner","158_wire21,159_wire22,174_wire23,176_wire25,178_wire27"
+carrier,"84_head,85_head,86_head,87_head",

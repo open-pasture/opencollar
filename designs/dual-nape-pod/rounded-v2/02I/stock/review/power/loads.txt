@@ -1,0 +1,4 @@
+A concurrent 216 above 500mA 138 peak 5V 945 peak input 1969
+A separate 216 above 500mA 72 peak 5V 700 peak input 1458
+B concurrent 72 above 500mA 0 peak 5V 345 peak input 719
+B separate 72 above 500mA 0 peak 5V 345 peak input 719

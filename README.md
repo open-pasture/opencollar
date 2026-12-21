@@ -6,6 +6,10 @@ Open hardware virtual-fence collar. Off-the-shelf parts, open protocol, works wi
 
 [open-pasture/opencollar](https://github.com/open-pasture/opencollar) is the source repository. Use `main` for merged work and [open pull requests](https://github.com/open-pasture/opencollar/pulls) for proposed changes.
 
+**[Pebble 02I · Lead physical prototype](designs/dual-nape-pod/rounded-v2/02I/HANDOFF.md)** is the current design for Matthew’s engineering review. Start with its [parts list](designs/dual-nape-pod/rounded-v2/02I/BOM.csv), [CAD and test results](designs/dual-nape-pod/rounded-v2/02I/README.md) and [review archive](designs/dual-nape-pod/rounded-v2/02I/02I.zip). The two powered pods are ready for an unpowered fit review. Charging, field use and animal use remain on hold.
+
+### Other prototype programs
+
 **[Raptor 1](hardware/raptor1/README.md)** is a bench experiment. The first question is whether a removable carrier can support repeatable GNSS recording over USB. Start with one fixture before repeating the test on five, then twenty. These are proposed batch sizes. The fixture is unbuilt and unsuitable for animal wear.
 
 Run `python3 -I hardware/raptor1/verify.py` from the repository root to check the synthetic example and packet without hardware. See the [iteration guide](docs/iteration.md) for comparing designs and [contributing guide](CONTRIBUTING.md) for CI and review.

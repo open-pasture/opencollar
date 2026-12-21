@@ -1,0 +1,37 @@
+cap.stl SHA256 dec87101fd2965a23fbbd9e1816fcd5547a7a602f098f05d34314cdfd9e52284
+base.stl SHA256 adad91e722ef770b2ec0f920ba9a9a87af8b24736892148351d267cc1998e953
+slot XY interval [-46.0, -34.0] [-10.0, 10.0] area 240.0
+solar opening area, unsupported tape area 240.0 0
+cap material Z over LED [29.0, 33.0]
+cap through hole at -65 -31 base solid intervals Z [0.0, 23.0]
+cap through hole at -65 31 base solid intervals Z [0.0, 23.0]
+cap through hole at 65 -31 base solid intervals Z [0.0, 23.0]
+cap through hole at 65 31 base solid intervals Z [0.0, 23.0]
+groove Y crossings [-45.5625, -44.2, -41.3, -39.5, 39.5, 41.3, 44.2, 45.5625]
+blank web Z intervals -4.65 -34.8 [0.0, 3.0]
+blank web Z intervals 4.65 -34.8 [0.0, 3.0]
+motor aperture raw shell Z []
+local face seal seat Z -65 -31 [0.0, 28.6]
+local face seal seat Z -65 31 [0.0, 28.6]
+local face seal seat Z 65 -31 [0.0, 28.6]
+local face seal seat Z 65 31 [0.0, 28.6]
+local lift 0 contact lost in 1 of 9
+local lift 0.05 contact lost in 3 of 9
+local lift 0.1 contact lost in 6 of 9
+local lift 0.15 contact lost in 8 of 9
+Local fill extrema 0.6666666666666669 1.047619047619048 overfull cases at zero lift 1
+nominal ring path 440.3849465488479
+nominal [134, 2, 1.5, 2.9, 0, 0.030727075095724254, 1.9699633822327574, 0.23856452686958107, 0.7006754990449047, 0.46996338223275735]
+ring cases 486
+lift 0 squeeze % 11.48 35.0 lost contact 0 of 81
+lift 0.1 squeeze % 6.11 30.18 lost contact 0 of 81
+lift 0.2 squeeze % 0.74 25.37 lost contact 0 of 81
+lift 0.3 squeeze % -4.62 20.55 lost contact 9 of 81
+lift 0.4 squeeze % -9.99 15.74 lost contact 27 of 81
+lift 0.5 squeeze % -15.35 10.92 lost contact 45 of 81
+fill range 0.542178955768771 0.9124663777806097
+first loss at lift 0.21388142162030777
+beam [130, 1500, 12, 2.8, 'pinned', 112.939753654438, 0.0008854278211547213, 0.0017708556423094426]
+beam [130, 1500, 12, 2.8, 'fixed', 22.5879507308876, 0.004427139105773607, 0.008854278211547214]
+beam [130, 1500, 91, 4, 'pinned', 5.108351934523809, 0.01957578516158398, 0.03915157032316796]
+beam [130, 1500, 91, 4, 'fixed', 1.0216703869047619, 0.0978789258079199, 0.1957578516158398]

@@ -1,0 +1,14 @@
+part,count,each_cm3,total_g_solid_PETG
+base,1,153.3975,194.815
+cap,1,43.1548,54.807
+plate,1,18.6695,23.71
+cell-saddle-two-required,2,0.6621,1.682
+rail-two-required,2,0.5298,1.346
+audio-foot-four-required,4,0.0403,0.205
+motor-core,1,1.074,1.364
+blank,1,3.3696,4.279
+stop,2,0.12,0.305
+led-stand,1,0.9094,1.155
+spool,1,1.9575,2.486
+keeper,1,0.4914,0.624
+supervisor-foot-two-required,2,0.084,0.213

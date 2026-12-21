@@ -1,5 +1,9 @@
 # Build log
 
+## 2026-12-20
+
+Selected [Pebble 02I](../designs/dual-nape-pod/rounded-v2/02I/HANDOFF.md) as the lead physical prototype for Matthew’s review. Both upper pods carry Bluetooth, sound and vibration. A also carries GPS and LTE. B retains a passive gauge. C remains a ballast concept. The review package records the CAD, parts allocation and open checks for radio performance, power, temperature and mechanical fit. No hardware release or shipment.
+
 ## 2026-11-03
 
 ### Auto shut-off: caretaker re-arm only (Cody)

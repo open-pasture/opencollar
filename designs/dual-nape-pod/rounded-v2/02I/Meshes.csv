@@ -1,0 +1,18 @@
+File,A,B,Notes
+stock/audio-foot-four-required.stl,4,4,Shared geometry
+stock/base.stl,1,1,Shared geometry
+stock/blank.stl,1,1,Shoulder closure
+stock/cap.stl,1,1,Shared geometry
+stock/carrier-gauge.stl,0,1,Optional passive gauge
+stock/cell-saddle-two-required.stl,2,2,Shared geometry
+stock/flex.stl,1,1,Compliant material TBD
+stock/keeper.stl,1,1,Lead spool keeper
+stock/led-stand.stl,1,1,Shared geometry
+stock/motor-core.stl,1,1,Shared geometry
+stock/pad.stl,1,1,Compliant material TBD
+stock/plate.stl,1,1,Shared geometry
+stock/rail-two-required.stl,2,2,Shared geometry
+stock/spool.stl,1,1,Shared geometry
+stock/stop.stl,2,2,Shared geometry
+stock/supervisor-foot-two-required.stl,2,2,Shared geometry
+stock/tracker-bridge.stl,1,0,A only

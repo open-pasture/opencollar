@@ -1,0 +1,51 @@
+assembly,per_axis_mm,directions_with_overlap_of_26,obstructions
+thermal card,0.1,0,
+thermal card,0.2,0,
+thermal card,0.3,0,
+thermal card,0.5,0,
+thermal card,1.0,9,barrier
+inhibit card,0.1,0,
+inhibit card,0.2,0,
+inhibit card,0.3,0,
+inhibit card,0.5,0,
+inhibit card,1.0,0,
+motor,0.1,0,
+motor,0.2,0,
+motor,0.3,17,core
+motor,0.5,25,core
+motor,1.0,25,core
+battery,0.1,0,
+battery,0.2,0,
+battery,0.3,12,"clip,saddle"
+battery,0.5,21,"clip,saddle"
+battery,1.0,25,"clip,saddle,stop"
+LED,0.1,0,
+LED,0.2,0,
+LED,0.3,0,
+LED,0.5,0,
+LED,1.0,9,base
+regulator,0.1,0,
+regulator,0.2,0,
+regulator,0.3,0,
+regulator,0.5,0,
+regulator,1.0,0,
+carrier,0.1,0,
+carrier,0.2,0,
+carrier,0.3,0,
+carrier,0.5,0,
+carrier,1.0,9,"wire3,wire7"
+core,0.1,24,flex
+core,0.2,24,flex
+core,0.3,24,flex
+core,0.5,24,flex
+core,1.0,24,flex
+blank,0.1,9,base
+blank,0.2,9,base
+blank,0.3,17,base
+blank,0.5,25,base
+blank,1.0,25,base
+plugs,0.1,0,
+plugs,0.2,0,
+plugs,0.3,0,
+plugs,0.5,0,
+plugs,1.0,0,

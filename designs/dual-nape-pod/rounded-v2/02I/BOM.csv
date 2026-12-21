@@ -1,0 +1,33 @@
+Function,Part or specification,A,B,C,Shared,Unit,Decision or verification
+Solar,Voltaic P124,1,1,0,0,panel,Two credited to inventory
+Storage,USE-18650-3500PCBJST,1,1,0,0,pack,Protected 3500 mAh typical. Verify polarity and pack size. Existing 2200 mAh cells spare
+Charger,Adafruit 4755 BQ24074,1,1,0,0,board,One credited to A. Charging on hold
+Temperature,TI TMP390EVM,1,1,0,0,kit,Detached sensor section requires resistor changes
+Backup sensor,Adafruit 372,1,1,0,0,bead,Verify wrapper contact
+Supervisor,TPS3840PH30DBVR,1,1,0,0,IC,Active high
+Adapter,Adafruit 1230 SOT-23 breakout,1,1,0,0,board,Count individual boards within assortment
+Timing,6.8 µF capacitor,1,1,0,0,part,Verify effective capacitance and discharge
+Bypass,100 nF capacitor,2,2,0,0,part,Supervisor and LED buffer
+Guard resistors,1.87k 16.2k 1.8k 10k 4.7k,1,1,0,0,set,One each per set. See power review
+5 V regulator,Pololu 4012 U3V40F5,1,0,0,0,board,Tracker load candidate
+5 V regulator,Pololu 2123 S7V8F5,0,1,0,0,board,Local cues
+Bluetooth,Seeed XIAO nRF52840,1,1,0,0,board,Independent local controllers
+Haptic driver,Adafruit 2305 DRV2605L,1,1,0,0,board,Confirm motor compatibility
+Vibration,10 × 2.7 mm ERM,1,1,0,0,motor,Exact SKU and acceleration open
+Sound,SparkFun BOB-24474,1,1,0,0,board,Check closed-shell sound
+Indicator,Adafruit 1612,1,1,0,0,pixel,Individual pixels
+Level shifting,AHCT1G125 and 330 Ω series resistor,1,1,0,0,set,Package and termination open
+Tracker,Makerdiary nRF9151 Connect Kit,1,0,0,0,kit,Inventory credit. Separate MAX-M10S spare
+Antenna,Kit LTE flex and GPS patch with coax,1,0,0,0,pair,Included in kit allowance. Verify presence and sizes
+Cellular,Hologram nano-SIM,1,0,0,0,SIM,Verify inventory and service
+Motion,Adafruit 4502 ISM330DHCX,1,0,0,0,board,Inventory credit
+Harness,JST-PH leads and insulated wiring,1,1,0,0,set,Confirm actual lengths and service loops
+Bonds,4920 tape and insulators and thermal interface and liner,1,1,0,0,set,Check compatibility and retention
+Seal,Perimeter gasket and fastener seals and feedthrough fill,1,1,0,0,set,Materials and compression unqualified
+Housing,Printed parts per Meshes.csv,1,1,0,0,set,Use variant quantities
+Lid,M3 × 6 button head,4,4,0,0,screw,Proposed. Verify seal and engagement
+Clamp,M3 × 10 or M3 × 12 button head,4,4,0,0,screw,Choose 10 for 3 mm compressed belt or 12 for 4 mm
+Threads,M3 inserts,8,8,0,0,insert,Confirm pilot with insert sample
+Internal hardware,Rail and spool and buzzer fasteners,1,1,0,0,set,Four rail positions plus one spool and four buzzer positions. Final sizes open
+Ballast,104 × 44 × 11 mm steel and retained housing,0,0,1,0,assembly,Concept only. No released C meshes or hardware
+Belt,50.8 mm strap with closure and release,0,0,0,1,set,Confirm length and release performance

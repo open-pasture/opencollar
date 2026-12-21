@@ -1,0 +1,12 @@
+cold min, nominal, max C 1.408 3.5 5.592
+hot min, nominal, max C 43.207 47.153 51.506
+{'duty': 0, 'battery_mW': 36.74, 'dark_days': 11.749, 'neutral_PSH_day': 1.394}
+{'duty': 0.01, 'battery_mW': 40.269, 'dark_days': 10.719, 'neutral_PSH_day': 1.528}
+{'duty': 0.05, 'battery_mW': 54.387, 'dark_days': 7.937, 'neutral_PSH_day': 2.063}
+{'duty': 1, 'battery_mW': 389.681, 'dark_days': 1.108, 'neutral_PSH_day': 14.782}
+Counts runtime thermal NTC LED lockout 50 270 34 4 1080
+Outside charge limits in reference grid 103
+{'ambient_C': 35, 'incident_W_m2': 1000, 'coupled': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 0, 'T120_C': 49.862, 'in_window_min': 13, 'potential_Wh': 0.1371, 'net_Wh': 0.0636}
+{'ambient_C': 35, 'incident_W_m2': 1000, 'coupled': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 0.01, 'T120_C': 49.879, 'in_window_min': 13, 'potential_Wh': 0.1371, 'net_Wh': 0.0565}
+{'ambient_C': 35, 'incident_W_m2': 1000, 'coupled': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 0.05, 'T120_C': 49.948, 'in_window_min': 13, 'potential_Wh': 0.1371, 'net_Wh': 0.0283}
+{'ambient_C': 35, 'incident_W_m2': 1000, 'coupled': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 1, 'T120_C': 51.578, 'in_window_min': 12, 'potential_Wh': 0.1265, 'net_Wh': -0.6528}

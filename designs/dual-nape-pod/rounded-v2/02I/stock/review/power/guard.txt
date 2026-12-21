@@ -1,0 +1,29 @@
+Static edges incl +/-2 C sensing offset 6.5 41.5
+Static 80 MR high fraction min 0.8472009791240228 open max 0.4219800181653043 CE floating min 1.9471420108895607
+Unresolved states 28
+Known unsafe logic, excluding unresolved states ['CE_ground', 'detached_sensor', 'signal_high']
+5–40 reference ramps outside rating 14 96
+5–40 reference 35C sun {'ambient': 35, 'irradiance': 1000, 'coupling': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 0, 'T120': 49.862, 'charge_window_min': 13, 'direct_Wh': 0.0735, 'charge_Wh': 0.1291, 'draw_Wh': 0.0, 'net_Wh': 0.1291}
+Scenarios [27, 80, 224, 96, 16, 1080]
+Dark days at fresh LED off [8.827, 10.91, 11.749]
+5–40 reference lag 5 minimum cold, maximum hot 0.8 44.2
+5–40 reference lag 10 minimum cold, maximum hot 0.3 44.7
+5–40 reference lag 15 minimum cold, maximum hot -0.2 45.2
+5–40 reference lag 30 minimum cold, maximum hot -1.7 46.7
+5–40 reference lag 60 minimum cold, maximum hot -4.7 49.7
+5–40 reference lag 120 minimum cold, maximum hot -10.7 55.7
+5 40 96 paired misses 14
+through 10 s 0.3 44.7
+through 30 s -1.7 46.7
+hot sun {'ambient': 35, 'irradiance': 1000, 'coupling': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 0, 'T120': 49.862, 'charge_window_min': 13, 'direct_Wh': 0.0735, 'charge_Wh': 0.1291, 'draw_Wh': 0.0, 'net_Wh': 0.1291}
+mean charge-enabled min per lit LED-off two-hour scenario 52.583333333333336
+10 38 96 paired misses 7
+through 10 s 5.3 42.7
+through 30 s 3.3 44.7
+hot sun {'ambient': 35, 'irradiance': 1000, 'coupling': 0.4, 'K_W': 5, 'J_K': 400, 'duty': 0, 'T120': 49.862, 'charge_window_min': 7, 'direct_Wh': 0.0735, 'charge_Wh': 0.0695, 'draw_Wh': 0.0, 'net_Wh': 0.0695}
+mean charge-enabled min per lit LED-off two-hour scenario 43.25
+Failed lags 5 40 [60, 120]
+Failed lags 10 38 [60, 120]
+Cold delay ms min/nom/max 1716.3740958537287 4208.8216 7144.928628814896
+Fresh start exposures 0 of 75
+Quasistatic ramp samples 1809
