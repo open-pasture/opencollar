@@ -9,6 +9,7 @@ CI (`.github/workflows/ci.yml`) runs these. Run them before you push. This is th
 - `scripts/check-iteration.sh`
 - `python3 -I scripts/package-alpha.py`
 - `python3 -I hardware/raptor1/verify.py`
+- `python3 -I hardware/controller/rounds/01-sense/verify.py`
 - `make -C firmware/tests/host`
 - `scripts/check-no-wall-clock.sh`
 - `scripts/check-vectors.sh origin/main`

@@ -1,0 +1,40 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T14:47:20",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/3243f4e5-c914-5583-9547-8cd7c366813d",
+            "violations": []
+        },
+        {
+            "path": "/power/",
+            "uuid_path": "/3243f4e5-c914-5583-9547-8cd7c366813d/5ee7f4c2-5040-5436-800d-bd4af302b0cb",
+            "violations": []
+        },
+        {
+            "path": "/compute/",
+            "uuid_path": "/3243f4e5-c914-5583-9547-8cd7c366813d/dfc13e9e-1000-56f3-bfdc-2f9183f5be6c",
+            "violations": []
+        },
+        {
+            "path": "/radio/",
+            "uuid_path": "/3243f4e5-c914-5583-9547-8cd7c366813d/319553b1-22f6-53e1-ab20-bb8997a14e68",
+            "violations": []
+        },
+        {
+            "path": "/interconnect/",
+            "uuid_path": "/3243f4e5-c914-5583-9547-8cd7c366813d/f7b3a54e-81ce-5aa7-b270-667d06d06176",
+            "violations": []
+        }
+    ],
+    "source": "controller.kicad_sch"
+}
