@@ -1,0 +1,16 @@
+design,part,count,infill_pct,supports,grams_each,minutes_each,part_only_g
+10A,CrestBody,1,15,0,85.7,155,85.7
+10A,CrestLid,1,15,0,43.1,79,43.1
+10A,Saddle,2,15,0,17.4,48,17.4
+10A,ThroatShoe,1,15,0,34.6,74,34.6
+10A,EarBody,2,15,0,12.5,36,12.5
+10A,EarLid,2,15,0,3.9,19,3.9
+10A,EarKeeper,2,15,0,4.4,20,4.4
+10A,coupons/SealCornerBody,0,15,0,2.8,22,2.8
+10A,coupons/SealCornerLid,0,15,0,4.5,21,4.5
+09D,Body,3,10,1,139.1,389,104.4
+09D,A,1,15,1,47.1,94,46.5
+09D,B,1,15,0,39.2,71,39.2
+09D,C,1,15,0,38.2,70,38.2
+09D,Plate,3,15,0,12.7,33,12.7
+09D,Cassette,1,15,1,26.9,73,26.5

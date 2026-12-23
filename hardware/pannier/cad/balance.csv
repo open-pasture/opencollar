@@ -1,0 +1,25 @@
+layout,neck,top_heavy_pull_N_per_m,settles_mm,stiffness_N_per_m,comes_back_from_deg,strongest_pull_N
+"same mass, all on the ridge",small,181.7,,0,0,0.0
+"same mass, all on the ridge",middle,115.4,,0,0,0.0
+"same mass, all on the ridge",large,90.9,,0,0,0.0
+"11A, no throat weight",small,12.4,,0,0,0.0
+"11A, no throat weight",middle,14.3,,0,0,0.0
+"11A, no throat weight",large,16.0,,0,0,0.0
+"11A, 0 bars (53 g)",small,12.4,,0,0,0.0
+"11A, 0 bars (53 g)",middle,14.3,,0,0,0.0
+"11A, 0 bars (53 g)",large,16.0,,0,0,0.0
+"11A, 1 bars (310 g)",small,12.4,14,54,52,2.8
+"11A, 1 bars (310 g)",middle,14.3,23,27,28,3.3
+"11A, 1 bars (310 g)",large,16.0,35,14,15,3.4
+"11A, 2 bars (568 g)",small,12.4,6,121,84,5.2
+"11A, 2 bars (568 g)",middle,14.3,10,73,55,3.9
+"11A, 2 bars (568 g)",large,16.0,13,53,46,3.2
+"11A, 3 bars (825 g)",small,12.4,4,184,180,7.6
+"11A, 3 bars (825 g)",middle,14.3,6,115,180,6.0
+"11A, 3 bars (825 g)",large,16.0,8,87,180,5.1
+"11A as drawn, weight trimmed",small,12.4,0,121,88,5.1
+"11A as drawn, weight trimmed",middle,14.3,0,73,59,3.7
+"11A as drawn, weight trimmed",large,16.0,0,54,50,2.9
+option: Adafruit 354 battery (1300 g),small,12.1,1,125,180,4.6
+option: Adafruit 354 battery (1300 g),middle,13.5,2,76,75,3.5
+option: Adafruit 354 battery (1300 g),large,14.9,2,57,63,2.8

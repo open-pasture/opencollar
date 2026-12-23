@@ -1,0 +1,17 @@
+core,colour,awg,tracker_end,battery_end,carries
+1,red,26,JST-PH 8 plug pin 8 (J_HBUS),2 A axial fuse under heat-shrink then battery lead pin 1,Battery +
+2,green,26,JST-PH 8 plug pin 3,Battery lead pin 2,Ground
+3,blue,26,JST-PH 8 plug pin 7,Far panel lead pin 3 and thermistor and JST-SH 4 plug pin 1,Ground
+4,brown,26,JST-SH 3 plug pin 3 (J_SOL),Far panel lead pin 1,Far panel +
+5,grey,26,JST-PH 8 plug pin 5,10K B3950 thermistor,Battery temperature
+6,pink,26,JST-SH 4 plug pin 2 (CUE_R),JST-SH 4 plug pin 2,Switched 3.3 V for the far buzzer and motor
+7,white,26,JST-PH 8 plug pin 1,JST-SH 4 plug pin 3,SDA
+8,yellow,26,JST-PH 8 plug pin 4,JST-SH 4 plug pin 4,SCL
+tail 60 mm,red,28,JST-SH 3 plug pin 1 (J_SOL),Near panel lead pin 1 (in the tracker pod),Near panel +
+tail 60 mm,black,28,JST-SH 3 plug pin 2 (J_SOL),Near panel lead pin 3 (in the tracker pod),Near panel ground
+note,,,,Battery lead: JST-PH 2 wire-side socket that takes the pack's own plug. Check + and - against the pack before ordering,
+note,,,,Panel leads: JST-PH 3 wire-side socket with pin 2 empty. The panels carry the matching plug,
+note,,,JST-PH 8 pins 2 and 6 and CUE_R pins 1 and 3 and 4 stay empty,,
+note,,,Cable: igus CF98.PLUS.01.08. Its eight cores have exactly these colours. 160 mm of jacket then 110 mm of loose cores at the tracker end and 90 mm at the battery end,,
+note,,,JST-SH contacts take 28 to 32 AWG only. Splice each SH plug on with its own 28 AWG lead and cover the joint with heat-shrink,,
+note,,,Fuse: Littelfuse 0251002.MXL. 2 A and 2.8 x 7.1 mm. The rating is a proposal,,

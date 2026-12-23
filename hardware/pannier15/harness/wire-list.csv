@@ -1,0 +1,13 @@
+colour,awg,carries,from,from_pin,to,to_pin,length_mm,notes
+red,26,Battery + (through F1),P1,8,P6,mates pack's red wire,360,F1 in line at the battery end
+green,26,Battery -,P1,3,P6,mates pack's black wire,360,
+brown,26,Panel B +,P2,3,P5,1,360,28 AWG lead spliced on at P2
+blue,26,Ground,P1,7,P5,3,360,one join feeds P5 and TH1 and P7
+blue,26,Ground,P1,7,TH1,either leg,360,one join feeds P5 and TH1 and P7
+blue,26,Ground,P1,7,P7,1,360,28 AWG lead spliced on at P7; one join feeds P5 and TH1 and P7
+grey,26,Thermistor,P1,5,TH1,either leg,360,
+pink,26,3.3 V,P3,2,P7,2,360,28 AWG lead spliced on at P3; 28 AWG lead spliced on at P7
+white,26,Data,P1,1,P7,3,360,28 AWG lead spliced on at P7
+yellow,26,Clock,P1,4,P7,4,360,28 AWG lead spliced on at P7
+red,28,Panel A +,P2,1,P4,1,60,"outside the cable, tracker end only"
+black,28,Panel A -,P2,2,P4,3,60,"outside the cable, tracker end only"

@@ -1,0 +1,33 @@
+stage,item,quantity,unit,location,selection_or_check
+print,PETG,240,g,All,Slicer estimate for one collar without coupons or retries
+print,CrestBody.stl,1,piece,Crest,Print after the ear pod and seal corner pass
+print,CrestLid.stl,1,piece,Crest,Print face down as supplied
+print,Saddle.stl,2,pieces,Crest and throat,Same part in both places
+print,ThroatShoe.stl,1,piece,Throat,
+print,EarBody.stl,2,pieces,Ears,Same part on both sides
+print,EarLid.stl,2,pieces,Ears,Bonded on
+print,EarKeeper.stl,2,pieces,Ears,
+fit,Brass M3 x 4 heat-set insert,22,pieces,All,Adafruit 4255. Crest 14 and throat 4 and ears 4
+fit,Stainless M3 x 8 low-profile button screw,6,pieces,Crest lid,Head must fit a 6.6 mm by 2.2 mm recess
+fit,Stainless M3 x 12 low-profile button screw,12,pieces,Clamps,Crest 4 and throat 4 and ears 4. For strap 3 to 4 mm thick when squeezed
+fit,Stainless M3 x 6 screw,4,pieces,Carrier board,
+fit,Silicone cord 2 mm,500,mm,Crest lid,Modeled length 487 mm
+fit,Mild steel flat bar 2 x 1/4 in cut to 4 in,3,pieces,Throat,About 772 g together. Remove burrs and coat against rust
+fit,Nylon webbing up to 50.8 mm wide,1,length,Strap,Release and breakaway still unsolved
+fit,M6 x 0.75 ePTFE vent,1,piece,Crest floor,Tap the 5.2 mm hole
+fit,Neutral-cure silicone and thin foam,1,set,Crest and ears,Cable holes and battery and patch pads
+fit,Acoustic membrane 14 mm,2,pieces,Ear lids,Inside face over the sound holes
+electronics,OpenCollar carrier board rev A3,1,piece,Crest,Not ordered. See hardware/carrier/SPEC.md
+electronics,Makerdiary nRF9151 Connect Kit with flexible LTE antenna,1,piece,Crest,Plugs into the carrier
+electronics,SparkFun MAX-M10S breakout,1,piece,Crest,Plugs into the carrier
+electronics,ISM330 motion breakout,1,piece,Crest,Plugs into the carrier
+electronics,1575R-A GNSS patch,1,piece,Crest,Measure it first. CAD assumes 35 x 35 x 7 mm
+electronics,Short right-angle SMA plug or adapter,1,piece,Crest,Must fit in 10 mm beside the MAX-M10S
+electronics,Adafruit 354 battery pack 4400 mAh,1,piece,Crest,CAD uses 69 x 37 x 18 mm. Confirm stock and charge temperature limits
+electronics,10K NTC B3950,1,piece,Crest,On the battery
+electronics,Voltaic P124 solar panel,1,piece,Crest lid,66 x 113 x 3.1 mm
+electronics,SparkFun Qwiic Buzzer BOB-24474,2,pieces,Ears,Set the second address to 0x5B
+electronics,Adafruit DRV2605L 2305 with 10 x 2.7 mm coin motor,2,pieces,Ears,Both share one address
+electronics,Qwiic cable 200 mm,1,piece,+X ear,Needs 155 mm with slack
+electronics,Qwiic cable 300 mm,1,piece,-X ear,Needs 213 mm with slack
+electronics,Short 4-wire link,2,pieces,Ears,Buzzer to vibration driver
