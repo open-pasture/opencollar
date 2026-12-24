@@ -14,10 +14,11 @@ Balance is the knock the collar still swings home from. Our limit is 40°. Ospre
 
 ## Change on the A3 carrier before ordering it
 
-1. **Screw holes H5 and H6.** Clear all copper within 2.5 mm of each centre. Tracks run as close as 1.5 mm, under metal standoffs. Checked on the routed board.
-2. **R17.** Leave it off. It wastes about 7.8 mAh a day on every collar (calculated).
-3. **CUE_L.** Leave this socket off. It would bypass Swift's timeout.
-4. **Worth considering:** an 8-pin socket for the card and thermistor wires, and a power switch for the card.
+1. **R17.** Leave it off. It wastes about 7.8 mAh a day on every collar (calculated).
+2. **CUE_L.** Leave this socket off. It would bypass Swift's timeout.
+3. **Worth considering:** an 8-pin socket for the card and thermistor wires, and a power switch for the card.
+
+**Already fixed on the drawing (#54):** tracks ran under the metal at all six screw holes, H1 to H6. They now go round it, and KiCad's rule check guards each hole. Use no washers on H1 to H4, because an M3 washer reaches past the clear area.
 
 ## Firmware every collar needs
 
