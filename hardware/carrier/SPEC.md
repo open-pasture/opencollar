@@ -270,14 +270,17 @@ Placement as drawn by `layout.py` (top view, origin top-left, x right, y down; r
 **Mounting:**
 - H1, H2 (M3) are under the Kit, on the centre line between its rows.
 - H3, H4 (M3) are the MAX-M10S's two far-corner holes. M3 male-female standoffs there both hold the M10S and screw the carrier down to the box posts.
-- H5, H6 are the ISM330's M2 standoffs.
+- H5, H6 are the ISM330's M2 standoffs. No copper comes within 2.5 mm of either centre, on both layers: the 4 mm hex standoff reaches 2.31 mm and the screw head below it 2.0 mm.
+- Nothing metal at H1–H4 touches copper either. On top, no copper comes within 3.2 mm of H1 and H2 (M3 screw heads, up to 3.0 mm) or 3.4 mm of H3 and H4 (5.5 mm hex standoffs, 3.18 mm to a corner). **Use no washers:** an M3 washer reaches 3.5 mm.
+- Below, H1–H4 sit on printed posts. Tracks and vias stay 2.5 mm clear, enough for a brass insert in the post. The ground pour stays, so such an insert may touch ground.
+- Rule areas at all six holes make DRC enforce this.
 - Assembly order: carrier into the box first, then the plugged boards.
 
 Height above the board: each plugged board sits ~11 mm up (8.5 mm socket + the pins' 2.5 mm plastic spacer), and the tallest part on any of them is ~3.3 mm (the USB-C or SMA). So **~17 mm from the board's top face** (question 7 refines this).
 
 Board: 2 layers, 1.6 mm FR-4, 1 oz, lead-free HASL, green. Ground pour both sides.
 
-**Routing:** Inky (HeyPCB) routed the board; `finish_routing.py` re-placed the charger passives by pin and rerouted that block. The routed board is `pcb/carrier.kicad_pcb`: KiCad DRC is clean at every severity. Power nets are 0.5 mm (0.25 mm fingers on U1's 0.5 mm-pitch pins), 3V3 rails 0.4 mm, signals 0.25 mm. GND is poured both sides with stitching vias, and vias are tented.
+**Routing:** Inky (HeyPCB) routed the board; `finish_routing.py` re-placed the charger passives by pin and rerouted that block. `hole_clearance.py` then bent the tracks round all six screw holes (2026-12-24). The routed board is `pcb/carrier.kicad_pcb`: KiCad DRC is clean at every severity. Power nets are 0.5 mm (0.25 mm fingers on U1's 0.5 mm-pitch pins), 3V3 rails 0.4 mm (0.3 mm for 2 mm beside C8), signals 0.25 mm. GND is poured both sides with stitching vias, and vias are tented.
 
 ## 9. Power budget
 
