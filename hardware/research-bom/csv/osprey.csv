@@ -1,0 +1,74 @@
+list,part,quantity,unit,unit_usd,line_usd,price_basis,note
+approved list,Makerdiary nRF9151 Connect Kit,1,kit,49.00,49.00,Listed,
+approved list,Hologram Hyper nano-SIM (4FF),1,card,3.00,3.00,Listed,
+approved list,Adafruit 4502 ISM330DHCX,1,board,19.95,19.95,Listed,
+approved list,Adafruit 4885 SHT40,1,board,5.95,5.95,Listed,
+approved list,Adafruit 4682 microSD SPI,1,board,3.50,3.50,Listed,
+approved list,SanDisk High Endurance SDSQQNR-032G-GN6IA,1,32 GB card,30.24,30.24,Listed,
+approved list,Adafruit 5580 MAX17048,1,board,5.95,5.95,Listed,PROPOSED swap: battery monitor
+approved list,Adafruit 5832 INA228,3,board,13.46,40.38,Listed,
+approved list,"Voltaic P124, 6 V ETFE",2,panel,12.60,25.20,Listed,
+approved list,"Adafruit 353, protected 1S 6600 mAh",1,pack,24.50,24.50,Listed,not approved
+approved list,Adafruit 4755 BQ24074,1,board,14.95,14.95,Listed,"PROPOSED swap: carrier, same chip"
+approved list,"Adafruit 372, 10 kΩ NTC",2,probe,3.60,7.20,Listed,
+approved list,Pololu 4012 U3V40F5,1,board,9.15,9.15,Listed,PROPOSED swap: not needed
+approved list,Pololu 2830 D24V10F3,1,board,12.83,12.83,Listed,PROPOSED swap: the Kit's own 3.3 V
+approved list,Independent charge guard and power isolation,1,set,35.00,35.00,Allowance,no circuit yet
+approved list,SparkFun PRT-17259 flexible Qwiic 100 mm,5,lead,1.95,9.75,Listed,PROPOSED swap: 3 of 50 mm
+approved list,Module carrier and keyed headers,1,set,25.00,25.00,Allowance,not ordered
+approved list,Sealed A–B harness and panel leads,1,set,18.00,18.00,Allowance,not ordered
+approved list,Internal mounts and insulation,1,set,12.00,12.00,Allowance,
+approved list,Sealing and panel attachment,1,set,15.00,15.00,Allowance,
+approved list,PETG for Dimple 09D bench housings,612,g,0.03,15.30,Allowance,"PROPOSED swap: 15A prints, 203 g"
+approved list,Adafruit 4255 M3 × 4 brass insert,24,insert,0.12,2.86,Listed,PROPOSED swap: 28 square nuts
+approved list,M3 × 6 stainless button screw,12,screw,0.10,1.20,Allowance,PROPOSED swap: 12 of M3 × 16
+approved list,M3 × 10 or M3 × 12 stainless button screw,12,screw,0.11,1.32,Allowance,PROPOSED swap: 8 of M3 × 10
+approved list,Heritage 48 in blue cow neck strap,1,strap,23.10,23.10,Sep 2026,
+approved list,Release and closure prototype,1,set,20.00,20.00,Allowance,no design yet
+approved list,C cassette inert shims and retention,1,set,9.00,9.00,Allowance,PROPOSED swap: steel throat bar
+approved list,Weather-resistant identification,1,set,2.00,2.00,Allowance,no design yet
+approved list,SparkFun GPS-18037 MAX-M10S breakout,1,board,45.95,45.95,Sep cart,
+approved list,Compact GNSS antenna and short SMA lead,1,set,25.00,25.00,Allowance,"now 2 Quectel, about $6 each"
+approved list,"GNSS load switch, harness and retention",1,set,15.00,15.00,Allowance,switch is on the carrier
+15A case,PETG,206,g,,,not priced,changed on Osprey. See osprey/ in research-r1
+15A case,TPU 95A,12,g,,,not priced,2 plates. Slicer figure 62 g for 5 with 2 spare boots
+15A case,TrackerBase.stl,1,pieces,,,not priced,With posts for the SHT40 and both INA228s and the microSD board
+15A case,"TrackerShell, Osprey's own",1,pieces,,,not priced,changed on Osprey. See osprey/ in research-r1
+15A case,BatteryBase.stl,1,pieces,,,not priced,Sound holes are printed closed. Only Swift drills them
+15A case,BatteryShell.stl,1,pieces,,,not priced,Break the ribs out of the solar panel tray
+15A case,PodSaddle.stl,2,pieces,,,not priced,One shape for all neck sizes
+15A case,ThroatSaddle.stl,1,pieces,,,not priced,Holds four nuts
+15A case,Bridge.stl,1,pieces,,,not priced,TPU. The strap threads through it
+15A case,Boot.stl,2,pieces,,,not priced,TPU. One shape for both pods
+15A case,tools/PadTemplate.stl,1,pieces,,,not priced,Knife guide for the neoprene
+15A case,tools/BootSpacer750 and 1070 and 1300.stl,1,pieces,,,not priced,Sets the cable length between the pods for a small or middle or large neck
+15A case,Stainless M3 x 16 low-profile button screw,12,pieces,,,not priced,Head 5.7 mm across
+15A case,Stainless M3 x 20 low-profile button screw,4,pieces,,,not priced,From outside through the steel. Never longer: they point at the neck
+15A case,Stainless M3 x 10 low-profile button screw,8,pieces,,,not priced,For strap 3 to 4 mm thick when squeezed
+15A case,Stainless M3 x 5 screw,4,pieces,,,not priced,Two under the Kit and two under the empty GNSS place. Osprey uses 11 mm standoffs for the last two
+15A case,Stainless M3 thin square nut DIN 562,28,pieces,,,not priced,5.5 x 1.8 mm. Slides in from the side. Replaces every heat-set insert
+15A case,M2 female-female standoff 11 mm with two M2 x 5 screws each,2,sets,,,not priced,Under the free edge of the IMU
+15A case,M2 x 12 pan-head screw for plastic,2,pieces,,,not priced,Solar INA228 through two spacers and the SHT40 into its posts
+15A case,M2 x 4 pan-head screw for plastic,2,pieces,,,not priced,Battery INA228. Never longer: the floor is under it
+15A case,M2 x 6 pan-head screw for plastic,6,pieces,,,not priced,microSD board and charge guard
+15A case,Nylon spacer 5 mm long for M2 and 5 mm round,2,pieces,,,not priced,Between the SHT40 and the solar INA228
+15A case,2.54 mm male pin strip,1,strips of 40,,,not priced,9 pins per collar for the IMU. Soldered by hand. Check that the Kit comes with its own
+15A case,O-ring AS568-047 silicone 50A,2,pieces,,,not priced,Soft one only. A usual 70A ring pushes the lid open between screws
+15A case,Cable tie 2.5 mm wide,2,pieces,,,not priced,
+15A case,Self-fusing rubber mastic tape 1.65 mm,1,roll,,,not priced,Such as 3M Scotch 2228. Cut 7 mm wide for the boots
+15A case,Round ePTFE vent sticker 12 mm outside and 8 mm inside,2,pieces,,,not priced,Inside over the four small holes
+15A case,Outdoor acrylic foam tape 0.64 mm,1,roll,,,not priced,Solar panels
+15A case,Nylon-faced closed-cell neoprene 5 mm thick 78 x 64 mm,1,pieces,,,not priced,Cut with the template. The strap goes through two slits
+15A case,Qwiic cable 50 mm,3,pieces,,,not priced,Such as Adafruit 4399. PROPOSED in place of the approved 100 mm leads: check that two of the three reach before buying all
+15A case,1N5819 Schottky diode DO-41,2,pieces,,,not priced,One in each panel's + before the solar INA228
+15A case,10 k 1% resistor and 100 nF and 10 uF capacitors,1,sets,,,not priced,On the microSD board. The 10 k feeds thermistor 2
+15A case,30 AWG silicone wire 60 mm,7,pieces,,,not priced,microSD loom
+15A case,JST-PH 3 plug pigtail,2,pieces,,,not priced,Soldered to each solar panel. Pin 1 + and pin 3 -. Mates with the harness
+15A case,1.25 mm 2-pin pigtail,1,pieces,,,not priced,Kit battery plug to the carrier's two holes
+15A case,Neutral-cure silicone sealant,1,tube,,,not priced,Closes the nose's mouth and the hole for the GNSS lead. Holds the thermistors
+15A case,Quectel YFGA025E3DM GPS antenna,2,pieces,,,not priced,only on Osprey
+15A case,SMA plug to U.FL jack adapter,1,pieces,,,not priced,only on Osprey
+15A case,Qwiic cable 100 mm,1,pieces,,,not priced,only on Osprey
+15A case,M3 x 11 male-female standoff,2,pieces,,,not priced,only on Osprey
+15A case,30 AWG wire 15 to 20 mm,5,pieces,,,not priced,only on Osprey
+15A case,Steel throat bar 2 x 4 3/4 x 1/2 in,1,pieces,,,not priced,changed on Osprey. See osprey/ in research-r1

@@ -1,0 +1,47 @@
+source,item,for_1,for_20_with_spares,unit,location,selection_or_check
+print,PETG,204,4500,g,All,30 plates with TPU. 4080 g is the slicer figure for 20
+print,TPU 95A,12,350,g,Nape and pods,Slicer figure 248 g for 20 with 8 spare boots
+print,TrackerBase.stl,1,20,pieces,Tracker pod,
+print,TrackerShell.stl,1,20,pieces,Tracker pod,Print after measuring the GNSS patch: it slides into the nose. Break the ribs out of the solar panel tray
+print,BatteryBase.stl,1,20,pieces,Battery pod,
+print,BatteryShell.stl,1,20,pieces,Battery pod,Break the ribs out of the solar panel tray
+print,PodSaddle.stl,2,40,pieces,Both pods,One shape for all neck sizes
+print,ThroatSaddle.stl,1,20,pieces,Throat,Holds four nuts
+print,Bridge.stl,1,20,pieces,Nape,TPU. The strap threads through it
+print,Boot.stl,2,48,pieces,Both pods,TPU. One shape for both pods
+print,tools/PadTemplate.stl,1,1,piece,Bench,Knife guide for the neoprene
+print,tools/BootSpacer750 and 1070 and 1300.stl,1,1,set,Bench,Sets the cable length between the pods for a small or middle or large neck
+shelf,Stainless M3 x 16 low-profile button screw,12,260,pieces,Lids,Head 5.7 mm across
+shelf,Stainless M3 x 20 low-profile button screw,4,90,pieces,Throat,From outside through the steel. Never longer: they point at the neck
+shelf,Stainless M3 x 10 low-profile button screw,8,180,pieces,Pod clamps,For strap 3 to 4 mm thick when squeezed
+shelf,Stainless M3 x 5 screw,4,90,pieces,Carrier board,Two under the Kit and two on the standoffs
+shelf,Stainless M3 thin square nut DIN 562,28,620,pieces,All,5.5 x 1.8 mm. Slides in from the side. Replaces every heat-set insert
+shelf,M3 male-female standoff 11 mm,2,44,pieces,Carrier board,Male thread 5 mm or shorter
+shelf,M2 female-female standoff 11 mm with two M2 x 5 screws each,2,44,sets,Carrier board,Under the free edge of the ISM330. A 270-piece M2 kit has ten 11 mm ones and the screws
+shelf,2.54 mm male pin strip,1,22,strips of 40,Carrier board,21 pins per collar. 8 and 4 for the MAX-M10S and 9 for the ISM330. Soldered by hand. The Kit comes with its own
+shelf,O-ring AS568-047 silicone 50A,2,45,pieces,Lids,Soft one only. A usual 70A ring pushes the lid open between screws
+shelf,Cable tie 2.5 mm wide,2,50,pieces,Cable boots,
+shelf,Self-fusing rubber mastic tape 1.65 mm,1,2,rolls,Cable boots and the nose,Such as 3M Scotch 2228. Cut 7 mm wide for the boots
+shelf,Round ePTFE vent sticker 12 mm outside and 8 mm inside,4,90,pieces,Pod floors,One over the sound holes and one over the vent holes in each pod. Sold in packs of 100. Sound loss and water rating untested
+shelf,Soft closed-cell foam 3 mm thick,2,45,rings,Pod floors,Between the printed wall and the buzzer board. Oval 15.2 x 17.8 mm outside and 1.4 mm wide
+shelf,Outdoor acrylic foam tape 0.64 mm and 1 mm foam tape and super glue,1,1,set,Both pods,Panels and driver boards and buzzer pins
+shelf,Nylon-faced closed-cell neoprene 5 mm thick 78 x 64 mm,1,22,pieces,Nape,Cut with the template. The strap goes through two slits
+shelf,Nylon strap 1 3/4 in (44.45 mm) wide 3 to 4 mm thick,1,21,pieces,Strap,Cattle neck strap with its own buckle. One plain end must pass a 46.5 x 8.5 mm slot. Only this width fits. Breakaway still unsolved
+shelf,Qwiic cable 50 mm,2,42,pieces,Both pods,Buzzer to driver
+shelf,Qwiic cable 100 mm,1,21,pieces,Tracker pod,Carrier CUE_L to the near buzzer
+shelf,JST-PH 3 plug pigtail,2,42,pieces,Both pods,Soldered to each solar panel. Pin 1 + and pin 3 -. Mates with the harness
+shelf,1.25 mm 2-pin pigtail,1,21,pieces,Tracker pod,Kit battery plug to the carrier's two holes
+shelf,SMA plug to U.FL jack adapter,1,21,pieces,Tracker pod,Such as RF Solutions ADP-UFLM-SMAM. Not Adafruit 851: neither of its ends mates here
+shelf,Neutral-cure silicone sealant,1,1,tube,Tracker pod,Closes the nose's mouth and the hole for the GNSS lead
+cut to size,Mild steel throat bar 2 x 4 1/2 x 1/2 in with four 4 mm plain holes,1,20,pieces,Throat,Two laser-cut 1/4 in plates stacked or one bar drilled. Holes 40 mm apart along the 2 in side and 60 mm along the 4 1/2 in side and centred. 5 mm corner radius. Edges rounded. Painted or powder coated. About 570 g each and 11.4 kg for 20
+made to order,Cable harness to WIRING.csv,1,22,pieces,Nape,igus CF98.PLUS.01.08 cable: 8 cores of 26 AWG and 6.5 mm across at most. 160 mm of jacket and then 110 mm loose cores at the tracker end and 90 mm at the battery end. The maker fits the fuse and thermistor. Parts to build one by hand are in hardware/bom.md. 2 A is a proposed rating
+made to order,OpenCollar carrier board rev A3,1,22,pieces,Tracker pod,Not ordered or tested. See hardware/carrier/SPEC.md
+electronics,Makerdiary nRF9151 Connect Kit with flexible LTE antenna,1,20,pieces,Tracker pod,One owned
+electronics,SparkFun MAX-M10S breakout,1,20,pieces,Tracker pod,Plugs into the carrier
+electronics,ISM330 motion breakout,1,20,pieces,Tracker pod,Plugs into the carrier
+electronics,1575R-A GNSS patch,1,20,pieces,Tracker pod's nose,Measure it first. Order it with a 100 mm lead and a U.FL plug. CAD assumes 28 x 28 x 8 mm
+electronics,Adafruit 353 battery pack 6600 mAh,1,20,pieces,Battery pod,Up to 70 x 56.5 x 19 mm by the maker's drawing. Plug marked reversed: check polarity. NOT APPROVED in hardware/bom.md. The plan of record is two Adafruit 1781 cells
+electronics,Voltaic P124 solar panel,2,40,pieces,Both pods,
+electronics,SparkFun Qwiic Buzzer BOB-24474,2,40,pieces,Both pods,Cut the pull-up jumper. Set the second address to 0x5B
+electronics,Adafruit DRV2605L 2305,2,40,pieces,Both pods,
+electronics,Coin motor 10 x 2.7 mm,2,42,pieces,Both pods,Two solder joints each

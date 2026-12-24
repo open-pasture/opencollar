@@ -1,0 +1,9 @@
+measure,unit,Dimple 09D,Pannier 11A,Pannier 12A,Pannier 13A
+"cable showing between the pods, over the three necks",mm,,,253 to 484,99 to 106
+pod size,mm,156 x 92 x 33,152 x 90 x 32,as 13A,76 x 124 x 30 and 76 x 124 x 26
+"both pods, volume of their outlines",cm3,,881,as 13A,531
+"pod edge lift off a middle neck, without saddle and strap",mm,,16.3,2.2,6.0
+filament,g,607,332,236,226
+print time,h,26.2,13.7,10.4,9.4
+throat weight est,g,604,568,295,561
+collar mass est,g,1365,1360,1018,1247

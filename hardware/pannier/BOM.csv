@@ -1,0 +1,33 @@
+stage,item,quantity,unit,location,selection_or_check
+print,PETG,310,g,All,Slicer estimate for one collar without coupons or retries
+print,TPU 95A,22,g,Bridge,PETG stand-in estimate
+print,PodBody.stl,2,pieces,Both pods,Same part on both sides
+print,PodLid.stl,2,pieces,Both pods,
+print,PodSaddle.stl,2,pieces,Both pods,
+print,PatchShelf.stl,1,piece,Tracker pod,
+print,Bridge.stl,2,pieces,Nape,TPU printed standing up
+print,ThroatShoe.stl,1,piece,Throat,
+print,ThroatSaddle.stl,1,piece,Throat,
+fit,Brass M3 x 4 heat-set insert,28,pieces,All,Adafruit 4255. Tracker 14 and battery 10 and throat 4
+fit,Stainless M3 x 8 low-profile button screw,12,pieces,Lids,Head must fit a 6.6 mm by 2.2 mm recess
+fit,Stainless M3 x 12 low-profile button screw,12,pieces,Clamps,For strap 3 to 4 mm thick when squeezed
+fit,Stainless M3 x 6 screw,4,pieces,Carrier board,
+fit,Silicone cord 2 mm,2,pieces,Lids,460 mm each. Modeled length 447 mm
+fit,Mild steel flat bar 2 x 1/4 in cut to 4 in,2,pieces,Throat,About 515 g together. Balance test decides one or two
+fit,Nylon webbing up to 50.8 mm wide,1,length,Strap,Release and breakaway still unsolved
+fit,M6 x 0.75 ePTFE vent,2,pieces,Pod floors,Tap the 5.2 mm holes
+fit,Acoustic membrane 14 mm,2,pieces,Pod floors,Inside face over the sound holes
+fit,Neutral-cure silicone and 3 mm foam,1,set,Both pods,Cable holes and battery wedges
+wiring,8-core flexible cable up to 6.2 mm across,400,mm,Nape,Rated for constant flexing
+wiring,Inline fuse,1,piece,Battery pod,At the battery. Rating to be chosen
+wiring,10K NTC B3950,1,piece,Battery pod,On the battery. One owned (Adafruit 372)
+wiring,SMA plug to U.FL socket adapter,1,piece,Tracker pod,Must fit in 10 mm beside the MAX-M10S
+electronics,OpenCollar carrier board rev A3,1,piece,Tracker pod,Not ordered. See hardware/carrier/SPEC.md
+electronics,Makerdiary nRF9151 Connect Kit with flexible LTE antenna,1,piece,Tracker pod,Owned
+electronics,SparkFun MAX-M10S breakout,1,piece,Tracker pod,Plugs into the carrier
+electronics,ISM330 motion breakout,1,piece,Tracker pod,Plugs into the carrier
+electronics,1575R-A GNSS patch,1,piece,Tracker pod,Owned. Measure it first. CAD assumes 28 x 28 x 8 mm
+electronics,Adafruit 353 battery pack 6600 mAh,1,piece,Battery pod,Owned. 69 x 54 x 18 mm. Adafruit 354 is 60 g lighter with less reserve
+electronics,Voltaic P124 solar panel,2,pieces,Both lids,Owned
+electronics,SparkFun Qwiic Buzzer BOB-24474,2,pieces,Both pods,One owned. Set the second address to 0x5B
+electronics,Adafruit DRV2605L 2305 with 10 x 2.7 mm coin motor,2,pieces,Both pods,Near one on the spare Qwiic socket and far one on the cable
