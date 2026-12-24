@@ -17,6 +17,7 @@ These let us measure our parts and test the GPS before printing a collar.
 | Digital calipers, 150 mm, with a depth rod |  | 0 listed | **1** | 0 | Any. Skip if you own a pair |
 | SMA plug to U.FL jack adapter | 1 | 0 | **1** | 21 | [RF Solutions ADP-UFLM-SMAM](https://www.digikey.com.au/en/products/detail/rf-solutions/ADP-UFLM-SMAM/5845797), DigiKey. Our Adafruit 851 does not fit either end |
 | SMA plug to SMA socket cable, 100 mm | 1 | 0 | **1** | 0 | [GCT CAB527RF-0100-A-1](https://www.digikey.com.au/en/products/detail/gct/CAB527RF-0100-A-1/18801097), DigiKey. Listed with a 6 week lead time, so check for a stocked one. Only for our short-lead GPS antenna |
+| Quectel YFGA025E3DM GPS antenna, passive | 2, **on Osprey only** | 0 | **2** | 0 | [DigiKey 2958-YFGA025E3DM-ND](https://www.digikey.com/en/products/detail/quectel/YFGA025E3DM/26239557), about $6. 25 × 25 × 7.5 mm, 100 mm lead. For the bench test of two antennas 27 mm apart, then for the collar. The test also uses the SMA adapter above. US stock not checked |
 
 Also check the filament: one collar takes 204 g of PETG and 12 g of TPU 95A. Twenty take about 4.5 kg and 0.35 kg with spares. No record says how much is here.
 
