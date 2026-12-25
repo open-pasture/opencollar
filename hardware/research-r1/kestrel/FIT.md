@@ -84,8 +84,9 @@ Both columns use Wren's fuller sums ([energy.txt](../wren/energy.txt)): idle 65,
 
 ## Unresolved, worst first
 
-1. **Metal on tracks (all five).** The IMU's standoffs and screw heads land on carrier tracks. At one hole that can join the 6 V panel line to the cue bus. Move the tracks before ordering, or put Kapton under each.
-2. **The hide.** How the collar moves on the cow is inside the recorded band. Only video can show how much.
-3. **I2C pull-ups (all five).** Five sets make 1.6 kΩ. The Kit must sink 2.4 mA, more than Nordic's normal pin drive may promise. Set the strong pin drive in firmware (H0D1), and look at the edges on a scope.
-4. **Which chip came?** Adafruit's own photos of 4502 say ISM330DLC. Firmware must check the chip answers 0x6B.
-5. **Unmeasured:** mount frequency, card current and stalls, the Kit's idle draw (24 mAh a day for each mA).
+**Already fixed on the drawing (#54):** carrier tracks ran under the IMU's standoffs and screw heads. They now go round the metal, so no Kapton is needed there.
+
+1. **The hide.** How the collar moves on the cow is inside the recorded band. Only video can show how much.
+2. **I2C pull-ups (all five).** Five sets make 1.6 kΩ. The Kit must sink 2.4 mA, more than Nordic's normal pin drive may promise. Set the strong pin drive in firmware (H0D1), and look at the edges on a scope.
+3. **Which chip came?** Adafruit's own photos of 4502 say ISM330DLC. Firmware must check the chip answers 0x6B.
+4. **Unmeasured:** mount frequency, card current and stalls, the Kit's idle draw (24 mAh a day for each mA).
