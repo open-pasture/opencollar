@@ -1,0 +1,237 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "3243f4e5-c914-5583-9547-8cd7c366813d")
+	(paper "A3")
+	(title_block
+		(title "OpenCollar 1 controller Rev A · Top level")
+		(date "2026-12-22")
+		(rev "A-sch")
+		(company "OpenPasture · OpenCollar 1")
+		(comment 1 "Engineering study 06d, pass 27. Do not fabricate.")
+		(comment 2 "See hardware/controller for open power failures.")
+		(comment 3 "Board-local datum at lower left. No housing constraint.")
+		(comment 4 "Inert outputs only. No cue or electrode circuitry.")
+		(comment 5 "V1P8 net = 1.80 V nominal")
+	)
+	(lib_symbols)
+	(sheet
+		(at 25.4 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5ee7f4c2-5040-5436-800d-bd4af302b0cb")
+		(property "Sheetname" "power"
+			(at 25.4 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sheets/power.kicad_sch"
+			(at 25.4 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "controller"
+				(path "/3243f4e5-c914-5583-9547-8cd7c366813d"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Power and charging\n60 refs, A3"
+		(exclude_from_sim no)
+		(at 26.67 46.99 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left top)
+		)
+		(uuid "09f1dac9-1bdb-5818-abce-7439cfbb7aa4")
+	)
+	(sheet
+		(at 88.9 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dfc13e9e-1000-56f3-bfdc-2f9183f5be6c")
+		(property "Sheetname" "compute"
+			(at 88.9 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sheets/compute.kicad_sch"
+			(at 88.9 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "controller"
+				(path "/3243f4e5-c914-5583-9547-8cd7c366813d"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "Compute, sensing, service\n69 refs, A2"
+		(exclude_from_sim no)
+		(at 90.17 46.99 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left top)
+		)
+		(uuid "aa2e4b56-16d9-5795-82e9-0b6eb93dc424")
+	)
+	(sheet
+		(at 152.4 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "319553b1-22f6-53e1-ab20-bb8997a14e68")
+		(property "Sheetname" "radio"
+			(at 152.4 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sheets/radio.kicad_sch"
+			(at 152.4 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "controller"
+				(path "/3243f4e5-c914-5583-9547-8cd7c366813d"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "GNSS and cellular\n51 refs, A2"
+		(exclude_from_sim no)
+		(at 153.67 46.99 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left top)
+		)
+		(uuid "70ca84d8-0517-501f-ab66-b4c596fbfb6d")
+	)
+	(sheet
+		(at 215.9 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f7b3a54e-81ce-5aa7-b270-667d06d06176")
+		(property "Sheetname" "interconnect"
+			(at 215.9 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sheets/interconnect.kicad_sch"
+			(at 215.9 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "controller"
+				(path "/3243f4e5-c914-5583-9547-8cd7c366813d"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "Interconnect, test access, power flags\n44 refs, A3"
+		(exclude_from_sim no)
+		(at 217.17 46.99 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left top)
+		)
+		(uuid "50218210-b051-523b-9fef-708a55c7b0c1")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

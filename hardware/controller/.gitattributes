@@ -1,0 +1,4 @@
+rev-a/** text eol=lf
+rev-a/models/*.step -diff -text
+rev-a/*.pdf binary
+rounds/** text eol=lf
