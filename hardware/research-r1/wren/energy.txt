@@ -1,0 +1,69 @@
+R1-02 WREN energy. Not measured. Pack side, 3.7 V.
+
+1. Each load asleep
+  load                          rail  awake uA  asleep uA  asleep mAh/day  label       how it goes off                                           source
+  nRF9151 asleep, modem in PSM  BAT      43100        2.7            0.06  maker       PSM, clock on, serial port shut                           Nordic product spec: PSM floor 2.7 uA, GNSS 43.1 mA
+  Kit's other chips             BAT       2300        4.6            0.11  calculated  interface MCU firmware v3.0.0; Kit charger left as it is  Makerdiary: whole Kit 6 uA in System OFF, less Nordic's 1.4. BQ25188 is 3 uA of it
+  IMU chip, 12.5 Hz, gyro off   3V3       1200       11.0            0.26  maker       low-power mode, gyro powered down, wake-up on INT1        ST DS13012: 11 uA, 32 at 52 Hz, 1.2 mA with gyro
+  IMU board's regulator         3V3         53       53.0            1.26  maker       cannot: enable is tied to its input                       Diodes AP2112; Adafruit board file
+  IMU board's light             3V3        130      130.0            3.09  calculated  cut its trace                                             Adafruit board file: 10 k
+  SHT40 chip                    3V3        350        0.1            0.00  maker       sleeps by itself                                          Sensirion SHT4x
+  SHT40 board's regulator       3V3         53       53.0            1.26  maker       cannot: enable is tied to its input                       Diodes AP2112; Adafruit board file
+  SHT40 board's light           3V3        130      130.0            3.09  calculated  cut its trace                                             Adafruit board file: 10 k
+  battery INA228 chip           3V3        640        2.8            0.07  maker       MODE = 0 over I2C                                         TI SLYS021A
+  battery INA228 light          3V3        130      130.0            3.09  calculated  cut its trace                                             Adafruit board file: 10 k
+  solar INA228 chip             3V3        640        2.8            0.07  maker       MODE = 0 over I2C                                         TI SLYS021A
+  solar INA228 light            3V3        130      130.0            3.09  calculated  cut its trace                                             Adafruit board file: 10 k
+  microSD card                  3V3     100000      350.0            8.32  assumed     sleeps by itself 5 ms after a command, clock stopped      SanDisk's 2013 OEM manual v3.1. This card has no public sheet
+  thermistor 2 divider          3V3        165      109.4            2.60  calculated  cannot: 10 k from the card's 3.3 V                        WIRING.csv, at 10 deg C
+  cue-bus READY pull-up, R17    3V3          0      330.0            7.85  calculated  cannot: leave R17 off                                     TI SCPS270B note 1: READY is held low while off. 10 k in carrier schematic.py
+  cue-bus buffer TCA4307        3V3       2500       10.0            0.24  maker       EXT_EN low                                                TI SCPS270B
+  cue-bus switch TPS2553        3V3        100        0.1            0.00  maker       EXT_EN low                                                TI TPS2553
+  gauge MAX17260                BAT         15        5.1            0.12  maker       hibernates by itself under about 66 mA                    ADI UG6597: 5 uA. Awake and high figures assumed
+  16 MB flash                   3V3      20000        1.0            0.02  maker       power-down command B9h, else 10 uA                        Winbond W25Q128JV
+  solar charger BQ24074         BAT          4        4.3            0.10  maker       nothing to do                                             TI SLUS810N, no sun
+  battery voltage divider       BAT          2        1.9            0.05  calculated  cannot: 2 M                                               carrier SPEC.md
+
+2. Sleep floor: typical, and with every load at its high figure
+  state                                                 uA    mAh/day  high mAh/day
+  Falcon's boards, monitors left running                2712     65.1          91.7
+  firmware only                                         1449     34.8          61.5
+  WREN: firmware, 4 lights cut, R17 left off             606     14.6          34.5
+  Wren with its card pulled out                          260      6.2          10.7
+  proposed: card and thermistor 2 on the switched rail   151      3.6           6.8
+  also SHT40 and solar INA228 on the switched bus         96      2.3           4.8
+  Faults on top of any of these, mAh/day:
+    Kit left awake after a USB session, interface MCU firmware v2.0.0: 55  (maker's pull request 19: 2 mA and a 0.3 mA light)
+    serial port left listening: 15  (Qoitech on Nordic's own board: 628 against 2.8 uA)
+    motion pin on the edge detector instead of the port event: 0.4, or 14 in constant-latency mode  (Nordic)
+    charge guard: unknown, no circuit. Each 100 uA is 2.4
+
+3. Schedules, mAh/day. Days without sun: 5600 mAh, less 4.4 mAh/day the pack loses itself
+  schedule                                                        floor  GNSS  LTE  other  total  good to poor  floor share  days without sun
+  quiet: 1 fix an hour, 2 uploads                                  14.6   2.9  0.3    0.4   18.2  17 to 42      80%                       248
+     same, card on the switched rail                                3.6   2.9  0.3    0.4    7.2  6 to 14       50%                       481
+  WREN: every 5 min when moving, 1 an hour when still, 8 uploads   14.6  11.1  1.1    0.7   27.4  20 to 69      53%                       176
+     same, card on the switched rail                                3.6  11.1  1.1    0.7   16.5  9 to 41       22%                       268
+  close: every minute when moving, 24 uploads                      14.6  42.5  3.3    1.6   61.9  30 to 171     24%                        85
+     same, card on the switched rail                                3.6  42.5  3.3    1.6   50.9  19 to 144     7%                        101
+  One hot fix 65 uAh, one long fix 458, one upload 136. Nordic's own fix every 2 min with assistance: 17 uAh each, LTE included.
+
+4. Falcon with the same sums, for comparison
+   4 h a day at 1 Hz: idle 65, gyro and accelerometer 28, 288 uploads 39, GNSS 188, total 321 mAh/day, 17 days without sun
+  24 h a day at 1 Hz: idle 65, gyro and accelerometer 28, 288 uploads 39, GNSS 1130, total 1263 mAh/day, 4 days without sun
+
+5. Winter sun, 21 December. Field factor 0.3 is assumed
+  place                        harvest mAh/day  times factor  Wren uses it x over  close schedule x over  factor Wren breaks even at
+  37 N, middle neck, clear                 924         277.2                 10.1                    4.5  3%
+  37 N, middle neck, overcast              830         249.0                  9.1                    4.0  3%
+  46 N, small neck, overcast               435         130.5                  4.8                    2.1  6%
+
+6. Can the battery INA228 see the floor? 15 mOhm shunt, 41 mV range
+  step 5.2 uA; offset 20 uA typical, 67 at most, 1.6 mAh/day; drift over 30 deg C 20 uA at most; noise 13 uA peak to peak averaged over 4 s
+  Wren's floor is 606 uA, so the offset is 11% of it at most, and 3% once zeroed on the bench. But looking adds 634 uA of its own, 15 mAh/day, and that is 640 typical, 750 at most, on its rail
+  With the card switched the floor is 151 uA and the raw offset is 44% of it
+  MAX17260: step 156 uA on 10 mOhm, and one reading every 5.6 s while it hibernates, so it can miss a 1 s LTE burst
+
+7. GNSS time lost to LTE. Same radio; none while connected
+  Falcon, 288 uploads: 57.6 min a day, 4.00%
+  Wren, 8 uploads: 1.6 min a day, 0.11%

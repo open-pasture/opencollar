@@ -1,0 +1,25 @@
+part,pod,size_mm,size_label,size_source,min_clearance,to,gap_to_lid,rests_on_or_joins,power,allocation_item
+carrier,tracker,58.5 x 65 x 1.6,maker,"our own board, carrier SPEC.md rev A3",3.9,lid,3.9,base and carrier parts and cue and panel plugs and harness socket and plug,Battery through BQ24074 OUT; its small parts from the Kit's 3.3 V,Module carrier and keyed headers
+carrier parts,tracker,57.3 x 63 x 11,maker,"carrier SPEC.md sections 6 and 8: sockets 8.5, pins 2.5",0.61,cue and panel plugs,1.71,Connect Kit and IMU and carrier and harness socket and plug,On the carrier,
+SIM card,tracker,14.3 x 12.3 x 0.7,maker,"4FF is 12.3 x 8.8 x 0.67; in the Kit's socket, Makerdiary drawing rev A",1.44,carrier parts,6.8,Connect Kit,Kit,Hologram Hyper nano-SIM (4FF)
+Connect Kit,tracker,57.4 x 20.32 x 4.26,maker,Makerdiary drawing rev A,0.15,microSD wires,2.54,SIM card and carrier parts,"BQ24074 OUT to its battery socket J2, 3.6 to 4.5 V",Makerdiary nRF9151 Connect Kit
+IMU,tracker,17.78 x 25.4 x 4.53,maker,Adafruit 4502 board file and CAD,0.07,microSD wires,2.27,IMU Qwiic plug and carrier parts,"Kit 3.3 V, pin 1 of J10",Adafruit 4502 ISM330DHCX
+GNSS patch,tracker,28 x 28 x 8,assumed,"28 scaled from a photo, 8 a guess: measure it",0.2,lid,0.2,,Passive: the Kit's own amplifier is behind its socket,Makerdiary nRF9151 Connect Kit
+LTE antenna,tracker,42 x 1 x 11,assumed,scaled from a photo,0.07,lid,0.07,,Kit LTE socket,Makerdiary nRF9151 Connect Kit
+SHT40,tracker,25.4 x 17.78 x 4.55,maker,Adafruit 4885 board file; Qwiic socket 2.95 high,2.08,solar INA228,3.6,SHT40 plug and base and spacers and battery INA228 wires,"Kit 3.3 V, over Qwiic",Adafruit 4885 SHT40
+spacers,tracker,25.4 x 5 x 5,maker,"two stock 5 mm nylon spacers, 5 round",0.36,base,0.36,SHT40 and solar INA228,,Internal mounts and insulation
+solar INA228,tracker,25.4 x 20.32 x 10.1,maker,"Adafruit 5832 board file and product page, terminal block on",0.05,solar INA228 wires,0.31,base and solar INA228 plugs and spacers,"Kit 3.3 V, over Qwiic. It carries the current of both panels",Adafruit 5832 INA228
+battery INA228,tracker,20.32 x 25.4 x 10.1,maker,"Adafruit 5832 board file and product page, terminal block on",0.05,battery INA228 wires,6.61,base and battery INA228 plugs and solar INA228 plugs,"Kit 3.3 V, over Qwiic. It carries the battery current",Adafruit 5832 INA228
+microSD board,tracker,25.4 x 22.86 x 3.5,maker,Adafruit 4682 board file and product page,0.49,IMU Qwiic plug,0.82,base and microSD card,"Kit 3.3 V, soldered at its pin 40",Adafruit 4682 microSD SPI
+microSD card,tracker,11 x 15 x 1,maker,SD Association microSD outline,1.4,lid,1.4,microSD board,The microSD board,SanDisk High Endurance SDSQQNR-032G-GN6IA
+panel A,tracker,66 x 113 x 3.1,maker,"Voltaic P124 drawing R4G, largest",0.43,lid,0.43,,It is a source,"Voltaic P124, 6 V ETFE"
+vent A,tracker,12 x 12 x 0.35,assumed,"ePTFE sticker, 12 mm outside, 8 mm clear",3.05,SHT40,11.42,base,,Sealing and panel attachment
+cable A,tracker,24.8 x 6.2 x 13,assumed,8 cores in a jacket up to 6.2 round,0.92,lid,0.92,harness cores,,Sealed A–B harness and panel leads
+battery pack,battery,56.5 x 70 x 19,maker,"PKCELL drawing, largest. Adafruit lists 69 x 54 x 18",0.12,thermistor 1,0.24,,It is the source,"Adafruit 353, protected 1S 6600 mAh"
+thermistor 1,battery,3.3 x 31.4 x 3.3,maker,"Adafruit 372, 3.3 round bead",0.12,battery pack,2.2,,75 uA from the charger's TS pin,"Adafruit 372, 10 kΩ NTC"
+thermistor 2,battery,3.3 x 31.4 x 3.3,maker,"Adafruit 372, 3.3 round bead",0.12,battery pack,2.2,,"Kit 3.3 V through 10 k, read on P0.20","Adafruit 372, 10 kΩ NTC"
+charge guard,battery,36 x 24 x 8.2,assumed,an allowance: no circuit exists,0.8,lid,0.8,base,Battery. In series with its +,Independent charge guard and power isolation
+panel B,battery,66 x 113 x 3.1,maker,"Voltaic P124 drawing R4G, largest",0.43,lid,0.43,,It is a source,"Voltaic P124, 6 V ETFE"
+vent B,battery,12 x 12 x 0.35,assumed,"ePTFE sticker, 12 mm outside, 8 mm clear",2.44,fuse and harness plugs,8.57,base,,Sealing and panel attachment
+cable B,battery,24.8 x 6.2 x 13,assumed,8 cores in a jacket up to 6.2 round,0.92,lid,0.92,,,Sealed A–B harness and panel leads
+example board,battery,24 x 20 x 5,assumed,made up to prove the hook,0.2,base,4.1,,"Switched 3.3 V, harness core 6",

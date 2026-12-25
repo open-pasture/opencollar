@@ -1,0 +1,54 @@
+source,item,for_1,for_5_with_spares,unit,location,selection_or_check
+print,PETG,203,1100,g,All,8 plates. 1034 g is the slicer figure for 5 collars
+print,TPU 95A,12,75,g,Nape and pods,2 plates. Slicer figure 62 g for 5 with 2 spare boots
+print,TrackerBase.stl,1,5,pieces,Tracker pod,With posts for the SHT40 and both INA228s and the microSD board
+print,TrackerShell.stl,1,5,pieces,Tracker pod,Print after measuring the GNSS patch: it slides into the nose. Break the ribs out of the solar panel tray
+print,BatteryBase.stl,1,5,pieces,Battery pod,Sound holes are printed closed. Only Swift drills them
+print,BatteryShell.stl,1,5,pieces,Battery pod,Break the ribs out of the solar panel tray
+print,PodSaddle.stl,2,10,pieces,Both pods,One shape for all neck sizes
+print,ThroatSaddle.stl,1,5,pieces,Throat,Holds four nuts
+print,Bridge.stl,1,5,pieces,Nape,TPU. The strap threads through it
+print,Boot.stl,2,12,pieces,Both pods,TPU. One shape for both pods
+print,tools/PadTemplate.stl,1,1,pieces,Bench,Knife guide for the neoprene
+print,tools/BootSpacer750 and 1070 and 1300.stl,1,1,pieces,Bench,Sets the cable length between the pods for a small or middle or large neck
+shelf,Stainless M3 x 16 low-profile button screw,12,65,pieces,Lids,Head 5.7 mm across
+shelf,Stainless M3 x 20 low-profile button screw,4,24,pieces,Throat,From outside through the steel. Never longer: they point at the neck
+shelf,Stainless M3 x 10 low-profile button screw,8,45,pieces,Pod clamps,For strap 3 to 4 mm thick when squeezed
+shelf,Stainless M3 x 5 screw,4,24,pieces,Carrier board,Two under the Kit and two under the empty GNSS place. Osprey uses 11 mm standoffs for the last two
+shelf,Stainless M3 thin square nut DIN 562,28,160,pieces,All,5.5 x 1.8 mm. Slides in from the side. Replaces every heat-set insert
+shelf,M2 female-female standoff 11 mm with two M2 x 5 screws each,2,12,sets,Carrier board,Under the free edge of the IMU
+shelf,M2 x 12 pan-head screw for plastic,2,12,pieces,Tracker pod,Solar INA228 through two spacers and the SHT40 into its posts
+shelf,M2 x 4 pan-head screw for plastic,2,12,pieces,Tracker pod,Battery INA228. Never longer: the floor is under it
+shelf,M2 x 6 pan-head screw for plastic,6,36,pieces,Both pods,microSD board and charge guard
+shelf,Nylon spacer 5 mm long for M2 and 5 mm round,2,12,pieces,Tracker pod,Between the SHT40 and the solar INA228
+shelf,2.54 mm male pin strip,1,2,strips of 40,Carrier board,9 pins per collar for the IMU. Soldered by hand. Check that the Kit comes with its own
+shelf,O-ring AS568-047 silicone 50A,2,12,pieces,Lids,Soft one only. A usual 70A ring pushes the lid open between screws
+shelf,Cable tie 2.5 mm wide,2,15,pieces,Cable boots,
+shelf,Self-fusing rubber mastic tape 1.65 mm,1,1,roll,Cable boots and the nose,Such as 3M Scotch 2228. Cut 7 mm wide for the boots
+shelf,Round ePTFE vent sticker 12 mm outside and 8 mm inside,2,12,pieces,Pod floors,Inside over the four small holes
+shelf,Outdoor acrylic foam tape 0.64 mm,1,1,roll,Both pods,Solar panels
+shelf,Nylon-faced closed-cell neoprene 5 mm thick 78 x 64 mm,1,6,pieces,Nape,Cut with the template. The strap goes through two slits
+shelf,Nylon strap 1 3/4 in (44.45 mm) wide 3 to 4 mm thick,1,6,pieces,Strap,Cattle neck strap with its own buckle. One plain end must pass a 46.5 x 8.5 mm slot. Only this width fits. Breakaway still unsolved
+shelf,Qwiic cable 50 mm,3,18,pieces,Tracker pod,Such as Adafruit 4399. PROPOSED in place of the approved 100 mm leads: check that two of the three reach before buying all
+shelf,U.FL plug to U.FL jack coax 100 mm,1,6,pieces,Tracker pod,1.13 mm coax. Such as Cinch 415-0086-100. Not needed if the patch is bought with a 100 mm lead
+shelf,1N5819 Schottky diode DO-41,2,12,pieces,Tracker pod,One in each panel's + before the solar INA228
+shelf,10 k 1% resistor and 100 nF and 10 uF capacitors,1,6,sets,Tracker pod,On the microSD board. The 10 k feeds thermistor 2
+shelf,30 AWG silicone wire 60 mm,7,45,pieces,Tracker pod,microSD loom
+shelf,JST-PH 3 plug pigtail,2,12,pieces,Both pods,Soldered to each solar panel. Pin 1 + and pin 3 -. Mates with the harness
+shelf,1.25 mm 2-pin pigtail,1,6,pieces,Tracker pod,Kit battery plug to the carrier's two holes
+shelf,Neutral-cure silicone sealant,1,1,tube,Both pods,Closes the nose's mouth and the hole for the GNSS lead. Holds the thermistors
+cut to size,Mild steel throat bar 2 x 4 1/2 x 1/2 in with four 4 mm plain holes,1,5,pieces,Throat,Two laser-cut 1/4 in plates stacked or one bar drilled. Holes 40 mm apart along the 2 in side and 60 mm along the 4 1/2 in side and centred. 5 mm corner radius. Edges rounded. Painted or powder coated. About 570 g each
+made to order,Cable harness to WIRING.csv,1,6,pieces,Nape,igus CF98.PLUS.01.08 cable: 8 cores of 26 AWG and 6.5 mm across at most. 160 mm of jacket and then 110 mm loose cores at the tracker end and 90 mm at the battery end. Rated for flexing. The maker fits the fuse and both thermistors. 2 A is a proposed rating
+made to order,OpenCollar carrier board rev A3,1,6,pieces,Tracker pod,Not ordered or tested. See hardware/carrier/SPEC.md
+electronics,Makerdiary nRF9151 Connect Kit with LTE and GNSS antennas,1,5,pieces,Tracker pod,One owned. Measure the GNSS patch first: CAD assumes 28 x 28 x 8 mm
+electronics,Hologram Hyper nano-SIM 4FF,1,5,pieces,Tracker pod,In the Kit's socket. Changing it needs the Kit unplugged
+electronics,Adafruit 4502 ISM330DHCX,1,6,pieces,Tracker pod,Plugs into the carrier
+electronics,Adafruit 4885 SHT40,1,5,pieces,Tracker pod,
+electronics,Adafruit 5832 INA228,2,12,pieces,Tracker pod,Battery and solar. Osprey adds a third at address 0x45. The for-5 figure is the owner's 12
+electronics,Adafruit 4682 microSD SPI,1,6,pieces,Tracker pod,
+electronics,SanDisk High Endurance 32 GB SDSQQNR-032G-GN6IA,1,10,pieces,Tracker pod,
+electronics,Adafruit 353 battery pack 6600 mAh,1,5,pieces,Battery pod,Up to 70 x 56.5 x 19 mm by the maker's drawing. Plug marked reversed: check polarity. NOT APPROVED in hardware/bom.md
+electronics,Adafruit 372 10 k thermistor,2,12,pieces,Battery pod,One for the charger and one for the records
+electronics,Voltaic P124 solar panel,2,10,pieces,Both pods,
+electronics,Charge guard,1,5,pieces,Battery pod,NO CIRCUIT EXISTS. The pod keeps 36 x 24 x 8.2 mm for it
+collar only,Osprey: SparkFun GPS-18037 and antenna and SMA parts. Swift: buzzer and DRV2605L and motor and membrane and foam ring,,,,,In those collars' own folders
