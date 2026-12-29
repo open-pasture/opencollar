@@ -1,0 +1,436 @@
+"""Everything on the Pannier 15A strap except the two pods. Millimetres.
+
+Saddles and the throat bar use the pod frame about the strap centre: strap from
+Z = -STRAP_T to 0, pod or bar above it. Nape parts are drawn on a flat strap
+whose top face is Z = 0, X along the strap toward the tracker pod, Y along the
+spine toward the pods' cable exits, the ridge at X = 0.
+
+The nape is one soft TPU piece from pod to pod, the Bridge: a sheet that the strap
+is threaded through like a belt loop, with a tube beside the strap that carries the
+cable straight across. Nothing hard lies over the ridge: the GNSS patch is in the
+tracker pod's nose. The throat is a bare steel bar with four
+plain holes. Its screws come up through the bar into nuts in the ThroatSaddle.
+Nothing is sewn, glued or tapped.
+
+    python -B strapkit.py        checks every part, exits 1 if a limit is broken
+"""
+from itertools import combinations, product
+import sys
+
+import balance as bal
+from pods import bridge_steps, lead_z, nut_pocket
+from shape import CLEAR_D, CS, M, add, bed, box, chamfer, dot, ex, grow, m, np, pin, rr, screw, steps
+from spec import (ARCH_POD, ARCH_THROAT, BAR, BAR_EDGE, BAR_HOLE, BAR_R, CABLE, CLAMP, CLAMP_SCREW, EXIT, GAP, LEAD_GAP, NUT_T, NUT_W, PAD, PAD_SLIT, POD_AT,
+                  POD_X, RIDE, SEAT, STEEL, STRAP_BUY, STRAP_T, STRAP_W, STRAP_Y, TAIL)
+
+PETG_G, TPU_G = 0.00127, 0.00121  # g per mm3 of solid plastic
+WALL = 1.2                        # thinnest wall anywhere
+
+# ----------------------------------------------------------------- saddles
+EAR = 4.4                         # corner radius round a screw: 33.6 + 4.4 is the pod's edge
+WAIST = 27.4                      # half width between the ears: backs all of a 50.8 strap, no more
+POCKET_D = 6.2                    # 5.7 head. HEAD_D (6.6) would leave a 1.1 wall at the pod's edge
+ROUND = 2.0                       # edge radius toward the animal
+SWELL, SWELL_IN, SWELL_OUT = 0.8, 5.0, 13.0   # low swelling that hides a screw head: height, flat radius, foot radius
+LEAVE = 1.6                       # chamfer the strap leaves over
+
+# ------------------------------------------------------------------ throat
+THROAT_CLAMP = list(product((-20.0, 20.0), (-30.0, 30.0)))    # through the bar, outside the widest strap
+THROAT_RIDE = 3.0                 # the arch adds 2.2 at the screws, which makes room for the nuts
+THROAT_X, THROAT_Y, THROAT_R = 28.0, 34.8, 6.0    # half sizes: past the bar's edge, so the strap leaves over plastic, not steel
+THROAT_NUT, THROAT_HOLE = 1.6, 4.6        # from the strap: plastic each nut pulls on, and the blind hole
+THROAT_SCREW = 20.0               # M3 x 20, head on the outside of the bar
+
+NAPES = (52 + STRAP_T, 90 + STRAP_T)    # top face of the strap on the tightest and flattest ridge
+
+# ------------------------------------------------------------------ bridge
+CABLE_Y = EXIT["tracker"] - STRAP_Y["tracker"]                # both pods' cable exits, from the strap centre
+FLOOR, SKIN = 1.6, 1.25           # under and over the cable
+BORE_R = CABLE / 2 + LEAD_GAP
+BORE_Z = FLOOR + BORE_R
+SLIT = 0.8                        # press the cable in through the floor; nothing is threaded
+HUMP_FOOT = (-5.6, 5.6)           # width of the tube at the strap, from the cable
+BEND_X = 10.0                     # from here out the tube leaves the strap's curve to meet the pods' cable boots
+TUBE_X = GAP / 2 - TAIL - 0.5     # the tube ends where the boots begin
+SLOT, SLOT_PITCH, SLOT_H = 1.4, 7.0, 5.0          # cuts across the tube's floor, so it bends over the neck without springing back
+SHEET = 1.4
+LOOP_X, SHEET_X = (20.0, 28.5), 33.5      # the strap comes up through a slot this long and over a bar that ends at SHEET_X
+DRAW = 2.0                        # going down under the strap pulls the bars in by this much
+LOOP_Y = STRAP_BUY / 2 + 1.0      # half width of the slot
+RAIL = (-29.0, 30.0)              # the sheet's edges beside the slots
+WEB_X, WEB_H = 19.5, 3.4          # rib that ties the tube to the sheet, clear of the slots: half length, height
+
+
+
+def along(cs, x0, x1):
+    """Y, Z section to a bar along X."""
+    return cs.extrude(x1 - x0).rotate((90, 0, 90)).translate((x0, 0, 0))
+
+
+def poly(points):
+    """Polygon from points in either direction."""
+    p = np.asarray(points, float)
+    area = np.dot(p[:, 0], np.roll(p[:, 1], -1)) - np.dot(p[:, 1], np.roll(p[:, 0], -1))
+    return CS([p if area > 0 else p[::-1]])
+
+
+def across(points, y0, y1):
+    """X, Z polygon to a bar along Y."""
+    return poly(points).extrude(y1 - y0).rotate((90, 0, 0)).translate((0, y1, 0))
+
+
+def pipe(points, d):
+    """Round cable through 3D points."""
+    ball = [M.sphere(d / 2, 24).translate(tuple(p)) for p in points]
+    return add((a + b).hull() for a, b in zip(ball, ball[1:]))
+
+
+def ridge(r):
+    """X and Z of a point over a round ridge; r is the radius of the strap's top face."""
+    return lambda x, z: ((r + z) * np.sin(x / r), (r + z) * np.cos(x / r) - r)
+
+
+def fit(p, curve):
+    """Bend points of a soft nape part, drawn flat, onto the strap. curve maps X, Z to the neck."""
+    x, z = curve(p[:, 0], p[:, 2])
+    return np.c_[x, p[:, 1], z]
+
+
+def on_nape(s, curve):
+    return s.refine_to_length(2.0).warp_batch(lambda p: fit(p, curve))
+
+
+# ----------------------------------------------------------------- saddles
+def arch_drop(x, radius):
+    return radius - np.sqrt(radius ** 2 - np.square(x))
+
+
+def swell(x, y, clamp):
+    """Smooth rise round each screw head, zero elsewhere."""
+    d = np.min([np.hypot(x - a, y - b) for a, b in clamp], axis=0)
+    return SWELL * 0.5 * (1 + np.cos(np.pi * np.clip((d - SWELL_IN) / (SWELL_OUT - SWELL_IN), 0, 1)))
+
+
+def blank(shape, hx, ride, radius, bumps=()):
+    """Neck-side clamp plate, hx half its length round the neck: ride thick in the middle, one smooth arched face."""
+    flat = ex(shape, -ride + ROUND, ride - ROUND) if ride > ROUND else M()
+    for a, b in steps(0, ROUND, 0.2):                           # one print layer per step
+        inset = ROUND - np.sqrt(ROUND ** 2 - (ROUND - (a + b) / 2) ** 2)
+        flat += ex(grow(shape, -inset), -ride + a, b - a)
+
+    def bend(p):
+        deep = arch_drop(p[:, 0], radius) + (swell(p[:, 0], p[:, 1], bumps) if len(bumps) else 0)
+        return np.c_[p[:, :2], p[:, 2] - deep * np.clip(-p[:, 2] / max(ride - ROUND, 0.4), 0, 1) - STRAP_T]   # keeps the edge round
+    s = flat.refine_to_length(1.5).warp_batch(bend)
+    for sx in (-1, 1):
+        s -= across([(sx * (hx - LEAVE - 1), 1 - STRAP_T), (sx * (hx + 1), 1 - STRAP_T), (sx * (hx + 1), -STRAP_T - LEAVE - 1)],
+                    -STRAP_W / 2 - 0.5, STRAP_W / 2 + 0.5)
+    return s
+
+
+def pod_saddle():
+    """No holes but the screws. The plastic outside the strap carries load only at them, so it is cut back to the waist."""
+    hx = CLAMP[-1][0] + EAR
+    shape = rr(2 * hx, 2 * WAIST, EAR) + add(dot(x, y, EAR) for x, y in CLAMP)
+    s = blank(grow(grow(shape, 16), -16), hx, RIDE, ARCH_POD, CLAMP)
+    for x, y in CLAMP:
+        s -= pin(x, y, -40, CLEAR_D, 40) + pin(x, y, -STRAP_T - SEAT - 30, POCKET_D, 30)
+    return s
+
+
+# ------------------------------------------------------------------ throat
+def throat_saddle():
+    """Holds the nuts. The holes stop inside, so nothing metal can reach the hide."""
+    s = blank(rr(2 * THROAT_X, 2 * THROAT_Y, THROAT_R), THROAT_X, THROAT_RIDE, ARCH_THROAT)
+    for x, y in THROAT_CLAMP:
+        s -= pin(x, y, -STRAP_T - THROAT_HOLE, CLEAR_D, 9)
+        z = -STRAP_T - THROAT_NUT - NUT_T
+        s -= nut_pocket(x, y, z, np.sign(x), 12) + bridge_steps(x, y, z, -1)
+    return s
+
+
+def throat_bar():
+    """Bought cut to this shape. Drawn at Z = 0, on the strap."""
+    s = chamfer(rr(BAR[0], BAR[1], BAR_R), 0, BAR[2] / 2, BAR_EDGE)
+    s += s.mirror((0, 0, 1)).translate((0, 0, BAR[2]))
+    return s - add(pin(x, y, -1, BAR_HOLE, BAR[2] + 2) for x, y in THROAT_CLAMP)
+
+
+# ------------------------------------------------------------------ bridge
+bore = dot(0, BORE_Z, BORE_R)
+hump = (dot(0, BORE_Z, BORE_R + SKIN) + poly([(HUMP_FOOT[0], 0), (HUMP_FOOT[1], 0), (0, 1)])).hull() ^ CS.square((40, 40)).translate((-20, 0))
+BRIDGE_H = hump.bounds()[3]
+
+
+def bridge():
+    """One TPU piece from pod to pod. Prints floor down as drawn. Its two ends are the same."""
+    y1, e = CABLE_Y + HUMP_FOOT[0] + 1, WEB_X
+    plan = rr(2 * SHEET_X, RAIL[1] - RAIL[0], 4).translate((0, sum(RAIL) / 2)) + CS.square((2 * e, y1)).translate((-e, 0))
+    hole = rr(LOOP_X[1] - LOOP_X[0], 2 * LOOP_Y, 1.5)
+    plan -= hole.translate((sum(LOOP_X) / 2, 0)) + hole.translate((-sum(LOOP_X) / 2, 0))
+    y0, up = LOOP_Y + .5, WEB_H - SHEET                          # beside the strap, sloping up from the sheet at 45 degrees
+    web = across([(-e, 0), (e, 0), (e, SHEET), (e - up, WEB_H), (up - e, WEB_H), (-e, SHEET)], y0, y1 + 1)
+    web ^= along(poly([(y0, 0), (y0, SHEET), (y0 + up, WEB_H), (y1 + 1, WEB_H), (y1 + 1, 0)]), -e, e)
+    s = ex(plan, 0, SHEET) + web + along(hump.translate((CABLE_Y, 0)), -TUBE_X, TUBE_X)
+    s -= along((bore + CS.square((SLIT, 2)).translate((-SLIT / 2, -0.5))).translate((CABLE_Y, 0)), -90, 90)
+    for x in np.arange(-4, 5) * SLOT_PITCH:                      # beside the web only the far side is cut: the near side ties the tube on
+        a = CABLE_Y + (HUMP_FOOT[0] - 1 if abs(x) > e + 1 else -1)
+        s -= box(x, (a + CABLE_Y + 9) / 2, -1, SLOT, CABLE_Y + 9 - a, 1 + SLOT_H)
+    return s
+
+
+def pod_end(neck):
+    """Where the cable leaves a pod's boot: X, Z and slope, on the strap drawn flat."""
+    x0, z0, tilt, _ = neck.at(POD_AT, RIDE + STRAP_T)
+    c, s = np.cos(np.radians(tilt)), np.sin(np.radians(tilt))
+    curve, out = over_neck(neck), []
+    for px in (-POD_X / 2 - TAIL, -POD_X / 2 - TAIL - 1):
+        want = np.array([x0 + px * c + lead_z(px) * s, z0 - px * s + lead_z(px) * c - neck.b - STRAP_T - PAD[2]])
+        q = np.array([POD_AT + px, lead_z(px)])
+        for _ in range(20):                                       # Newton: undo the bend
+            f = lambda a: np.array([float(v) for v in curve(a[0], a[1])])
+            j = np.c_[(f(q + [.01, 0]) - f(q)) / .01, (f(q + [0, .01]) - f(q)) / .01]
+            q = q - np.linalg.solve(j, f(q) - want)
+        out.append(q)
+    return out[0][0], out[0][1], (out[0][1] - out[1][1]) / (out[0][0] - out[1][0])
+
+
+def cable_height(x, neck):
+    """Centre of the cable over the strap's top face: level over the ridge, then one easy curve into the boot."""
+    end, z, slope = pod_end(neck)
+    x, run = np.abs(np.asarray(x, float)), end - BEND_X
+    t = np.clip((x - BEND_X) / run, 0, 1)
+    h = BORE_Z + (3 * t ** 2 - 2 * t ** 3) * (z - BORE_Z) + (t ** 3 - t ** 2) * run * slope
+    return h + np.clip(x - end, 0, None) * slope
+
+
+def weave(x, y):
+    """How far the sheet's ends go in and down to pass under the strap."""
+    t = np.where(y < RAIL[1] + .5, np.clip((np.abs(x) - LOOP_X[0]) / (LOOP_X[1] - LOOP_X[0]), 0, 1), 0)
+    return np.sign(x) * DRAW * t, (STRAP_T + SHEET) * t * t * (3 - 2 * t)
+
+
+def settle(s, neck):
+    """The bridge as fitted, drawn on a flat strap: its ends under the strap, its tube in line with the boots."""
+    y = CABLE_Y + HUMP_FOOT[0]
+    return s.refine_to_length(1.5).warp_batch(lambda p: np.c_[p[:, 0] - weave(p[:, 0], p[:, 1])[0], p[:, 1], p[:, 2] - weave(p[:, 0], p[:, 1])[1]
+                                              + (cable_height(p[:, 0], neck) - BORE_Z) * np.clip((p[:, 1] - y + 2) / 2, 0, 1)])
+
+
+def boot_spacing(girth):
+    """Cable between the outer ends of the two boots."""
+    return cable_shown(bal.Neck(girth)) - 2 * TAIL
+
+
+# ------------------------------------------------------------------- tools
+def pad_template():
+    """Knife guide: the pad's outline and the two slits the strap goes through."""
+    s = ex(rr(PAD[0], PAD[1], 3), 0, 3.0)
+    return s - add(box(sx * PAD_SLIT, 0, -1, 1.2, STRAP_BUY + 1.5, 9) for sx in (-1, 1))
+
+
+def boot_spacer(girth):
+    """A flat gauge that lies beside the tube with the bridge flat on the bench. Its two feet reach in past the tube's ends
+    to the cable: push a boot against each foot and tie it. One for each neck size. Y is from the cable."""
+    long = float(round(boot_spacing(girth)))
+    back, foot, inner = HUMP_FOOT[1] + 1.4, CABLE / 2 + .3, TUBE_X + 1
+    s = box(0, back + 4, 0, long, 8, 8)
+    return s + add(box(sx * (inner + long / 2) / 2, (foot + back + 1) / 2, 0, long / 2 - inner, back + 1 - foot, 8) for sx in (-1, 1))
+
+
+# ------------------------------------------------------------- bought parts
+def clamp_screws(t=STRAP_T):
+    return add(screw(x, y, -t - SEAT, CLAMP_SCREW) for x, y in CLAMP)
+
+
+def throat_screws():
+    return add(screw(x, y, BAR[2], -THROAT_SCREW) for x, y in THROAT_CLAMP)
+
+
+def throat_contents():
+    return {"steel": throat_bar()}
+
+
+def rise(neck, s):
+    """How far the strap's underside is off the hide: on the neoprene at the ridge, and where it climbs onto each saddle."""
+    s = np.abs((np.asarray(s, float) + neck.girth / 2) % neck.girth - neck.girth / 2)
+    ease = lambda t: (t := np.clip(t, 0, 1)) * t * (3 - 2 * t)
+    pad = RIDE + ease((GAP / 2 - s) / (GAP / 2 - 16)) * (PAD[2] - RIDE)             # from the saddle's edge up onto the pad
+    pod = np.clip((POD_X / 2 + 25 - (s - POD_AT)) / 25, 0, 1) * RIDE
+    throat = np.clip((THROAT_X + 25 - np.abs(s - neck.girth / 2)) / 25, 0, 1) * THROAT_RIDE
+    return np.where(s < GAP / 2, pad, np.maximum(pod, throat))
+
+
+def over_neck(neck):
+    """X and Z on the neck, from the strap's top face at the ridge, of a point drawn flat."""
+    def curve(x, z):
+        x, z, _, _ = neck.at(x, STRAP_T + rise(neck, x) + z)
+        return x, z - neck.b - STRAP_T - PAD[2]
+    return curve
+
+
+def cable_line(neck):
+    end = pod_end(neck)[0]
+    x = np.linspace(-end, end, 121)
+    return np.c_[x, np.full(len(x), CABLE_Y), cable_height(x, neck)]
+
+
+def cable_fitted(neck):
+    """The cable's centre line over a neck, from boot to boot."""
+    return fit(cable_line(neck), over_neck(neck))
+
+
+def cable_shown(neck):
+    """Cable between the pods' walls, the part inside the boots' tails included."""
+    return float(np.linalg.norm(np.diff(cable_fitted(neck), axis=0), axis=1).sum()) + 2 * TAIL
+
+
+def nape_contents(neck):
+    """The cable from boot to boot."""
+    return {"cable": pipe(cable_line(neck), CABLE)}
+
+
+# name: (shape, printed per collar, flip onto its print face)
+PARTS = {
+    "PodSaddle": (pod_saddle(), 2, True),
+    "ThroatSaddle": (throat_saddle(), 1, True),
+    "Bridge": (bridge(), 1, False),
+}
+TPU = {"Bridge"}
+# Printed once for a whole batch.
+TOOLS = {"PadTemplate": (pad_template(), 0, False), **{"BootSpacer" + str(g): (boot_spacer(g), 0, False) for g in bal.NECKS.values()}}
+
+
+# ------------------------------------------------------------------ checks
+def unsupported(a, layer=0.2, reach=0.25, bridge=7.0):
+    """cm2 a printer must hold up, as in ../../pannier/cad/verify.py: each layer beyond the
+    one below plus reach (just over 45 degrees), ignoring strips narrower than bridge."""
+    s = M(m.Mesh(a.vertices.astype("f"), a.faces.astype("uint32")))
+    total, below = 0.0, s.slice(layer / 2)
+    for z in np.arange(1.5 * layer, a.bounds[1, 2], layer):
+        now = s.slice(float(z))
+        total += grow(grow(now - grow(below, reach), -bridge / 2), bridge / 2).area()
+        below = now
+    return total / 100
+
+
+def main():
+    failures = []
+
+    def ok(name, good, detail=""):
+        print(("PASS " if good else "FAIL ") + name + (f"  {detail}" if detail != "" else ""))
+        if not good:
+            failures.append(name)
+
+    def clashes(solids):
+        return [(a, b, round(v, 2)) for (a, s), (b, t) in combinations(solids.items(), 2) if (v := (s ^ t).volume()) > 1e-2]
+
+    P = {k: v[0] for k, v in PARTS.items()}
+    necks = {k: bal.Neck(v) for k, v in bal.NECKS.items()}
+
+    print("Pod saddle")
+    for t in (3.0, 4.0):
+        up = lambda s: s.translate((0, 0, STRAP_T - t))
+        strap = box(0, 0, -t, POD_X, STRAP_W, t)
+        h = clashes({"saddle": up(P["PodSaddle"]), "strap": strap, "screws": clamp_screws(t)})
+        h += clashes({"saddle": up(P["ThroatSaddle"]), "strap": strap, "screws": throat_screws(), **throat_contents()})
+        ok(f"nothing overlaps on a {t:.0f} mm strap, pod and throat", not h, h or f"screws reach {CLAMP_SCREW - SEAT - t:.1f} and {THROAT_SCREW - BAR[2] - t:.1f} mm past the strap")
+    for name, clamp in (("PodSaddle", CLAMP), ("ThroatSaddle", ())):
+        b = P[name].bounding_box()
+        print(f"     {name}: {b[3] - b[0]:.1f} round the neck x {b[4] - b[1]:.1f} x {b[5] - b[2]:.1f}, thinnest {-STRAP_T - (P[name] ^ box(0, 0, -40, 1, 1, 40)).bounding_box()[2]:.2f}")
+        if not clamp:
+            continue
+        low = -STRAP_T - SEAT - 1.65                            # face of the screw head
+        rim = ex(add(dot(x, y, POCKET_D / 2 + 0.2) - dot(x, y, POCKET_D / 2) for x, y in clamp), low - 0.1, 0.1)
+        ok(f"{name}: screw heads sit at least 0.1 below the face all round", (rim - P[name]).volume() < 0.02 * rim.volume(), f"{(rim ^ P[name]).volume() / rim.volume():.0%} of the rim")
+    ok("pod saddle stays inside its space", max(map(abs, np.array(P["PodSaddle"].bounding_box())[[0, 3]])) <= 38.01 and P["PodSaddle"].bounding_box()[4] <= 34.51)
+    ends = np.array([-POD_X / 2, POD_X / 2])
+    for name, n in necks.items():
+        s = POD_AT
+        r = float(n.at(s)[3])
+        x = np.linspace(-36, 36, 73)                            # the edge radius starts at 36
+        off = np.array([n.gap(s, e) for e in x]) - arch_drop(x, ARCH_POD)
+        press = max(SWELL - n.gap(s, e) + arch_drop(e, ARCH_POD) for e in (-33.6, 33.6))
+        ok(f"{name} neck: saddle arch is flatter than the hide", r <= ARCH_POD and off.min() > -0.05, f"hide radius {r:.0f}, arch {ARCH_POD:.0f}, edge gap {off[0]:.1f} up, {off[-1]:.1f} down")
+        ok(f"{name} neck: screw swellings press in no more than 0.8", press <= 0.8, f"{press:+.2f} mm")
+        floor = [n.gap(s, e) + RIDE + STRAP_T for e in ends]
+        print(f"     {name} neck: pod floor to hide {RIDE + STRAP_T:.0f} in the middle, {floor[0]:.1f} at the upper edge, {floor[1]:.1f} at the lower")
+
+    print("Throat")
+    steel = throat_contents()["steel"]
+    ends = [THROAT_SCREW - BAR[2] - t for t in (4, 3)]           # tip above the strap's hide side
+    ok("throat screws bite 1.5 or more of a 1.8 nut and do not bottom", ends[0] >= THROAT_NUT + 1.5 and ends[1] <= THROAT_HOLE - .29, f"tips {ends[0]:.1f} to {ends[1]:.1f} up, nut {THROAT_NUT} to {THROAT_NUT + 1.8:.1f}, hole {THROAT_HOLE}")
+    skin = min((P["ThroatSaddle"] ^ pin(x, y, -40, 3.0, 40 - STRAP_T - THROAT_HOLE)).volume() / (np.pi * 1.5 ** 2) for x, y in THROAT_CLAMP)
+    ok("plastic between every screw and the hide", skin >= .6, f"{skin:.2f} mm past the hole's end")
+    near = min(y for _, y in THROAT_CLAMP if y > 0) - BAR_HOLE / 2 - STRAP_W / 2
+    ok("throat screws clear the widest strap", near >= 1, f"{near:.1f} mm")
+    edge = min(BAR[0] / 2 - THROAT_CLAMP[-1][0], BAR[1] / 2 - THROAT_CLAMP[-1][1]) - BAR_HOLE / 2
+    ok("steel round the bar's holes, and enough of it under each head", edge >= 3 and 5.7 - BAR_HOLE >= 1.5, f"{edge:.1f} mm to the edge")
+    ok("a laser can cut the holes in 1/4 in plate (half the thickness or more)", BAR_HOLE >= 3.2, f"{BAR_HOLE} mm; in one 1/2 in piece they must be drilled")
+    ok("strap leaves the throat over plastic, not the bar's edge", THROAT_X - LEAVE >= BAR[0] / 2 + .9, f"saddle {THROAT_X - BAR[0] / 2:.1f} longer at each end")
+    under = [float(n.at(n.girth / 2)[3]) for n in necks.values()]
+    ok("throat saddle never digs in", max(under) <= ARCH_THROAT + 0.5, "hide radius " + ", ".join(f"{r:.0f}" for r in under))
+    print(f"     hide to the lowest screw head {THROAT_RIDE + STRAP_T + BAR[2] + 1.65:.1f}, steel {steel.volume() * STEEL:.0f} g")
+
+    print("Nape")
+    br, bought = P["Bridge"], nape_contents(necks["middle"])
+    for r in NAPES:
+        soft = {k: on_nape(v, ridge(r)) for k, v in {"bridge": settle(br, necks["middle"]), **bought}.items()}
+        h = clashes(soft)
+        ok(f"nothing overlaps on a {r - STRAP_T:.0f} ridge", not h, h or "")
+        belt = box(0, 0, .1 - STRAP_T, GAP, STRAP_BUY, STRAP_T - .2).refine_to_length(1.5).warp_batch(lambda p: np.c_[ridge(r)(p[:, 0], p[:, 2])[0], p[:, 1], ridge(r)(p[:, 0], p[:, 2])[1]])
+        under = (soft["bridge"] ^ belt).volume()
+        ok("     strap passes through the bridge's loops", under < 25, f"{under:.1f} mm3 of soft TPU pressed by the strap")
+    mid = (br ^ box(0, 0, 0, 2 * WEB_X, STRAP_W - 6, 40)).bounding_box()[5]
+    ok("nothing hard or tall on the strap over the ridge", mid <= SHEET + .01, f"{mid:.1f} mm of TPU, and the tube beside the strap is {br.bounding_box()[5]:.1f} high")
+
+    print("Bridge")
+    thin = (grow(bore, WALL) - hump - CS.square((SLIT + 2.6, 9), True)).area()
+    ok("tube walls", thin < 1e-3, f"{SKIN} over, {FLOOR} under")
+    tie = min((br ^ box(x, CABLE_Y + HUMP_FOOT[0], 0, .1, .1, 40)).volume() / .01 for x in np.arange(-18, 19, 3.0))
+    ok("web that ties the tube on", tie >= SHEET, f"{2 * WEB_X:.0f} long, {tie:.1f} thick or more")
+    worst = (BRIDGE_H + STRAP_T / 2) / (52 + STRAP_T / 2)
+    ok("outer skin stretches 25% or less on a radius of 52", worst <= 0.25, f"{worst:.0%}")
+    for name, n in necks.items():
+        d = np.diff(cable_fitted(n), axis=0)
+        long = np.linalg.norm(d, axis=1)
+        turn = np.arccos(np.clip((d[1:] * d[:-1]).sum(1) / long[1:] / long[:-1], -1, 1))
+        bend = 1 / np.convolve(turn / long[1:], np.ones(9) / 9, "valid").max()                  # over about one cable diameter
+        ok(f"{name} neck: cable bends at 4 diameters or more", bend / CABLE >= 4, f"{bend / CABLE:.1f}, and {cable_shown(n):.0f} mm from pod to pod")
+    move = [float(cable_height(TUBE_X, n)) - BORE_Z for n in necks.values()]
+    ok("tube is pushed 6 mm or less to meet the boots", max(map(abs, move)) <= 6, ", ".join(f"{v:+.1f}" for v in move) + " mm")
+    shown = [cable_shown(n) for n in necks.values()]
+    step = max(a - b for a, b in zip(shown, shown[1:]))
+    ok("with the spacer for the next smaller neck, 8 mm of slack at most", 0 < step <= 8, "boots tied " + ", ".join(f"{v - 2 * TAIL:.0f}" for v in shown) + f" apart for girths {', '.join(map(str, bal.NECKS.values()))}, slack up to {step:.0f}")
+    flat = (br ^ add(box(sx * (GAP / 2 + 20), 0, 0, 40, 200, 30) for sx in (-1, 1))).volume()
+    ok("bridge fits between the pods with the strap flat", flat < 1e-3, f"{flat:.1f} mm3 too long")
+    tail = dot(0, BORE_Z, CABLE / 2 + LEAD_GAP + 1.3) - dot(0, BORE_Z, CABLE / 2 + LEAD_GAP)
+    for g in bal.NECKS.values():
+        tool, end = TOOLS[f"BootSpacer{g}"][0].translate((0, CABLE_Y, 0)), round(boot_spacing(g)) / 2
+        bench = br + along(dot(CABLE_Y, BORE_Z, CABLE / 2), -90, 90)
+        boots = along(tail.translate((CABLE_Y, 0)), end, end + 5)
+        ok(f"spacer {g} clears the bridge and cable and stops the boots", (tool ^ bench).volume() < 1e-3 and (tool ^ boots.translate((-1, 0, 0))).volume() > 2, f"{(tool ^ boots.translate((-1, 0, 0))).volume():.0f} mm3 of stop for each mm")
+    flat = np.mean([(br ^ box(sx * (LOOP_X[1] + SHEET_X) / 2, 0, 0, .1, 40, 9)).volume() / 4 for sx in (-1, 1)])
+    ok("bar behind each slot is whole, and the slots pass a 44.45 strap", flat >= SHEET - .01 and 2 * LOOP_Y >= STRAP_BUY + 1.5, f"bar {SHEET_X - LOOP_X[1]:.0f} x {flat:.1f}, slot {2 * LOOP_Y:.1f} wide")
+    side = min(-LOOP_Y - RAIL[0], RAIL[1] - LOOP_Y)
+    ok("sheet beside the slots", side >= 4, f"{side:.1f} wide, tube {CABLE_Y + HUMP_FOOT[0] - RAIL[1]:.1f} away")
+    b = br.bounding_box()
+    print(f"     bridge {b[3] - b[0]:.0f} along the strap x {b[4] - b[1]:.0f} x {b[5]:.1f} high")
+
+    print("Printing")
+    total = 0.0
+    for name, (s, count, flip) in {**PARTS, **TOOLS}.items():
+        a = bed(s, flip)
+        a.merge_vertices()
+        grams = s.volume() * (TPU_G if name in TPU else PETG_G)
+        total += grams * count
+        over = unsupported(a)
+        ok(f"{name}: one watertight body, nothing to support", a.is_volume and a.body_count == 1 and a.area_faces.min() > 0 and over <= 0.05,
+           f"x{count} {grams:5.1f} g each, {a.extents[0]:.1f} x {a.extents[1]:.1f} x {a.extents[2]:.1f} high, overhang {over:.2f} cm2")
+    print(f"     all printed parts, solid and uncut, {total:.0f} g; with the bar {total + steel.volume() * STEEL:.0f} g")
+    print("PASS all nominal checks" if not failures else "FAILED: " + "; ".join(failures))
+    return bool(failures)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

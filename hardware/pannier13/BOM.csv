@@ -1,0 +1,39 @@
+stage,item,quantity,unit,location,selection_or_check
+print,PETG,216,g,All,Slicer estimate for one collar without coupons or retries
+print,TPU 95A,10,g,Nape,PETG stand-in estimate
+print,TrackerBase.stl,1,piece,Tracker pod,
+print,TrackerShell.stl,1,piece,Tracker pod,
+print,BatteryBase.stl,1,piece,Battery pod,
+print,BatteryShell.stl,1,piece,Battery pod,
+print,PanelFrame.stl,2,pieces,Both pods,Glued round the solar panel
+print,PodSaddle.stl,2,pieces,Both pods,One shape for all neck sizes
+print,ThroatShoe.stl,1,piece,Throat,
+print,ThroatSaddle.stl,1,piece,Throat,
+print,PatchCap.stl,1,piece,Nape,Print after measuring the GNSS patch
+print,Bridge.stl,1,piece,Nape,TPU. One size for all necks
+fit,Brass M3 x 4 heat-set insert,28,pieces,All,Adafruit 4255. Tracker 14 and battery 10 and throat 4
+fit,Stainless M3 x 12 low-profile button screw,12,pieces,Lids,Head 5.7 mm across
+fit,Stainless M3 x 10 low-profile button screw,12,pieces,Clamps,For strap 3 to 4 mm thick when squeezed. Head 5.7 mm across
+fit,M3 male-female standoff 11 mm,2,pieces,Carrier board,Under the MAX-M10S. Male thread 5 mm or shorter. A longer one can push through the floor
+fit,Stainless M3 x 5 screw,4,pieces,Carrier board,Two under the Kit and two on the standoffs
+fit,Silicone cord 2 mm,2,pieces,Lids,375 mm each. Modeled length 362 mm
+fit,Mild steel flat bar 2 x 1/2 in cut to 4 in,1,piece,Throat,About 515 g. Two stacked 1/4 in bars also fit. Round the edges and paint it and cover it with heat-shrink
+fit,Nylon webbing 44 to 50.8 mm wide,1,length,Strap,Release and breakaway still unsolved
+fit,Stick-on ePTFE vent patch 11 mm,2,pieces,Pod floors,Inside face over the four small holes
+fit,Soft closed-cell neoprene 5 mm thick 60 x 70 mm,1,piece,Nape,Under the strap below the bridge with its own edge seam. Covers the bridge stitches
+fit,Acoustic membrane 14 mm,2,pieces,Pod floors,Inside face over the sound holes
+fit,Neutral-cure silicone and thin foam and outdoor bonding tape,1,set,All,Cable holes and patch cap and battery bed and solar panels
+fit,UV-resistant thread,1,roll,Nape,Sews the bridge to the strap
+wiring,8-core flexible cable up to 6.2 mm across,300,mm,Nape,Same for every neck. Set 106 mm between the pods. 24 AWG power cores. Rated for constant flexing
+wiring,Inline fuse,1,piece,Battery pod,At the battery. Rating to be chosen
+wiring,10K NTC B3950,1,piece,Battery pod,On the battery. One owned (Adafruit 372)
+wiring,SMA plug to U.FL socket extension 200 mm,1,piece,Nape to tracker pod,Thin flexible coax about 1.8 mm. The U.FL end must pass a 4 mm hole
+electronics,OpenCollar carrier board rev A3,1,piece,Tracker pod,Not ordered. See hardware/carrier/SPEC.md
+electronics,Makerdiary nRF9151 Connect Kit with flexible LTE antenna,1,piece,Tracker pod,Owned
+electronics,SparkFun MAX-M10S breakout,1,piece,Tracker pod,Plugs into the carrier
+electronics,ISM330 motion breakout,1,piece,Tracker pod,Plugs into the carrier
+electronics,1575R-A GNSS patch,1,piece,Patch cap,Owned. Measure it first. CAD assumes 28 x 28 x 8 mm
+electronics,Adafruit 353 battery pack 6600 mAh,1,piece,Battery pod,Owned. 69 x 54 x 18 mm
+electronics,Voltaic P124 solar panel,2,pieces,Both pods,Owned
+electronics,SparkFun Qwiic Buzzer BOB-24474,2,pieces,Both pods,One owned. Set the second address to 0x5B
+electronics,Adafruit DRV2605L 2305 with 10 x 2.7 mm coin motor,2,pieces,Both pods,Solder the near one to the spare Qwiic pads because a plug does not fit there. Far one on the cable

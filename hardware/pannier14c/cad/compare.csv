@@ -1,0 +1,10 @@
+measure,unit,Dimple 09D,Pannier 14A,Pannier 14B,Pannier 14C
+printed pieces,,10,14,10,11
+different printed parts,,6,12,9,10
+"cable showing between the pods, over the three necks",mm,,102 to 113,102 to 113,102 to 113
+pod size,mm,156 x 92 x 33,76 x 124 x 30.0 and 76 x 124 x 26.4,76 x 124 x 30.6 and 76 x 124 x 27.0,76 x 124 x 30.6 and 76 x 124 x 27.0
+"pod edge lift off a middle neck, without saddle and strap",mm,,6.0,6.0,6.0
+filament,g,607,234,218,217
+print time,h,26.2,10.8,9.9,9.9
+throat weight est,g,604,562,587,587
+collar mass est,g,1365,1257,1288,1288

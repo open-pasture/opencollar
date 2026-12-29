@@ -1,0 +1,9 @@
+measure,unit,Dimple 09D,Crest 10A
+printed pieces,count,10,11
+filament,g,607,240
+"print time, same P2S PETG profile",h,26.2,9.2
+wide overhang needing support,cm2,352,13
+screws through the sealed volume,count,12,0
+longest run between lid screws,mm,130,88
+bottom to top mass ratio,,0.96,1.89
+"collar mass, est",g,1365,1400

@@ -1,0 +1,15 @@
+part,material,on_plate,plates,grams_a_plate,minutes_a_plate
+TrackerBase,PETG,6,3,225,427
+TrackerBase,PETG,2,1,75,150
+TrackerShell,PETG,4,5,186,373
+BatteryBase,PETG,6,3,231,441
+BatteryBase,PETG,2,1,77,155
+BatteryShell,PETG,6,3,245,467
+BatteryShell,PETG,2,1,82,163
+PodSaddle,PETG,8,5,113,238
+ThroatSaddle,PETG,12,1,149,297
+ThroatSaddle,PETG,8,1,99,201
+Bridge,TPU,8,2,76,362
+Bridge,TPU,4,1,38,187
+Boot,TPU,20,2,24,145
+Boot,TPU,8,1,10,65

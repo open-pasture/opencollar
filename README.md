@@ -60,7 +60,8 @@ Run `python3 -I hardware/raptor1/verify.py` from the repository root to check th
 - `hardware/prototype-cart.md` — parts for the first prototype
 - `hardware/orders-2026-09-26.md` — what was ordered and paid
 - `hardware/tools.md` — tools for building a collar
-- `hardware/bom.md` — parts list
+- `hardware/INVENTORY.md` — what we have on hand and its sizes (the official list)
+- `hardware/bom.md` — what each design needs and what to order
 - `hardware/photos/` — build photos
 
 ## Licence

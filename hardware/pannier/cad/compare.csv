@@ -1,0 +1,9 @@
+measure,unit,Dimple 09D,Pannier 11A
+printed pieces,count,10,11
+filament,g,607,332
+"print time, same P2S PETG profile",h,26.2,13.7
+wide overhang needing support,cm2,352,14
+screws through the sealed volume,count,12,0
+longest run between lid screws,mm,130,85
+"throat weight, est",g,604,568
+"collar mass, est",g,1365,1360
