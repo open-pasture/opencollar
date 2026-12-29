@@ -12,6 +12,12 @@ We've started printing the first opencollar (alpha) housing. The goal is a cattl
 
 Help us find the first thing that doesn't fit. Share your printer, material, measurements and a photo of the joint. Keep tests on the bench. Animal use and field deployment are still open engineering work.
 
+## OpenCollar 1 controller lab
+
+[Explore the experimental PCB](hardware/controller/README.md) · [Compare 24 current-sense routes](hardware/controller/rounds/01-sense/README.md)
+
+The next collar will be designed around this board. The alpha build above stays independent. The controller has open power issues. **Do not order or power it.**
+
 ## Other experiments
 
 [open-pasture/opencollar](https://github.com/open-pasture/opencollar) is the source repository. Use `main` for merged work and [open pull requests](https://github.com/open-pasture/opencollar/pulls) for proposed changes.

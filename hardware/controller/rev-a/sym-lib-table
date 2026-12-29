@@ -1,0 +1,7 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "oc_reva")(type "KiCad")(uri "${KIPRJMOD}/lib/oc_reva.kicad_sym")(options "")(descr "Rev A symbols generated from pin tables"))
+  (lib (name "Connector")(type "KiCad")(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")(options "")(descr "KiCad 10 standard"))
+  (lib (name "Device")(type "KiCad")(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")(options "")(descr "KiCad 10 standard"))
+  (lib (name "power")(type "KiCad")(uri "${KICAD10_SYMBOL_DIR}/power.kicad_sym")(options "")(descr "KiCad 10 standard"))
+)

@@ -1,0 +1,16 @@
+(version 1)
+# Preserve native contact spacing. Apply 0.508 mm only to foreign copper.
+(rule "TC2030 clearance from other copper"
+  (constraint clearance (min 0.508mm))
+  (condition "(A.memberOfFootprint('J1') && !B.memberOfFootprint('J1')) || (A.memberOfFootprint('J3') && !B.memberOfFootprint('J3'))"))
+# Rev A layout custom rules (layout lane). Tag-Connect TC2030-IDC-NL drawing Rev B pp1-3: no via inside the pad array.
+(rule "TC2030 no via in contact array"
+  (constraint disallow via)
+  (condition "A.intersectsCourtyard('J1') || A.intersectsCourtyard('J3')"))
+# Antenna clearances: no vias (tracks allowed only for the feed; the router restricts them to RF nets)
+(rule "RF antenna clearance no via"
+  (constraint disallow via)
+  (condition "A.insideArea('LTE_ANT_CLEAR') || A.insideArea('BLE_ANT_CLEAR')"))
+(rule "RF antenna clearance non-RF tracks"
+  (constraint disallow track)
+  (condition "A.NetClass != 'RF50' && (A.insideArea('LTE_ANT_CLEAR') || A.insideArea('BLE_ANT_CLEAR'))"))
