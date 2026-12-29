@@ -3,9 +3,10 @@
 What goes inside is the table in parts.py. This file is the plastic, the seal and the checks.
 
 Each pod is a Base (neck side, everything mounts on it) and a Shell sized to its
-own contents. The Shell's roof is a shallow tray that the solar panel is bonded
-into. It prints open side down on break-out ribs that are part of the file (RIBS).
-The panel hides the face they leave. Lid screws come up from the neck side, outside the seal,
+own contents. The Shell's roof is one flat face that prints on the plate, so nothing has to hold it up. The solar
+panel is bonded to it inside a frame of four loose bars, two PanelRails and two PanelEnds, the same for both pods.
+Each bar has a thin flange that lies under the panel's edge, so the bonded panel holds the frame down.
+Lid screws come up from the neck side, outside the seal,
 into square nuts that slide in from the side. The cable leaves at the lid joint through a split TPU boot, so a
 finished harness is laid in with its plugs on. The roof has only the wire slot
 under the panel's solder pads; the bonded panel covers it.
@@ -23,7 +24,7 @@ import sys
 import manifold3d as m
 import numpy as np
 
-from shape import CLEAR_D, CS, HEAD_D, M, add, bed, box, chamfer, dot, ex, grow, lift, pin, ribs, rr, screw, steps
+from shape import CLEAR_D, CS, HEAD_D, M, add, bed, box, chamfer, dot, ex, grow, lift, pin, rr, screw, steps
 import balance as bal
 import loadout
 from spec import (CABLE, CABLE_EDGE_A, CABLE_EDGE_Z, CLAMP, CLAMP_SCREW, EXIT, LEAD_GAP, NUT_T, NUT_W, PATCH, POD_R, POD_X, POD_Y, RIDE, POD_AT, SEAT,
@@ -55,8 +56,11 @@ LID_SCREWS = {p: [(sx * (POD_X / 2 - _c), sy * (POD_Y / 2 - _c)) for sx, sy in p
 
 # ----------------------------------------------------------------- solar panel
 PANEL = (66.0, 113.0, 3.1)        # Voltaic P124 drawing R4G: 66 and 113 +-0.5, 2.8 +0.3 -0.5
-TRAY_H, PANEL_GAP, BOND = 4.0, 0.45, 0.64          # tray depth, a whole number of 0.2 layers; gap all round, foam tape under the panel: thick enough for a floor printed on support
-TRAY_BEVEL = 0.6                  # outside, at the rim
+FRAME_H, PANEL_GAP, BOND = 4.0, 0.45, 0.64         # frame height, a whole number of 0.2 layers; gap all round the panel; foam tape under it
+FRAME_BEVEL = 0.6                 # outside, at the top
+FLANGE, FLANGE_H = 4.0, 0.4       # of the frame, under the panel: how far in, and how thick. It must stay thinner than BOND, so that the tape is what the panel rests on
+ROOT = 0.4                        # one more layer this wide where the flange meets the wall, still under the panel
+KNOB, KNOB_NECK, KNOB_FIT, BAR_FIT = 1.5, 1.8, 0.2, 0.15      # joint of the bars, in the flange: knob radius, neck width, room round them; gap between the bars
 PADS = (26.0, 6.0, 41.0)          # roof slot x, y and its Y: pads 26 to 44 from a long edge, 15.5 from a short one
 
 # -------------------------------------------------------------------- tracker
@@ -145,10 +149,20 @@ LEAD_WAY = (-33.0, -29.5, 20.5, 24.8)             # pod X and Z of the pocket ah
 LEAD_SLOT = (5.0, 1.2, 1.2)       # groove behind the patch that its U.FL plug goes through: width, depth, wall behind it
 
 loadout.tune(globals())           # a collar folder may override any number above
-CLEAR = 0.8                       # tallest content to the roof
-ROOF_Z = {"tracker": DECK + CARRIER[2] + MODULES + CLEAR, "battery": PACK_Z + PACK[2] + CLEAR}
+CLEAR = 0.8                       # tallest content to the roof, or more
+NOSE_SKIN = 1.2                   # plastic over the highest corner of the patch's slot. The nose ends level with the roof, on the plate
+
+
+def slot_top():
+    """Highest point of the patch's slot: the corner of the patch's own space, or of the air over its face."""
+    a, t = math.radians(NOSE_A), PATCH[2] + .4
+    return NOSE_AT[1] + max(SLOT_FIT * math.sin(a) + t * math.cos(a), -math.sin(a) + (t + SLOT_AIR) * math.cos(a))
+
+
+ROOF_Z = {"tracker": max(DECK + CARRIER[2] + MODULES + CLEAR, SEAL_Z + math.ceil((slot_top() + NOSE_SKIN - SEAL_Z) / .2 - 1e-6) * .2 - ROOF),      # whole layers
+          "battery": PACK_Z + PACK[2] + CLEAR}
 TOP = {p: z + ROOF for p, z in ROOF_Z.items()}
-HEIGHT = {p: z + TRAY_H for p, z in TOP.items()}
+HEIGHT = {p: z + FRAME_H for p, z in TOP.items()}
 
 
 def at(p, xy):
@@ -326,8 +340,7 @@ def nose():
     skin += CS.square((LEAD_SLOT[0] + 2.8, LEAD_SLOT[1] + LEAD_SLOT[2] + 1), True).translate((0, .5 - (LEAD_SLOT[1] + LEAD_SLOT[2]) / 2))
     x0 = -PATCH[0] - SLOT_MOUTH
     s = nosed(skin.extrude(30 - x0).rotate((90, 0, 90)).translate((x0, 0, 0)))
-    inner, tray_x = NOSE_AT[0] + 1.5, -PANEL[0] / 2 - PANEL_GAP - .1               # solid up to the roof behind the slot, and beside the tray
-    return s ^ (box(inner - 50, 0, NOSE_LOW, 100, 99, ROOF_Z["tracker"] + .1 - NOSE_LOW) + box(tray_x - 50, 0, NOSE_LOW, 100, 99, HEIGHT["tracker"] - NOSE_LOW))
+    return s ^ box(NOSE_AT[0] + 1.5 - 50, 0, NOSE_LOW, 100, 99, TOP["tracker"] - NOSE_LOW)
 
 
 def shell(p, nosy=True):
@@ -347,24 +360,52 @@ def shell(p, nosy=True):
     s -= ex(rr(*PADS[:2], 1).translate((0, PADS[2] * SIDE[p])), roof - 1, 9)
     for x, y in LID_SCREWS[p]:
         s -= pin(x, y, SEAL_Z - 1, CLEAR_D, COL_T + 1) + lid_nut(x, y)
-    s += tray_rim(top)
-    if p == "tracker":
+    if p == "tracker" and SMA_Z + 4.6 + .6 > roof:                # only if the roof is low
         s -= box(SMA_AT[0], SMA_AT[1] - 1 + SMA_ROOM[1] / 2, roof - 1, SMA_ROOM[0], SMA_ROOM[1], 1 + SMA_ROOM[2])
     if p == "tracker" and nosy:                                   # rounded: the nose meets the wall in points too close for an STL to keep apart
         s = (s + nose() - slot()).warp_batch(lambda q: np.round(q, 3))
     return loadout.reshape(p.title() + "Shell", s)
 
 
-def tray(z, h, room=0.0):
-    """The space inside the rim."""
-    return ex(rr(PANEL[0] + 2 * PANEL_GAP + 2 * room, PANEL[1] + 2 * PANEL_GAP + 2 * room, 0.5), z, h)
+def bay(d=0.0, r=0.5):
+    """The frame's opening, d further in."""
+    return rr(PANEL[0] + 2 * PANEL_GAP - 2 * d, PANEL[1] + 2 * PANEL_GAP - 2 * d, r)
 
 
-def tray_rim(z):
-    """Part of the shell, on its roof at z. Keeps a cow's rubbing off the panel's edge."""
-    s = ex(section(CHAMFER), z, TRAY_H - TRAY_BEVEL)
-    s += add(ex(grow(section(CHAMFER), -(b - (TRAY_H - TRAY_BEVEL))), z + a, b - a) for a, b in steps(TRAY_H - TRAY_BEVEL, TRAY_H, 0.2))
-    return s - tray(z, 9)
+def bar(cut, tabs=None, pockets=None):
+    """One bar of the frame, standing on Z = 0: the part of the ring inside cut."""
+    s = ex((section(CHAMFER) - bay()) ^ cut, 0, FRAME_H - FRAME_BEVEL)
+    s += add(ex((grow(section(CHAMFER), -(b - (FRAME_H - FRAME_BEVEL))) - bay()) ^ cut, a, b - a) for a, b in steps(FRAME_H - FRAME_BEVEL, FRAME_H, 0.2))
+    flange = (section(CHAMFER) - bay(FLANGE, .05)) ^ cut
+    flange = flange - pockets if pockets else flange + tabs
+    return s + ex(flange, 0, FLANGE_H) + ex(((section(CHAMFER) - bay(ROOT)) ^ cut) - (pockets or CS()), 0, FLANGE_H + .2)
+
+
+def knobs(room=0.0):
+    """The four knobs that tie the bars together, seen from above. They reach from the ends into the rails."""
+    x, y = bay(FLANGE, .05).bounds()[2:]
+    y += FLANGE / 2
+    one = dot(x + .25 + KNOB, y, KNOB + room) + CS.square((3.0, KNOB_NECK + 2 * room), True).translate((x, y))
+    return add(one.scale((sx, sy)) for sx, sy in product((-1, 1), repeat=2))
+
+
+def panel_rail():
+    """Long bar, on the +X side, with both corners. A half turn about Z makes the other one."""
+    x = bay(FLANGE, .05).bounds()[2]
+    return bar(CS.square((50, 200)).translate((x, -100)), pockets=knobs(KNOB_FIT))
+
+
+def panel_end():
+    """Short bar, on the +Y side, between the rails."""
+    x = bay(FLANGE, .05).bounds()[2] - BAR_FIT
+    cut = CS.square((2 * x, 100)).translate((-x, 0))
+    return bar(cut, tabs=knobs() ^ CS.square((100, 100)).translate((-50, 0)))
+
+
+def frame(z=0.0):
+    """The four bars as they lie on a roof at z."""
+    one = {"PanelRail": panel_rail(), "PanelEnd": panel_end()}
+    return {f"{k} {'+-'[t > 0]}": s.rotate((0, 0, t)).translate((0, 0, z)) for k, s in one.items() for t in (0, 180)}
 
 
 def stand(s):
@@ -378,13 +419,13 @@ PARTS = {
     "TrackerShell": (shell("tracker"), 1, True),
     "BatteryBase": (base("battery"), 1, False),
     "BatteryShell": (shell("battery"), 1, True),
+    "PanelRail": (panel_rail(), 4, False),
+    "PanelEnd": (panel_end(), 4, False),
     "Boot": (loadout.reshape("Boot", boot()), 2, stand),
 }
 TPU = {"Boot"}
 SHELLS = {p: {**{k: PARTS[k][0] for k in (p.title() + "Base", p.title() + "Shell")},
-              "Boot" + p.title(): PARTS["Boot"][0].translate((0, EXIT[p] - EXIT["tracker"], 0))} for p in PODS}
-SUPPORTED = {p.title() + "Shell": tray(TOP[p], TRAY_H) for p in PODS}
-RIBS = {p.title() + "Shell": ribs(tray(-1, TRAY_H + 1), 8.0).mirror((0, 0, 1)).translate((0, 0, HEIGHT[p])) for p in PODS}     # in the STL, never in the collar
+              **frame(TOP[p]), "Boot" + p.title(): PARTS["Boot"][0].translate((0, EXIT[p] - EXIT["tracker"], 0))} for p in PODS}
 
 
 def coupons():
@@ -394,8 +435,7 @@ def coupons():
 
     return {"SealCornerBase": (PARTS["TrackerBase"][0] ^ corner(SEAL_Z), 1, False),
             "SealCornerShell": (shell("tracker", False) ^ corner(18.1), 1, True),
-            "NoseSlot": ((PARTS["TrackerShell"][0] ^ box(-54, NOSE_Y, -1, 50, 36, 60) - box(0, 0, ROOF_Z["tracker"], 67, 200, 9)) + box(-31.9, NOSE_Y, ROOF_Z["tracker"] - .1, 3.4, 31.4, HEIGHT["tracker"] - ROOF_Z["tracker"] + .1), 1, True),      # solid where the tray would be
-            "TrayCorner": ((PARTS["TrackerShell"][0] + RIBS["TrackerShell"]) ^ box(22 - POD_X / 2, 22 - POD_Y / 2, ROOF_Z["tracker"], 44, 44, 20), 1, True)}
+            "NoseSlot": (PARTS["TrackerShell"][0] ^ box(-54, NOSE_Y, -1, 50, 36, 60), 1, True)}
 
 
 # ---------------------------------------------------------------- bought parts
@@ -611,9 +651,22 @@ def check():
         ok(f"{p}: nothing under the pod touches the hide", near["cable boot"] >= 2 and min(near.values()) >= 1, ", ".join(f"{k} {v:.1f}" for k, v in near.items()) + " mm away")
         flat = grow(outline, -EDGE)
         ok(f"{p}: lid screw heads sit on the flat underside", (add(dot(x, y, 2.85) for x, y in lids) - flat).area() < 1e-3)
-        ok(f"{p}: panel is inside its tray and below the rim", (CS.square(PANEL[:2], True) - grow(section(CHAMFER), -1.2)).area() < 1e-3 and BOND + PANEL[2] <= TRAY_H, f"at least 1.2 to the edge, {TRAY_H - BOND - PANEL[2]:.2f} below the rim")
-        rim = grow(section(CHAMFER), -TRAY_BEVEL) - rr(PANEL[0] + 2 * PANEL_GAP, PANEL[1] + 2 * PANEL_GAP, 0.5)
-        ok(f"{p}: the tray's rim is whole where it meets the print bed", len(rim.decompose()) == 1 and grow(grow(rim, -.55), .55).area() > .9 * rim.area(), f"{rim.area() / 100:.1f} cm2 on the bed")
+        # The solar panel and its frame.
+        panel, bars = things["panel " + ("A" if p == "tracker" else "B")], frame(TOP[p])
+        face = sh.slice(TOP[p] - .1)
+        ok(f"{p}: the roof is one flat face", sh.bounding_box()[5] == TOP[p] and (section(CHAMFER) - rr(*PADS[:2], 1).translate((0, PADS[2] * SIDE[p])) - grow(face, .2)).area() < .1, f"{face.area() / 100:.0f} cm2 on the plate, Z {TOP[p]:.1f}")
+        ok(f"{p}: panel is inside its frame and below its top", BOND + PANEL[2] <= FRAME_H and (CS.square(PANEL[:2], True) - bay()).area() < 1e-3, f"{PANEL_GAP} round it, {FRAME_H - BOND - PANEL[2]:.2f} below the top")
+        ok(f"{p}: panel rests on its tape, not on the frame", BOND - FLANGE_H >= .2 and FLANGE_H + .2 < BOND, f"{BOND - FLANGE_H:.2f} over the flange")
+        bond = (CS.square(PANEL[:2], True) ^ bay(FLANGE, .05)) - rr(*PADS[:2], 1).translate((0, PADS[2] * SIDE[p]))
+        room = PANEL[1] / 2 - (FLANGE - PANEL_GAP) - PADS[2] - PADS[1] / 2
+        ok(f"{p}: room for tape all round the wire slot", room >= 6, f"{room:.1f} mm at its narrowest, {bond.area() / 100:.0f} cm2 in all")
+        held = {k: min((x.translate(d) ^ panel).volume() for d in ((0, 0, .5),)) for k, x in bars.items()}
+        ok(f"{p}: the panel keeps every bar down", min(held.values()) > 5, ", ".join(f"{k} {v:.0f}" for k, v in held.items()) + " mm3 in the way of 0.5 mm")
+        push = {"PanelRail +": (1, 0, 0), "PanelRail -": (-1, 0, 0), "PanelEnd +": (0, 1, 0), "PanelEnd -": (0, -1, 0)}
+        stop = {k: sum(overlap(bars[k].translate(d), x) for n, x in bars.items() if n != k) for k, d in push.items()}
+        ok(f"{p}: no bar can slide out from under the panel", min(stop.values()) > .2, ", ".join(f"{k} {v:.2f}" for k, v in stop.items()) + " mm3 of knob in the way of 1 mm")
+        near = min(a.min_gap(c, 5) for a, c in combinations(bars.values(), 2) if overlap(a, c) == 0)
+        ok(f"{p}: the bars drop together with room", near >= .14, f"{near:.2f} mm")
 
     if "SMA adapter" in contents("tracker"):
         gap = contents("tracker")["SMA adapter"].min_gap(PARTS["TrackerShell"][0], 5)
@@ -680,17 +733,13 @@ def check():
     grams = {}
     for name, (s, _, flip) in {**PARTS, **coupons()}.items():
         a = bed(s, flip)
-        over, z = unsupported(bed(s + SUPPORTED[held], flip) if (held := "TrackerShell" if name == "TrayCorner" else name) in SUPPORTED else a)
+        over, z = unsupported(a)
         grams[name] = a.volume * .00127
-        ok(f"{name}: prints without support" + (" but its own ribs" if name in SUPPORTED else ""), over < .2, f"{over:.2f} cm2 of wide bridge or ledge" + (f", worst at z {z:.1f}" if over else ""))
-        if name in RIBS:
-            a, r = bed(s + RIBS[name], flip), RIBS[name]
-            loose = (r ^ s).volume()
-            ok(f"{name}: ribs stand clear of the part but for their tabs", loose < 12 and (r ^ SUPPORTED[name]).volume() > .95 * r.volume(), f"{r.volume() * .00127:.1f} g to break out, {loose:.1f} mm3 in the tabs")
+        ok(f"{name}: prints without support", over < .2, f"{over:.2f} cm2 of wide bridge or ledge" + (f", worst at z {z:.1f}" if over else ""))
         ok(f"{name}: one clean solid", a.is_volume and a.body_count == 1 and a.area_faces.min() > 0,
            f"{a.extents.round(1)} mm, {a.volume / 1000:.1f} cm3, {grams[name]:.1f} g solid")
     for p in PODS:
-        g = sum(grams[k] for k in (p.title() + "Base", p.title() + "Shell", "Boot"))
+        g = sum(grams[k] for k in (p.title() + "Base", p.title() + "Shell", "Boot")) + 2 * (grams["PanelRail"] + grams["PanelEnd"])
         ok(f"{p}: printed mass", g <= 112, f"{g:.1f} g solid")
         print(f"     {p} pod {POD_X:.0f} x {POD_Y:.0f} x {HEIGHT[p]:.1f} mm, shell top {TOP[p]:.1f}")
     print("PASS all pod checks" if not failures else "FAILED: " + "; ".join(failures))

@@ -47,24 +47,6 @@ def chamfer(cs, z0, z1, c):
     return add([ex(grow(cs, -(z0 + c - a)), a, b - a) for a, b in steps(z0, z0 + c)] + [ex(cs, z0 + c, z1 - z0 - c)])
 
 
-RIB, RIB_GAP, RIB_SIDE = 0.45, 0.2, 0.4      # one line wide; one layer under the face it holds; off the walls
-
-
-def ribs(space, pitch):
-    """Break-out grid that holds up the ceiling of a space open at the print bed, Z = 0. space starts below Z = 0.
-    It stops one layer short of the ceiling and hangs on the part only by a 0.4 high tab at the ends of its Y ribs."""
-    x0, y0, _, x1, y1, z1 = space.bounding_box()
-
-    def lines(a, b):
-        n = max(1, round((b - a) / pitch) - 1)
-        return np.linspace(a, b, n + 2)[1:-1]
-    along_y = add(box(x, (y0 + y1) / 2, 0, RIB, y1 - y0 + 1, z1) for x in lines(x0, x1))
-    grid = along_y + add(box((x0 + x1) / 2, y, 0, x1 - x0, RIB, z1) for y in lines(y0, y1))
-    for dx, dy in ((RIB_SIDE, 0), (-RIB_SIDE, 0), (0, RIB_SIDE), (0, -RIB_SIDE)):
-        grid ^= space.translate((dx, dy, -RIB_GAP))
-    return grid + (along_y ^ box((x0 + x1) / 2, (y0 + y1) / 2, 0, 400, 400, 0.4))
-
-
 def logo(size):
     rows = ["11100", "10100", "11100", "00011", "00011"]
     return add(CS.square((size * 0.171,) * 2, True).translate(((j - 2) * size / 5, (2 - i) * size / 5))

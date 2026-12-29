@@ -115,7 +115,7 @@ for name, girth in bal.NECKS.items():
     nose = assembly.place(n, pods.nose(), POD_AT, RIDE + STRAP_T)
     room = {"strap": min(nose.min_gap(s, 40) for k, s in items if k == "strap"), **{k: nose.min_gap(by[k], 40) for k in ("neoprene", "Bridge")}, "hide": nose.min_gap(hide, 60)}
     ok(f"{name} neck: the nose touches nothing under it", min(room.values()) >= 1.5, ", ".join(f"{k} {v:.1f}" for k, v in room.items()) + " mm away")
-    top = max(s.bounding_box()[5] for k, s in items if k in ("TrackerShell", "BatteryShell"))
+    top = max(s.bounding_box()[5] for k, s in items if k in ("TrackerShell", "BatteryShell") or k in pods.frame())
     print(f"     {name:6s} pods {POD_AT:.0f} mm down the strap, leaning {float(n.at(POD_AT)[2]):.0f} deg, their tops {top - n.b:+.0f} mm from the hide at the ridge")
 
 print("--- files")
@@ -124,7 +124,7 @@ gate = subprocess.run([sys.executable, "-I", str(HERE.parents[2] / "scripts/chec
 ok("repository watertight gate passes on every STL", gate.returncode == 0, (gate.stdout.strip().splitlines() or [gate.stderr[-200:]])[-1])
 stale = []
 for k, (s, _, flip) in {**build.PARTS, **build.EXTRA}.items():
-    file, now = (M(m.Mesh(a.vertices.astype("f"), a.faces.astype("uint32"))) for a in (tm.load(loadout.STL / (k + ".stl")), bed(build.printed(k, s), flip)))
+    file, now = (M(m.Mesh(a.vertices.astype("f"), a.faces.astype("uint32"))) for a in (tm.load(loadout.STL / (k + ".stl")), bed(s, flip)))
     if (file - now).volume() + (now - file).volume() > 1:
         stale.append(k)
 ok("STL files match the model", not stale, stale or "")
@@ -132,14 +132,12 @@ ok("STL files match the model", not stale, stale or "")
 print("--- mass and balance")
 sliced = list(csv.DictReader(open(HERE / "print" / "slices.csv")))
 g = {r["part"]: float(r["part_only_g"]) for r in sliced if r["design"] == "R1"}
-for k, s in build.RIBS.items():                                      # broken out before assembly
-    g[k] -= build.grams(k, s.volume())
 for name, (s, _, flip) in build.PARTS.items():                       # a collar's own shapes, by volume from the platform's sliced figure
     if loadout.OWN_SHAPE:
         old = tm.load(HERE / "stl" / (name + ".stl")).volume
-        g[name] *= bed(build.printed(name, s), flip).volume / old
+        g[name] *= bed(s, flip).volume / old
 load = {p: sum(r.grams for r in pods.table(p)) + sum(parts.SUNDRIES[p].values()) for p in pods.PODS}
-tracker, battery = (g["PodSaddle"] + g["Boot"] + g[p.title() + "Base"] + g[p.title() + "Shell"] + load[p] for p in pods.PODS)
+tracker, battery = (g["PodSaddle"] + g["Boot"] + g[p.title() + "Base"] + g[p.title() + "Shell"] + 2 * (g["PanelRail"] + g["PanelEnd"]) + load[p] for p in pods.PODS)
 nape = g["Bridge"] + 11 + 3                                           # 0.12 m of cable est; mastic tape est
 steel = kit.throat_contents()["steel"].volume() * kit.STEEL
 throat = g["ThroatSaddle"] + 7 + steel
@@ -179,8 +177,7 @@ table = [["measure", "unit", "Dimple 09D", "Pannier 14C", "Pannier 15A", "R1 Fal
          ["print time", "h"] + [round(total(d, "minutes_each") / 60, 1) for d in ALL],
          ["throat weight est", "g", 604, 587, 587, round(throat)],
          ["collar mass est", "g", 1365, 1288, 1286, round(collar)]]
-ok("only the two hard lids have ribs to break out", set(build.RIBS) == {"TrackerShell", "BatteryShell"})
-ok("10 printed pieces", count("R1") == 10 == sum(c for k, (_, c, _) in build.PARTS.items()), f"{kinds('R1')} different")
+ok("18 printed pieces, 8 of them the bars of the two panel frames", count("R1") == 18 == sum(c for k, (_, c, _) in build.PARTS.items()), f"{kinds('R1')} different")
 if loadout.FILE is None:
     with open(HERE / "cad" / "compare.csv", "w", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows(table)

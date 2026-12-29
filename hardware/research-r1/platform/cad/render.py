@@ -23,9 +23,10 @@ OUT = loadout.PLATFORM / "images"
 OWN = loadout.FOLDER / "images"
 SHELL, LIGHT, DARK, SOFT = "#6f8a7b", "#efece2", "#4a5a60", "#c07a4a"
 COLOR = {"TrackerBase": SHELL, "BatteryBase": SHELL, "TrackerShell": LIGHT, "BatteryShell": LIGHT,
-         "PodSaddle": DARK, "ThroatSaddle": DARK, "ribs": "#c4472f", "throat screws": "#d8d8d2", "Bridge": SOFT,
+         "PodSaddle": DARK, "ThroatSaddle": DARK, "throat screws": "#d8d8d2", "Bridge": SOFT,
          "strap": "#33393b", "neck": "#cdbfa9", "cable": "#d9822b", "steel": "#a9b2b8", "screws": "#d8d8d2",
          "oring": "#c4472f", "BootTracker": SOFT, "BootBattery": SOFT, "neoprene": "#7d7f86",
+         **dict.fromkeys(pods.frame(), "#8fa3ad"),
          **{r.name: r.colour for r in [*parts.ROWS, *loadout.ADD]}}
 
 
@@ -159,13 +160,17 @@ def main():
     shot("bridge-under.jpg", list(parts.items()), (.35, .55, -1), up=(0, 1, 0), size=(1400, 1000), zoom=1.3)
     sh, patch = pods.PARTS["TrackerShell"][0], pods.contents("tracker")["GNSS patch"]
     away = lambda s, d: s.translate((-d * np.cos(np.radians(pods.NOSE_A)), 0, -d * np.sin(np.radians(pods.NOSE_A))))
-    base = [("TrackerBase", pods.PARTS["TrackerBase"][0]), ("panel A", pods.contents("tracker")["panel A"])]
+    panel, bars = pods.contents("tracker")["panel A"], pods.frame(pods.TOP["tracker"])
+    base = [("TrackerBase", pods.PARTS["TrackerBase"][0]), ("panel A", panel), *bars.items()]
     shot("nose.jpg", [("TrackerShell", sh), ("GNSS patch", away(patch, 40))] + base, (-1, -.75, .45), size=(1500, 1000), zoom=1.3)
     half = box(0, 0, -60, 300, 300, 200) ^ box(0, 150, -60, 300, 300, 200)
     cut = [(k, s ^ half) for k, s in [("TrackerShell", sh), ("GNSS patch", patch), ("oring", pods.oring("tracker"))] + base + [(k, s) for k, s in pods.contents("tracker").items() if k in ("carrier", "carrier parts", "IMU", "Connect Kit")]]
     shot("nose-cut.jpg", cut, (0, -1, 0), size=(1700, 750), zoom=2.1, flat=True)
-    upright = lambda s: s.rotate((180, 0, 0))
-    shot("lid-ribs.jpg", [("TrackerShell", upright(pods.PARTS["TrackerShell"][0])), ("ribs", upright(pods.RIBS["TrackerShell"]))], (-.5, -.7, -.9), up=(0, 0, 1), size=(1500, 1000), zoom=1.3)
+    shot("lid.jpg", [("TrackerShell", sh), ("panel A", panel), *bars.items()], (-.75, -.7, .9), size=(1500, 1000), zoom=1.3)
+    out = {"PanelRail +": (16, 0, 14), "PanelRail -": (-16, 0, 14), "PanelEnd +": (0, 16, 14), "PanelEnd -": (0, -16, 14)}
+    shot("lid-parts.jpg", [("TrackerShell", sh), ("panel A", panel.translate((0, 0, 45)))] + [(k, s.translate(out[k])) for k, s in bars.items()], (-.75, -.7, .9), size=(1500, 1100), zoom=1.25)
+    edge = box(33, 20, pods.TOP["tracker"] - 4.5, 14, .2, 60)                                                           # the frame's edge, cut across the pod
+    shot("frame-cut.jpg", [(k, s ^ edge) for k, s in [("TrackerShell", sh), ("panel A", panel), *bars.items()]], (0, -1, 0), size=(1500, 1000), zoom=1.2, flat=True)
     shot("throat.jpg", [("ThroatSaddle", kit.PARTS["ThroatSaddle"][0]), ("strap", box(0, 0, -STRAP_T, 150, 44.45, STRAP_T)), ("steel", kit.throat_bar()),
                         ("throat screws", kit.throat_screws().translate((0, 0, 26)))], (-.7, -.8, .7), size=(1400, 900), zoom=1.2)
 

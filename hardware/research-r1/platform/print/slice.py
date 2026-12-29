@@ -7,7 +7,7 @@ Name designs, such as R1, to slice only those and keep the other rows.
 
 Settings follow hardware/alpha/BUILD.md: 0.20 mm layers, 4 walls, 15 % infill,
 10 % for the 09D Body. Supports are on only for the parts whose guide asks for them.
-TPU parts of 14A to 15A use the generic TPU profile. The break-out ribs of 14B, 14C and 15A are in their files and in these figures. The older designs' TPU parts were sliced as PETG, a stand-in.
+TPU parts of 14A to 15A use the generic TPU profile. The break-out ribs of the lids of 14B, 14C and 15A are in their files and in these figures. The older designs' TPU parts were sliced as PETG, a stand-in.
 batch.py slices full plates for the five R1 collars.
 """
 import csv
@@ -24,9 +24,9 @@ OLD = Path.home() / "OpenCollar-crest10" / "hardware"          # the older desig
 STL = {"R1": HERE.parent / "stl", "15A": OLD / "pannier15" / "stl", "14C": OLD / "pannier14c" / "stl", "14B": OLD / "pannier14b" / "stl", "14A": OLD / "pannier14" / "stl", "13A": OLD / "pannier13" / "stl", "12A": OLD / "pannier12" / "stl", "11A": OLD / "pannier" / "stl", "09D": OLD / "alpha" / "stl"}
 JOBS = [  # design, part, count, infill, supports
     *[("R1", k, n, 15, 0) for k, n in (
-        ("TrackerBase", 1), ("TrackerShell", 1), ("BatteryBase", 1), ("BatteryShell", 1), ("PodSaddle", 2), ("ThroatSaddle", 1),
+        ("TrackerBase", 1), ("TrackerShell", 1), ("BatteryBase", 1), ("BatteryShell", 1), ("PanelRail", 4), ("PanelEnd", 4), ("PodSaddle", 2), ("ThroatSaddle", 1),
         ("Bridge", 1), ("Boot", 2),
-        ("coupons/SealCornerBase", 0), ("coupons/SealCornerShell", 0), ("coupons/TrayCorner", 0), ("coupons/NoseSlot", 0),
+        ("coupons/SealCornerBase", 0), ("coupons/SealCornerShell", 0), ("coupons/NoseSlot", 0),
         ("tools/PadTemplate", 0), ("tools/BootSpacer750", 0), ("tools/BootSpacer1070", 0), ("tools/BootSpacer1300", 0))],
     *[("15A", k, n, 15, 0) for k, n in (
         ("TrackerBase", 1), ("TrackerShell", 1), ("BatteryBase", 1), ("BatteryShell", 1), ("PodSaddle", 2), ("ThroatSaddle", 1),

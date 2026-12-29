@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("slicing", HERE / "slice.py")     # -I leaves this folder off the path
 slicing = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(slicing)
-FULL = {"TrackerBase": 6, "TrackerShell": 4, "BatteryBase": 6, "BatteryShell": 6, "PodSaddle": 8, "ThroatSaddle": 12, "Bridge": 8, "Boot": 20}
+FULL = {"TrackerBase": 6, "TrackerShell": 4, "BatteryBase": 6, "BatteryShell": 6, "PanelRail": 40, "PanelEnd": 40, "PodSaddle": 8, "ThroatSaddle": 12, "Bridge": 8, "Boot": 20}
 SPARE = {"Boot": 2}
 
 
