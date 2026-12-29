@@ -2,6 +2,8 @@
 
 **The shared base of the five R1 research collars, adapted from Pannier 15A. The first case print, for Falcon, failed (reported December 27, 2026). Nothing here has been fitted or powered.** Keep it off animals.
 
+> **The lids with loose bars were rejected** on December 29, 2026. Do not print them. Falcon's current case, bridge and shoes are in [../falcon/soft](../falcon/soft/README.md). This platform still describes the older parts, which the other four collars use on paper.
+
 With no argument, every script here builds the common loadout, R1-01 Falcon. Wren and Kestrel are the same build. Osprey and Swift add parts from their own folders: see [EXTEND.md](EXTEND.md). Falcon's fit report is [../falcon/FIT.md](../falcon/FIT.md).
 
 ![Inside the tracker pod](../falcon/images/tracker-plan.jpg)

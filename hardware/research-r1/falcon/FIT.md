@@ -1,5 +1,7 @@
 # R1-01 Falcon: does everything fit?
 
+> **Out of date for the case.** Cody rejected the lids with bars. Falcon's current design is in [soft/](soft/README.md). This report covers the older one. Its electronics and wiring still apply, except the battery.
+
 **Yes, on the drawing.** All 28 lines of Falcon's column in allocation.csv are accounted for: 16 have a checked place in a pod, 8 are proposed substitutions, 4 are on the strap or the clamps. The first case print failed (reported December 27, 2026). Nothing has been measured or powered. Two sizes that matter are still guesses: the GNSS patch and the charge guard.
 
 Checked by `cd platform && ~/pannier-venv/bin/python -B cad/verify.py`, which exits 0. It checks overlap, lid closing, putting parts in and lifting them out, plug and wire room, screws, and balance.

@@ -14,6 +14,8 @@ Balance is the knock the collar still swings home from. Our limit is 40°. Ospre
 
 ## New lids: only Falcon has been updated
 
+> **Do not print the lids with bars.** Cody rejected them on December 29, 2026. Falcon's current design is in [falcon/soft](falcon/soft/README.md), and the table above still shows the older Falcon. The other four wait until Falcon's parts fit. The steps below are kept as a record.
+
 The shared lids are now flat outside, with four loose bars round each solar panel ([why](platform/README.md#lids-and-throat)). Falcon's figures above are for the new lids. The other four rows are for the old ones.
 
 - **Wren, Kestrel, Swift:** print the new [tracker lid](platform/stl/TrackerShell.stl), [battery lid](platform/stl/BatteryShell.stl), 4 [rails](platform/stl/PanelRail.stl) and 4 [ends](platform/stl/PanelEnd.stl). First run `cad/verify.py` on each `collar.py`; Swift's own checks too. Their bases and saddles stay as they are.

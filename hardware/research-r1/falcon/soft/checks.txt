@@ -1,0 +1,158 @@
+=== pods
+PASS tracker: nothing overlaps, 3 mm strap  703 pairs; the boot is squeezed by 34 mm3
+PASS tracker: nothing overlaps, 4 mm strap  703 pairs; the boot is squeezed by 34 mm3
+PASS tracker: every part lifts straight out of the base  carrier, carrier parts, harness socket and plug, cue and panel plugs, SIM card, Connect Kit, IMU, IMU Qwiic plug, SHT40, SHT40 plug, spacers, solar INA228, solar INA228 plugs, solar INA228 wires, battery INA228, battery INA228 plugs, battery INA228 wires, harness cores, solar diodes, microSD board, microSD card, microSD wires
+PASS tracker: shell lowers straight over every part
+PASS tracker: every part goes in from above past the parts already there  carrier, carrier parts, Connect Kit, IMU, SHT40, battery INA228, spacers, solar INA228, microSD board
+PASS tracker: parts keep 0.2 from the shell's rim going past  cue and panel plugs 0.2 mm
+PASS tracker: tallest part clears the roof by 0.8  microSD board 1.22 mm
+PASS tracker: seal is one closed ring  370 mm round
+PASS tracker: a stock O-ring fits  AS568 -047, stretched 1.6%, squeezed 33%
+PASS tracker: O-ring groove is 65 to 90% full  83%
+PASS tracker: seal lands  1.2 outside and inside, groove 2.5 x 1.2
+PASS tracker: base and boot give the O-ring and both lands a solid face  0.02 mm2 open
+PASS tracker: boot and cable fill the notch  0.00 mm2 open at the tightest place, 0.00 at the loosest
+PASS tracker: rubber between the cable and the O-ring  1.33 mm
+PASS tracker: lid screws are outside the seal  at least 1.2 between screw and groove
+PASS tracker: lid screw runs  longest 93.9 mm
+PASS tracker: a 50A O-ring stays squeezed 10% or more where the lid bows most  18% left, a 70A ring only 12% (est)
+PASS tracker: lid nut pockets stay out of the sealed space  0.85 mm of wall, 2.8 under each nut
+PASS tracker: lid screws go right through their nuts and do not bottom  tip 0.4 past the nut, 0.6 spare
+PASS tracker: clamp nut pockets  0.75 of plastic to the dry side, 8.0 from a lid screw, screws end 5.0 to 6.0 up, nut 2.8 to 4.6
+PASS tracker: lid screw heads and a driver miss the saddle
+PASS tracker: boot cannot be pulled out or lifted  29 and 26 mm3 in the way
+PASS tracker: boot drops into its notch from above  rubs no more than it is squeezed
+PASS tracker: nothing under the pod touches the hide  cable boot 10.3, lid screws 7.4 mm away
+PASS tracker: lid screw heads sit on the flat underside
+PASS tracker: the roof is one flat face but for the wire slot and the marks  84 cm2 on the plate, Z 27.0
+PASS tracker: gasket has flat plastic under it 2 mm out of place
+PASS tracker: gasket leaves the wire slot open 2 mm out of place
+PASS tracker: gasket seals 10 mm wide or more round window and slot  11.0 mm
+PASS tracker: the marks are clear of the roof's edge and seen round the panel  0.4 mm from the panel's edge, 0.8 wide, 0.4 deep
+PASS tracker: the largest panel stays on the flat face 1 mm out of place
+PASS battery: nothing overlaps, 3 mm strap  120 pairs; the boot is squeezed by 34 mm3
+PASS battery: nothing overlaps, 4 mm strap  120 pairs; the boot is squeezed by 34 mm3
+PASS battery: every part lifts straight out of the base  battery pack, thermistor 1, thermistor 2, fuse and harness plugs, charge guard
+PASS battery: shell lowers straight over every part
+PASS battery: every part goes in from above past the parts already there  battery pack, thermistor 1, thermistor 2, fuse and harness plugs, charge guard
+PASS battery: parts keep 0.2 from the shell's rim going past  fuse and harness plugs 1.15 mm
+PASS battery: tallest part clears the roof by 0.8  charge guard 0.80 mm
+PASS battery: seal is one closed ring  370 mm round
+PASS battery: a stock O-ring fits  AS568 -047, stretched 1.6%, squeezed 33%
+PASS battery: O-ring groove is 65 to 90% full  83%
+PASS battery: seal lands  1.2 outside and inside, groove 2.5 x 1.2
+PASS battery: base and boot give the O-ring and both lands a solid face  0.02 mm2 open
+PASS battery: boot and cable fill the notch  0.00 mm2 open at the tightest place, 0.00 at the loosest
+PASS battery: rubber between the cable and the O-ring  1.33 mm
+PASS battery: lid screws are outside the seal  at least 1.2 between screw and groove
+PASS battery: lid screw runs  longest 93.9 mm
+PASS battery: a 50A O-ring stays squeezed 10% or more where the lid bows most  12% left, a 70A ring only 8% (est)
+PASS battery: lid nut pockets stay out of the sealed space  0.85 mm of wall, 2.8 under each nut
+PASS battery: lid screws go right through their nuts and do not bottom  tip 0.4 past the nut, 0.6 spare
+PASS battery: clamp nut pockets  1.20 of plastic to the dry side, 8.0 from a lid screw, screws end 5.0 to 6.0 up, nut 2.8 to 4.6
+PASS battery: lid screw heads and a driver miss the saddle
+PASS battery: boot cannot be pulled out or lifted  29 and 26 mm3 in the way
+PASS battery: boot drops into its notch from above  rubs no more than it is squeezed
+PASS battery: nothing under the pod touches the hide  cable boot 10.3, lid screws 7.4 mm away
+PASS battery: lid screw heads sit on the flat underside
+PASS battery: the roof is one flat face but for the wire slot and the marks  81 cm2 on the plate, Z 20.6
+PASS battery: gasket has flat plastic under it 2 mm out of place
+PASS battery: gasket leaves the wire slot open 2 mm out of place
+PASS battery: gasket seals 10 mm wide or more round window and slot  11.0 mm
+PASS battery: the marks are clear of the roof's edge and seen round the panel  0.4 mm from the panel's edge, 0.8 wide, 0.4 deep
+PASS battery: the largest panel stays on the flat face 1 mm out of place
+PASS battery: 1.8 mm of open air before the buzzer's side mouth
+PASS battery: sound holes are closed, with 0.6 of plastic to drill through on Swift  100% of the skin
+PASS tracker: screw holes for the modules are blind  1.0 mm of floor under the thinnest
+PASS battery: screw holes for the modules are blind  1.0 mm of floor under the thinnest
+PASS module screws bite 2.4 mm or more, 1.2 of their diameter, and do not bottom  SHT40 and solar INA228, M2 x 12 3.8 deep, 0.8 spare, battery INA228, M2 x 4 2.4 deep, 0.3 spare, microSD, M2 x 6 4.4 deep, 4.6 spare, charge guard, M2 x 6 4.4 deep, 4.6 spare
+PASS the card pulls out toward the free end with only the lid off  15 mm of travel, clear of every part
+PASS room for two fingers on the card from above  14 x 10 mm
+Nose
+PASS patch slides in from below
+PASS slot stops the patch every way but back out  150, 167, 167, 571, 160 mm3 in the way of 1 mm
+PASS walls round the patch  1.23 mm or more, 2.2 over its face past 0.6 of air
+PASS shell, nose and all, lowers past the base
+PASS nose stays off the base's rim  0.54 mm above the joint at the wall
+PASS room behind the hole for the patch's lead to turn with the lid on  a 2.5 mm ball fits; the U.FL plug goes through before the lid does
+PASS patch's lead runs out of its upper edge into the pod  0.0 mm3 in the way
+PASS patch and LTE antenna are 70 mm or more apart, middle to middle  73 mm, nearest points 42
+     nose stands 23.9 mm past the pod, 45.4 wide, Z -4.6 to 27.0
+Free space on the common build
+PASS TrackerBase: prints without support  0.00 cm2 of wide bridge or ledge
+PASS TrackerBase: one clean solid  [ 76.  124.   20.7] mm, 40.0 cm3, 41.6 g solid
+PASS TrackerShell: prints without support  0.00 cm2 of wide bridge or ledge
+PASS TrackerShell: one clean solid  [ 99.9 124.   31.6] mm, 48.8 cm3, 50.8 g solid
+PASS BatteryBase: prints without support  0.00 cm2 of wide bridge or ledge
+PASS BatteryBase: one clean solid  [ 76. 124.  12.] mm, 40.3 cm3, 41.9 g solid
+PASS BatteryShell: prints without support  0.00 cm2 of wide bridge or ledge
+PASS BatteryShell: one clean solid  [ 76.  124.    9.6] mm, 34.1 cm3, 35.4 g solid
+PASS Boot: prints without support  0.00 cm2 of wide bridge or ledge
+PASS Boot: one clean solid  [12.4 12.2 22.2] mm, 1.0 cm3, 1.1 g solid
+PASS SealCornerBase: prints without support  0.00 cm2 of wide bridge or ledge
+PASS SealCornerBase: one clean solid  [40. 53. 11.] mm, 8.9 cm3, 9.3 g solid
+PASS SealCornerShell: prints without support  0.00 cm2 of wide bridge or ledge
+PASS SealCornerShell: one clean solid  [40.  53.   7.1] mm, 2.6 cm3, 2.8 g solid
+PASS NoseSlot: prints without support  0.00 cm2 of wide bridge or ledge
+PASS NoseSlot: one clean solid  [32.9 36.  28. ] mm, 8.8 cm3, 9.2 g solid
+PASS tracker: printed mass  93.4 g solid
+     tracker pod 76 x 124 x 31.2 mm, shell top 27.0
+PASS battery: printed mass  78.4 g solid
+     battery pod 76 x 124 x 24.8 mm, shell top 20.6
+PASS all pod checks
+=== bridge, shoes and strap
+PASS strap touches nothing it should not  []
+PASS bridge touches nothing it should not  []
+PASS tracker shoe touches nothing it should not  []
+PASS tracker plate touches nothing it should not  []
+PASS battery shoe touches nothing it should not  []
+PASS battery plate touches nothing it should not  []
+PASS nape cable touches nothing it should not  []
+  nose to sleeve y<25 3.1
+  nose to wedge 25-33 2.7
+  nose to tube 33+ 3.2
+  neck 750 nose to strap 3.8 nose to loop 23.0
+  neck 1300 nose to strap 3.8 nose to loop 18.4
+nose to bridge 2.7 nose to strap 3.2 battery lid to bridge 3.2
+PASS shoe stays on the plate: plate cannot drop out  171 mm3 in the way after 1 mm
+PASS screw heads pin the shoe  49 mm3 after 2 mm of slip; heads 4.0 mm or more off the hide
+FIT ON THE NECK
+small   hard saddle:  70% of its 72 mm lies within 0.5 mm of the hide, ends 2.1/0.6 mm off | shoe before it squashes:  95% of 92 mm, most 0.7 mm off
+        pods tilt 59 deg; bridge must flex 11 deg each side: outer stretch about 5.3%; flat-printed one 35%; cable bend 5.3 D; cable length +7.2 mm
+middle  hard saddle:  80% of its 72 mm lies within 0.5 mm of the hide, ends 1.7/0.5 mm off | shoe before it squashes: 100% of 92 mm, most 0.0 mm off
+        pods tilt 47 deg; bridge must flex 0 deg each side: outer stretch about 0.0%; flat-printed one 28%; cable bend 5.8 D; cable length +0.0 mm
+large   hard saddle:  83% of its 72 mm lies within 0.5 mm of the hide, ends 1.3/0.3 mm off | shoe before it squashes:  49% of 92 mm, most 0.6 mm off
+        pods tilt 41 deg; bridge must flex 6 deg each side: outer stretch about 2.8%; flat-printed one 25%; cable bend 6.3 D; cable length -4.0 mm
+area: old saddle outline 44.0 cm2, shoe 62.5 cm2
+lid screws under the shoe but not under the old saddle:
+tracker [] all covered old []
+battery [] all covered old []
+sleeve top over hide at ridge 11.5 tube top 16.4 was 10.4 18.6
+tube wall 1.6 was 1.25 | over the strap 2.0 was 1.4
+=== wire
+GAP OVER THE RIDGE: the bridge flexes flat to each neck, strap pulled straight across the channel (worst case)
+PASS small: ridge radius 52 mm, room left over the ridge before the pads squash  2.0 mm
+PASS middle: ridge radius 74 mm, room left over the ridge before the pads squash  2.4 mm
+PASS large: ridge radius 90 mm, room left over the ridge before the pads squash  2.6 mm
+WIRE: bridge middle neck shape; each neck with the pods where the strap holds them
+  shortest wire, boot to boot: {'small': np.float64(98.3), 'middle': np.float64(94.8), 'large': np.float64(92.9)}
+  pocket takes 3.9 mm of spare wire
+PASS wire tied for the small neck: pocket takes the spare on the middle neck  3.5 mm
+PASS wire tied for the middle neck: pocket takes the spare on the large neck  1.9 mm
+  one length for all three would need 5.4 mm
+PASS wire swung 0 mm: clear of the bridge, bend 4 x its diameter or more  0.00 mm3, bend 5.8
+PASS wire swung 6 mm: clear of the bridge, bend 4 x its diameter or more  0.00 mm3, bend 5.5
+PASS wire swung 12 mm: clear of the bridge, bend 4 x its diameter or more  0.00 mm3, bend 4.5
+  wall between pocket and strap at the ridge 1.82 mm
+ALL PASS
+=== cap
+PASS the nose's cap touches only air  
+PASS the cap clears the bridge by 0.5 or more  0.99 mm
+=== balance
+     tracker pod 256 g, battery pod 242, nape 48, throat 594, collar 1270
+PASS small neck: swings home after a knock of 40 degrees or more  179; 60 with 5% more above and 5% less at the throat
+PASS middle neck: swings home after a knock of 40 degrees or more  178; 47 with 5% more above and 5% less at the throat
+PASS large neck: swings home after a knock of 40 degrees or more  178; 40 with 5% more above and 5% less at the throat
+
+118 passed, 0 failed
+

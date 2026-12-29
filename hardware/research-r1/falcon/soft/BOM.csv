@@ -1,0 +1,17 @@
+source,item,for_1,unit,location,instead_of,selection_or_check
+print,TrackerBase.stl,1,piece,Tracker pod,TrackerBase.stl,ASA. 32.5 g and 84 min
+print,TrackerShell.stl,1,piece,Tracker pod,TrackerShell.stl,ASA. 41.6 g and 99 min
+print,BatteryBase.stl,1,piece,Battery pod,BatteryBase.stl,ASA. 32.7 g and 83 min
+print,BatteryShell.stl,1,piece,Battery pod,BatteryShell.stl,ASA. 27.8 g and 65 min
+print,ShoePlate.stl,2,pieces,Under both pods,PodSaddle.stl,PETG or ASA with 6 walls and 40% fill. 11.2 g and 34 min each
+print,ThroatSaddle.stl,1,piece,Throat,ThroatSaddle.stl,Same shape. ASA with 6 walls and 40% fill. 12.7 g and 35 min
+print,SoftBridge.stl,1,piece,Nape,Bridge.stl and the neoprene,TPU 95A with 2 walls and gyroid. 34 g on the collar. 43 g and 3 h 47 min with supports
+print,PodShoe.stl,2,pieces,Under both pods,,TPU 95A with 2 walls and gyroid. 19.9 g and 1 h 44 min each
+print,Boot.stl,2,pieces,Both pods,Boot.stl,TPU 95A. 1.2 g each
+print,NoseCap.stl,1,piece,Tracker pod,,TPU 95A. 4.2 g. Leave it off if the GPS test shows a loss
+none,PanelRail.stl and PanelEnd.stl,0,pieces,Both lids,4 of each,Rejected. The gasket holds the panel
+shelf,Voltaic G108 gasket,2,pieces,Both lids,Foam tape 0.64 mm and the bars,3M VHB 5952 cut for the P124 panel. NOT ORDERED. One spare is wise
+shelf,Stainless M3 x 12 low-profile button screw,8,pieces,Pod clamps,M3 x 10,Through the plate and strap and bridge into the pods' nuts
+shelf,TPU 95A filament 1.75 mm,90,g,Nape and pods,12 g,One 1 kg spool does many collars. Dry it. Feed it from the outside spool holder
+electronics,Flat lithium cell size 333288,1,piece,Battery pod,Adafruit 353 pack 6600 mAh,"67.4 x 54.6 x 10.1 mm and 83 g. About a quarter less battery life. Protection, plug and polarity are not checked. NOT ORDERED"
+cut to size,Mild steel throat bar 2 x 4.6 x 1/2 in with four 4 mm plain holes,1,piece,Throat,2 x 4 1/2 x 1/2 in,Same holes and corners. 0.1 in longer
