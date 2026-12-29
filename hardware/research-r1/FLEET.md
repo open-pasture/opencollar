@@ -1,6 +1,6 @@
 # The five R1 collars on Pannier 15A
 
-All five pass the CAD fit check (`platform/cad/verify.py`), December 23, 2026. Nothing has been printed, measured, powered or radio-tested.
+All five pass the CAD fit check (`platform/cad/verify.py`), December 23, 2026. Falcon's first case print failed (reported December 27, 2026). No collar has been built, measured, powered or radio-tested.
 
 | | Mass, est. | Balance on a small / middle / large neck | Hardware that differs from Falcon |
 | --- | ---: | --- | --- |

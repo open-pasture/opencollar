@@ -1,6 +1,6 @@
 # R1 platform
 
-**The shared base of the five R1 research collars, adapted from Pannier 15A. Nothing here has been printed, fitted or powered.** Keep it off animals.
+**The shared base of the five R1 research collars, adapted from Pannier 15A. The first case print, for Falcon, failed (reported December 27, 2026). Nothing here has been fitted or powered.** Keep it off animals.
 
 With no argument, every script here builds the common loadout, R1-01 Falcon. Wren and Kestrel are the same build. Osprey and Swift add parts from their own folders: see [EXTEND.md](EXTEND.md). Falcon's fit report is [../falcon/FIT.md](../falcon/FIT.md).
 
