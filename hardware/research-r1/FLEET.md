@@ -4,13 +4,21 @@ All five pass the CAD fit check (`platform/cad/verify.py`), December 23, 2026. F
 
 | | Mass, est. | Balance on a small / middle / large neck | Hardware that differs from Falcon |
 | --- | ---: | --- | --- |
-| [Falcon](falcon/FIT.md) | 1298 g | 68 / 54 / 47° | The common build |
+| [Falcon](falcon/FIT.md) | 1299 g | 67 / 53 / 47° | The common build |
 | [Wren](wren/FIT.md) | 1298 g | 68 / 54 / 47° | Four board lights cut |
 | [Kestrel](kestrel/FIT.md) | 1300 g | 66 / 52 / 46° | Insulating discs, threadlocker and a paint line |
 | [Osprey](osprey/FIT.md) | 1359 g | 72 / 58 / 51° | Own tracker lid, second receiver, two new antennas, third current monitor, longer throat bar |
 | [Swift](swift/FIT.md) | 1345 g | 61 / 48 / 41°, with parts 5% heavy | Buzzer, motor, driver, timeout board, LIVE/PARK plug, longer throat bar |
 
 Balance is the knock the collar still swings home from. Our limit is 40°. Osprey and Swift are shown with the 4 3/4 in throat bar.
+
+## New lids: only Falcon has been updated
+
+The shared lids are now flat outside, with four loose bars round each solar panel ([why](platform/README.md#lids-and-throat)). Falcon's figures above are for the new lids. The other four rows are for the old ones.
+
+- **Wren, Kestrel, Swift:** print the new [tracker lid](platform/stl/TrackerShell.stl), [battery lid](platform/stl/BatteryShell.stl), 4 [rails](platform/stl/PanelRail.stl) and 4 [ends](platform/stl/PanelEnd.stl). First run `cad/verify.py` on each `collar.py`; Swift's own checks too. Their bases and saddles stay as they are.
+- **Osprey:** the same battery lid and bars. Its own tracker lid still has the old ribs. Build it again with `cad/build.py ../osprey/collar.py`, then run `cad/verify.py` and its `check.py`.
+- **Do not print plates sliced before December 28, 2026.** They hold the old lids.
 
 ## Change on the A3 carrier before ordering it
 

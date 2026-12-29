@@ -15,13 +15,14 @@ What changed from 15A:
 - **The Kit's own GNSS** uses the patch in the nose, over a 100 mm extension lead. The MAX-M10S is Osprey's only.
 - **One harness core changed:** blue now carries the second thermistor, not a second ground.
 - **Taken over from 15A's edit of 14:31 CT on 2026-12-23,** after the snapshot in `BASELINE.sha256`: the igus cable and 12 mm vent stickers, with a slightly wider wall round the buzzer.
-- Pod size, saddles, bridge, throat, O-rings and boots are the same as 15A.
+- **The lids are flat outside,** so nothing has to be broken out of them. Four small bars frame each solar panel. The tracker pod is 3.2 mm taller, 33.8 in all, because its nose has to end level with the flat face.
+- Pod outline, saddles, bridge, throat, O-rings and boots are the same as 15A.
 
 | | 15A | R1 Falcon |
 | --- | ---: | ---: |
-| Printed pieces, different ones | 10, 8 | **10, 8** |
-| Filament and print time, one at a time | 216 g, 9.8 h | **219 g, 10.0 h** |
-| Collar, estimated | 1286 g | **1298 g** |
+| Printed pieces, different ones | 10, 8 | **18, 10** |
+| Filament and print time, one at a time | 216 g, 9.8 h | **212 g, 11.6 h** |
+| Collar, estimated | 1286 g | **1299 g** |
 
 ## The nose
 
@@ -41,10 +42,14 @@ On the drawing, yes, at the largest size each source gives. No real part has bee
 
 ## Lids and throat
 
-![The tray in a lid as it prints, with the ribs that break out in red](images/lid-ribs.jpg)
+![A lid with its panel and frame](images/lid.jpg)
+![The four bars, the panel and the flat lid apart](images/lid-parts.jpg)
+![The edge of the panel, cut through: the frame's flange lies under it](images/frame-cut.jpg)
 ![The throat bar, strap and clamp, seen from outside](images/throat.jpg)
 
-- **The ribs are part of the two lid files.** Print everything with supports off. They stop 0.2 mm short of the face they hold up and hang on by small tabs.
+- **Each lid prints on one flat face,** supports off. Nothing to break out or scrape.
+- **The panel holds its own frame down.** Each bar has a 0.4 mm flange that lies under the panel's edge. Knobs join the four bars into a ring, so none can slide out. The largest panel the maker allows, 66.5 × 113.5 mm, still goes in. Both lids use the same bars: two [rails](stl/PanelRail.stl) and two [ends](stl/PanelEnd.stl) each.
+- **Bars, not a one-piece frame,** because two of those do not fit on a plate with the rest of a collar.
 - **The bar needs no threads.** M3 × 20 screws go in from outside, through the steel, into nuts in the plastic clamp. By the drawing, their tips stop 0.9 mm or more inside the plastic on the neck side.
 - **The bar is 4 1/2 in long, not 4.** Without the tray the throat was too light. That is why the collar gained 31 g.
 
@@ -54,12 +59,12 @@ Yes, except two things that are made to order and one that is cut to size.
 
 | Source | What |
 | --- | --- |
-| Printed on a P2S | 10 pieces per collar, supports off: 7 in PETG, 3 in TPU |
+| Printed on a P2S | 18 pieces per collar, supports off: 15 in PETG, 8 of them small frame bars, and 3 in TPU |
 | Off the shelf | Screws, nuts, O-rings, strap, neoprene, tapes, short Qwiic cables, modules, panels, battery |
 | Made to order | The carrier board (`hardware/carrier/SPEC.md` in the 15A checkout) and one cable harness, to [WIRING.csv](WIRING.csv) |
 | Cut to size | The throat bar, 2 × 4 1/2 in with four 4 mm holes: two laser-cut 1/4 in plates stacked, or one 1/2 in bar drilled |
 
-**For five collars:** 10 plates, 40 h of printing, 1.03 kg of PETG and 0.06 kg of TPU, from slicing every full plate ([batch.csv](print/batch.csv)). The longest plate is 6.6 h. Quantities with spares are in [BOM.csv](BOM.csv).
+**For five collars:** 12 plates, 39 h of printing, 1.00 kg of PETG and 0.06 kg of TPU, from slicing every full plate ([batch.csv](print/batch.csv)). The longest plate is 6.6 h. Quantities with spares are in [BOM.csv](BOM.csv).
 
 ## How it goes together
 
@@ -80,12 +85,15 @@ Do not print five sets first. The boot seal is new and has not been tested.
 3. **Measure** the GNSS patch and its lead, the strap's thickness, the cable, and a Qwiic plug with its wires turned. The drawing assumes 28 × 28 × 8 with 44, 3 to 4, 6.2, and 5.3 mm past the board.
 4. **Seal corner,** 12 g and 54 min: [base](stl/coupons/SealCornerBase.stl) and [shell](stl/coupons/SealCornerShell.stl), with one [boot](stl/Boot.stl). Check that nuts slide in and the boot fits. Tighten a screw into the pod-clamp nut until it fails, and note the torque. Only 1.8 mm of plastic holds that nut.
 5. **Nose,** 6 g and 45 min: [coupon](stl/coupons/NoseSlot.stl). Check that the real antenna slides in, that its plug goes through the hole, and that it still hears satellites through the plastic.
-6. **Tray corner,** 5 g and 22 min: [coupon](stl/coupons/TrayCorner.stl). Break the ribs out and check that the face is flat enough for foam tape. Then print one [bridge](stl/Bridge.stl).
+6. **Panel frame.** Join four bars on a flat lid and try the real panel in them. Then print one [bridge](stl/Bridge.stl).
 7. **Dunk test.** Close an empty tracker pod with paper inside, a short cable in the boot, the antenna sealed in the nose, and the panel slot and vent holes taped over. Hold it under water for 30 min. The nose's lead hole is the new risk.
 8. **One whole collar** on the bench.
 9. **The other four.** Order their carrier boards and harnesses only after the first works.
 
 Use 0.2 mm layers, 4 walls, 15% infill and supports off, with every file as supplied.
+
+- **0.1 mm layers at the O-ring groove's floor,** which is 1.3 mm deep: a height range from 17.4 to 17.6 mm on the tracker lid and 11.6 to 11.8 mm on the battery lid. Without it the groove prints 1.2 mm deep.
+- **Brims that hold.** In OrcaSlicer a brim gap of 0 still leaves air, because elephant foot compensation pulls the part back from it. Set the compensation to 0 on the lids and bars, or turn on "Brim follows compensated outline". Expect to trim every brim with a blade.
 
 ## Assemble
 
@@ -99,7 +107,7 @@ Do each step for all five before the next.
 
 **Printed parts**
 
-5. Break the ribs out of both trays. Trim the stubs. Scrape the tray flat.
+5. Trim the brims. Cut the two lids' and the bars' flush, so that the frame lies flat.
 
 **Pods**
 
@@ -107,7 +115,7 @@ Do each step for all five before the next.
 7. Feed the GPS patch's lead up the groove in the nose's slot and through the hole into the lid. Slide the antenna in after it, sky side toward the outer face, until it stops. Fill the hole from inside with silicone. Pack the mouth with rubber tape and close it with silicone. Let it cure.
 8. Tracker pod, in this order: carrier (M3 × 5), SIM, Kit, IMU, battery INA228 (M2 × 4), SHT40, two spacers and the solar INA228 (M2 × 12 through all three), microSD board (M2 × 6). Join the Qwiic leads as you go.
 9. Battery pod: bed the pack on thin foam between its stops, with foam strips where it is loose. Packs vary by up to 2.5 mm. Set both thermistors on its round shoulders in silicone. The charge guard goes on its posts last.
-10. Stick the LTE antenna inside the tracker shell, its lower edge bent onto the slope. Bond each panel into its tray with 0.64 mm foam tape: a full ring round the wire slot, and strips to the edges.
+10. Stick the LTE antenna inside the tracker shell, its lower edge bent onto the slope. For each panel, join four bars into a frame and lay it level with the edge of the lid's flat face. Cover the face inside the flanges with 0.64 mm foam tape: a full ring round the wire slot, and strips out to the flanges, **never on them**. Feed the wires through and press the panel down. For a collar that goes outdoors, first bed the bars' flanges in a thin smear of the silicone, kept off the tape's area. Press them flat, wipe off the excess and clean the tape's area with alcohol: only 0.24 mm is left between flange and panel. It holds the frame and keeps water out. Skip it only on the bench.
 
 **Nape**
 
@@ -150,11 +158,11 @@ One battery powers everything through one 8-core cable over the nape. No wire cr
 - **Sound, on Swift only:** the buzzer's mouth faces sideways and the sound turns down through a membrane. How loud it is outside is untested.
 - **GPS lead hole:** a hole through the pod's wall that only silicone and tape seal. Silicone may not hold to PETG under flexing. Scuff the plastic first.
 - **The boot seal** is TPU on PETG with rubber tape. Water could creep along printed layer lines. If the dunk test fails, smear silicone grease on the boot, then try a cast silicone boot.
-- **Ribs:** whether they break out cleanly is untested. If the tray corner comes out badly, use a flat lid with no rim, which needs none but leaves the panel's edges unguarded.
-- **Panel bond:** the tray's face prints over ribs, so it will be rougher than 14A's. Water under the panel can reach the wire slot. Include a bonded panel in a second dunk test.
+- **Panel frame:** never printed or fitted. The panel keeps the bars from lifting more than 0.24 mm. Their knobs are only 0.4 mm thick, so the panel and the silicone carry a hard knock, not they.
+- **Panel bond:** the tape covers 57 × 104 mm of the lid, less the slot. Water under the panel can reach the wire slot. Include a bonded panel in a second dunk test.
 - **Throat bar:** bare steel edges face the animal's chest. Round them, paint the bar, and seal the joint between stacked plates. The grip on the strap is untested, and shaking could loosen the screws.
 - **Lid stiffness:** lid screws are up to 94 mm apart. By estimate a 50A ring keeps about 14% squeeze at the middle of that run, from 27% at the screws.
-- **Balance:** it is pulled home by 0.2 N or more after a knock of 68°, 54° and 47° (small, middle, large neck). If the parts above the throat are 5% heavier: 56°, 43°, 37°. If the throat is also 5% lighter: 50°, 37°, 31°, under the 40° limit I chose. Weigh the finished parts.
+- **Balance:** it is pulled home by 0.2 N or more after a knock of 67°, 53° and 47° (small, middle, large neck). If the parts above the throat are 5% heavier: 56°, 43°, 37°. If the throat is also 5% lighter: 50°, 37°, 31°, under the 40° limit I chose. Weigh the finished parts.
 - **Neoprene ends:** only 5.5 mm of neoprene lies outside each slit. It may tear. Use nylon-faced sheet.
 - **Bridge bars:** two 1.4 mm TPU bars press into the neoprene beside the ridge. Check the hide there.
 - **Cable slack:** up to 7 mm spare on necks between two spacer sizes. It can bow up.

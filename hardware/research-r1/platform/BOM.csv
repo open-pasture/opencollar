@@ -2,9 +2,11 @@ source,item,for_1,for_5_with_spares,unit,location,selection_or_check
 print,PETG,203,1100,g,All,8 plates. 1034 g is the slicer figure for 5 collars
 print,TPU 95A,12,75,g,Nape and pods,2 plates. Slicer figure 62 g for 5 with 2 spare boots
 print,TrackerBase.stl,1,5,pieces,Tracker pod,With posts for the SHT40 and both INA228s and the microSD board
-print,TrackerShell.stl,1,5,pieces,Tracker pod,Print after measuring the GNSS patch: it slides into the nose. Break the ribs out of the solar panel tray
+print,TrackerShell.stl,1,5,pieces,Tracker pod,Print after measuring the GNSS patch: it slides into the nose. Prints on its flat outside face
 print,BatteryBase.stl,1,5,pieces,Battery pod,Sound holes are printed closed. Only Swift drills them
-print,BatteryShell.stl,1,5,pieces,Battery pod,Break the ribs out of the solar panel tray
+print,BatteryShell.stl,1,5,pieces,Battery pod,Prints on its flat outside face
+print,PanelRail.stl,4,20,pieces,Both lids,Long bars of the frames round the solar panels
+print,PanelEnd.stl,4,20,pieces,Both lids,Short bars of the frames
 print,PodSaddle.stl,2,10,pieces,Both pods,One shape for all neck sizes
 print,ThroatSaddle.stl,1,5,pieces,Throat,Holds four nuts
 print,Bridge.stl,1,5,pieces,Nape,TPU. The strap threads through it

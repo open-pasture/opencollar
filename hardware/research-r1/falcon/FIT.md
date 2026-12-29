@@ -8,13 +8,13 @@ Checked by `cd platform && ~/pannier-venv/bin/python -B cad/verify.py`, which ex
 
 | | 15A | Falcon |
 | --- | ---: | ---: |
-| Pods, mm | 76 × 124 × 30.6 and 28.0 | **the same** |
+| Pods, mm | 76 × 124 × 30.6 and 28.0 | 76 × 124 × **33.8** and 28.0 |
 | Edge lift on a middle neck | 6.0 mm | **6.0 mm** |
 | Printed plastic on the collar, estimated | 209 g | **212 g** |
-| Collar, estimated | 1286 g | **1298 g** (10 g is an allowance for the guard) |
-| Tracker pod, battery pod, throat | 236, 309, 587 g | **243, 314, 587 g** |
+| Collar, estimated | 1286 g | **1299 g** (10 g is an allowance for the guard) |
+| Tracker pod, battery pod, throat | 236, 309, 587 g | **245, 313, 587 g** |
 | Cable showing between the pods | 102 to 113 mm | **the same** |
-| Pulled home after a knock of (small, middle, large neck) | 179°, 69°, 62° | **68°, 54°, 47°** (limit 40°) |
+| Pulled home after a knock of (small, middle, large neck) | 179°, 69°, 62° | **67°, 53°, 47°** (limit 40°) |
 
 The throat bar stays 4 1/2 in. If the pods come out 5% heavy, the large neck drops to 37°, under the limit. A 4 3/4 in bar fixes that for 32 g.
 
@@ -25,17 +25,17 @@ T is the tracker pod, B the battery pod. Gaps are the smallest on the drawing, i
 | Part | Pod | Size, mm | Size from | Smallest gap | To the lid | Powered by |
 | --- | --- | --- | --- | --- | ---: | --- |
 | Carrier A3 | T | 58.5 × 65 × 1.6 | maker (ours) | 3.9 to lid | 3.9 | Battery, through its charger |
-| Connect Kit | T | 57.4 × 20.3 × 4.3 | maker | 0.15 to card wires | 2.5 | Charger OUT to socket J2 |
-| SIM | T | 14.3 × 12.3 × 0.7 | maker | 1.4 to sockets | 6.8 | Kit |
-| IMU ISM330DHCX | T | 17.8 × 25.4 × 4.5 | maker | 0.07 to card wires | 2.3 | Kit 3.3 V |
+| Connect Kit | T | 57.4 × 20.3 × 4.3 | maker | 0.15 to card wires | 3.6 | Charger OUT to socket J2 |
+| SIM | T | 14.3 × 12.3 × 0.7 | maker | 1.4 to sockets | 9.2 | Kit |
+| IMU ISM330DHCX | T | 17.8 × 25.4 × 4.5 | maker | 0.07 to card wires | 5.5 | Kit 3.3 V |
 | SHT40 | T | 25.4 × 17.8 × 4.6 | maker | 2.1 to solar INA228 | 3.6 | Kit 3.3 V, Qwiic |
 | Battery INA228 | T | 20.3 × 25.4 × 10.1 | maker | 0.05 to its wires | 6.6 | Kit 3.3 V, Qwiic |
 | Solar INA228 | T | 25.4 × 20.3 × 10.1 | maker | 0.05 to its wires | 0.31 | Kit 3.3 V, Qwiic |
-| microSD board | T | 25.4 × 22.9 × 3.5 | maker | 0.49 to IMU plug | 0.82 | Kit 3.3 V, soldered |
-| microSD card | T | 11 × 15 × 1 | maker | 1.4 to lid | 1.4 | microSD board |
+| microSD board | T | 25.4 × 22.9 × 3.5 | maker | 0.49 to IMU plug | 4.0 | Kit 3.3 V, soldered |
+| microSD card | T | 11 × 15 × 1 | maker | 2.9 to base | 4.6 | microSD board |
 | GNSS patch | T, nose | 28 × 28 × 8 | **assumed** | 0.2 to its slot | 0.2 | Passive |
 | LTE antenna | T, lid | 42 × 11 × 1 | **assumed** | stuck to the lid | 0 | Passive |
-| Panels A and B | both lids | 66 × 113 × 3.1 | maker | 0.43 to tray | 0.43 | Sources |
+| Panels A and B | both lids | 66 × 113 × 3.1 | maker | 0.64 to lid, its tape | 0.64 | Sources |
 | Battery, 6600 mAh | B | 56.5 × 70 × 19 | maker | 0.12 to thermistor | 0.24 | Source |
 | Thermistor 1, charger | B | 3.3 round | maker | 0.12 to battery | 2.2 | Charger, 75 µA |
 | Thermistor 2, records | B | 3.3 round | maker | 0.12 to battery | 2.2 | Kit 3.3 V through 10 kΩ |

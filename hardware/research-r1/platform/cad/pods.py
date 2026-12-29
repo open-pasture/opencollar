@@ -56,10 +56,11 @@ LID_SCREWS = {p: [(sx * (POD_X / 2 - _c), sy * (POD_Y / 2 - _c)) for sx, sy in p
 
 # ----------------------------------------------------------------- solar panel
 PANEL = (66.0, 113.0, 3.1)        # Voltaic P124 drawing R4G: 66 and 113 +-0.5, 2.8 +0.3 -0.5
+PANEL_TOL = 0.5                   # the most a panel's length and width exceed that
 FRAME_H, PANEL_GAP, BOND = 4.0, 0.45, 0.64         # frame height, a whole number of 0.2 layers; gap all round the panel; foam tape under it
 FRAME_BEVEL = 0.6                 # outside, at the top
 FLANGE, FLANGE_H = 4.0, 0.4       # of the frame, under the panel: how far in, and how thick. It must stay thinner than BOND, so that the tape is what the panel rests on
-ROOT = 0.4                        # one more layer this wide where the flange meets the wall, still under the panel
+CORNER_RELIEF = 0.35              # radius of the extra room at the frame's inside corners, where a printed corner is round and a panel's is sharp
 KNOB, KNOB_NECK, KNOB_FIT, BAR_FIT = 1.5, 1.8, 0.2, 0.15      # joint of the bars, in the flange: knob radius, neck width, room round them; gap between the bars
 PADS = (26.0, 6.0, 41.0)          # roof slot x, y and its Y: pads 26 to 44 from a long edge, 15.5 from a short one
 
@@ -368,8 +369,10 @@ def shell(p, nosy=True):
 
 
 def bay(d=0.0, r=0.5):
-    """The frame's opening, d further in."""
-    return rr(PANEL[0] + 2 * PANEL_GAP - 2 * d, PANEL[1] + 2 * PANEL_GAP - 2 * d, r)
+    """The frame's opening, d further in. The opening itself has room at its corners for the largest panel's."""
+    s = rr(PANEL[0] + 2 * PANEL_GAP - 2 * d, PANEL[1] + 2 * PANEL_GAP - 2 * d, r)
+    x, y = (PANEL[0] + PANEL_TOL) / 2, (PANEL[1] + PANEL_TOL) / 2
+    return s if d else s + add(dot(sx * x, sy * y, CORNER_RELIEF) for sx, sy in product((-1, 1), repeat=2))
 
 
 def bar(cut, tabs=None, pockets=None):
@@ -378,7 +381,7 @@ def bar(cut, tabs=None, pockets=None):
     s += add(ex((grow(section(CHAMFER), -(b - (FRAME_H - FRAME_BEVEL))) - bay()) ^ cut, a, b - a) for a, b in steps(FRAME_H - FRAME_BEVEL, FRAME_H, 0.2))
     flange = (section(CHAMFER) - bay(FLANGE, .05)) ^ cut
     flange = flange - pockets if pockets else flange + tabs
-    return s + ex(flange, 0, FLANGE_H) + ex(((section(CHAMFER) - bay(ROOT)) ^ cut) - (pockets or CS()), 0, FLANGE_H + .2)
+    return s + ex(flange, 0, FLANGE_H)
 
 
 def knobs(room=0.0):
@@ -656,7 +659,9 @@ def check():
         face = sh.slice(TOP[p] - .1)
         ok(f"{p}: the roof is one flat face", sh.bounding_box()[5] == TOP[p] and (section(CHAMFER) - rr(*PADS[:2], 1).translate((0, PADS[2] * SIDE[p])) - grow(face, .2)).area() < .1, f"{face.area() / 100:.0f} cm2 on the plate, Z {TOP[p]:.1f}")
         ok(f"{p}: panel is inside its frame and below its top", BOND + PANEL[2] <= FRAME_H and (CS.square(PANEL[:2], True) - bay()).area() < 1e-3, f"{PANEL_GAP} round it, {FRAME_H - BOND - PANEL[2]:.2f} below the top")
-        ok(f"{p}: panel rests on its tape, not on the frame", BOND - FLANGE_H >= .2 and FLANGE_H + .2 < BOND, f"{BOND - FLANGE_H:.2f} over the flange")
+        big = CS.square([v + PANEL_TOL for v in PANEL[:2]], True)
+        ok(f"{p}: the largest panel the maker allows goes in with 0.15 all round, corners too", (grow(big, .15) - bay()).area() < 1e-3, f"{PANEL[0] + PANEL_TOL} x {PANEL[1] + PANEL_TOL}")
+        ok(f"{p}: panel rests on its tape, not on the frame", BOND - FLANGE_H >= .2, f"{BOND - FLANGE_H:.2f} over the flange")
         bond = (CS.square(PANEL[:2], True) ^ bay(FLANGE, .05)) - rr(*PADS[:2], 1).translate((0, PADS[2] * SIDE[p]))
         room = PANEL[1] / 2 - (FLANGE - PANEL_GAP) - PADS[2] - PADS[1] / 2
         ok(f"{p}: room for tape all round the wire slot", room >= 6, f"{room:.1f} mm at its narrowest, {bond.area() / 100:.0f} cm2 in all")
