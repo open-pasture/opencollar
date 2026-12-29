@@ -1,0 +1,17 @@
+wire,buzzer,motor,timeout_board,how_it_shows
+Whole cable,Stops at once,Stops at once,Keeps its state on battery,0x34 and 0x5A silent. Battery INA228 reads zero
+"1 red, battery +",Can still sound while the sun runs the tracker,Same,Keeps its state on battery,Battery INA228 reads zero. Firmware must stop all cues: not written
+"2 green, ground",UNKNOWN. Stray supply through other cores is possible,UNKNOWN,UNKNOWN,Bench test this one first
+"3 blue, thermistor 2",Works,Works,Works,Temperature record goes open
+"4 brown, far panel +",Works,Works,Works,Less solar current
+"5 grey, thermistor 1",Works,Works,Works,Charging stops
+"6 pink, cue power",Stops at once. Cannot start,Stops at once. Cannot start,Timer clears. Lock state is kept,0x34 and 0x5A silent. No fault on P0.05
+"7 white, SDA",A beep in progress ends at its own set length. No new one,An effect in progress plays out. No new one,Still cuts power by 9.6 s if pink stays on,0x34 and 0x5A silent
+"8 yellow, SCL",Same as white,Same as white,Same as white,0x34 and 0x5A silent
+Pink shorted to ground,Off,Off,No supply,P0.05 fault. The carrier limits it to about 260 mA
+Red tail to the timeout board,Stops at once and stays off,Same,Locked. Still locked when the wire is mended,0x34 and 0x5A silent
+Black tail to the timeout board,Works while the plug is in LIVE,Same,Loses its memory if the plug is parked,Nothing shows. Lock must be reset after replugging
+"Cue lead, power or ground",Off,Off,Works,0x34 and 0x5A silent
+Link from driver to buzzer,Off,Works,Works,Only 0x34 silent
+Motor lead,Works,Off,Works,0x5A still answers. Battery current shows no motor draw
+note,Never use a length of 0 for the buzzer or real-time mode for the motor: both run until told to stop,,,

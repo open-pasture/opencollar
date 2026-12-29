@@ -1,0 +1,23 @@
+part,change,unit_price_usd,reason
+SparkFun BOB-24474 buzzer,1,10.5,Swift cue. One owned. Cut its I2C pull-up jumper
+Adafruit 2305 DRV2605L,1,7.95,Swift cue
+Adafruit 1201 motor,1,1.95,Swift cue. 60 mA at 3 V
+Timeout board: bare PCB 46 x 15.7 mm with a step,1,not checked,Independent timeout and inhibit. Outline in collar.py. No layout yet
+LTC6994-1 timer TSOT-23-6 (U1),1,not checked,9.3 s limit
+SN74LVC1G74DCT latch SM8 (U2),1,not checked,Armed or locked
+TLV803S supervisor SOT-23-3 (U3),1,not checked,Locks at power-up and below 2.93 V
+TPS22918DBV load switch SOT-23-6 (U4),1,not checked,Cue power
+BSS138 SOT-23 (Q1 Q2 Q3),3,not checked,Pink sense and the two bus transistors
+BAT54 Schottky SOT-23 (D1),1,not checked,Joins timer and supervisor
+Resistors 0603,10,not checked,See cue-wiring.csv
+Capacitors 0603,6,not checked,See cue-wiring.csv
+JST SM04B-SRSS-TB socket,3,not checked,LIVE and PARK and CUE
+Side-push button 3.5 x 2.9 x 1.35 mm,1,not checked,Re-arm. Size assumed
+JST SHR-04V-S-B empty housing with red flag,1,not checked,Blank plug. No contacts in it
+Qwiic cable 50 mm,2,not checked,Timeout board to driver and driver to buzzer
+Foam ring 15.2 x 17.8 x 3 mm,1,not checked,Between the cup and the buzzer board
+ePTFE sticker 12 mm,1,not checked,Over the sound holes. Same as the vents
+Foam tape 1 mm,1,not checked,Timeout board to the stops and driver to buzzer
+Harness tails: red 30 AWG with 1 k and black 30 AWG,2,not checked,Feeds the lockout memory. Swift only
+Throat bar 2 x 4 3/4 x 1/2 in,replaces 4 1/2 in,not checked,32 g more. Keeps a large neck above 40 degrees with parts 5% heavy
+Numbered seal and CUES OFF label,1,not checked,Shows from outside that cues are unplugged

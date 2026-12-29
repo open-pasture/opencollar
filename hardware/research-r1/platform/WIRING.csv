@@ -1,0 +1,32 @@
+core,colour,awg,tracker_end,battery_end,carries
+1,red,26,Battery INA228 (0x40) clamp VIN+,2 A axial fuse under heat-shrink then charge guard then battery lead pin 1,Battery +
+2,green,26,JST-PH 8 plug pin 3 (J_HBUS),Battery lead pin 2 and far panel lead pin 3 and both thermistors and JST-SH 4 plug pin 1,Ground. The only ground core
+3,blue,26,Spliced to the microSD loom's thermistor wire: Kit pin 28 (P0.20),Thermistor 2,Pack temperature for the records
+4,brown,26,Anode of a 1N5819. Its cathode goes to solar INA228 (0x41) clamp VIN+,Far panel lead pin 1,Far panel +
+5,grey,26,JST-PH 8 plug pin 5,Thermistor 1,Pack temperature for the charger (TS)
+6,pink,26,JST-SH 4 plug pin 2 (CUE_R),JST-SH 4 plug pin 2,Switched 3.3 V. Swift only. Parked on the other four
+7,white,26,JST-PH 8 plug pin 1,JST-SH 4 plug pin 3,Cue bus SDA. Swift only. Parked on the other four
+8,yellow,26,JST-PH 8 plug pin 4,JST-SH 4 plug pin 4,Cue bus SCL. Swift only. Parked on the other four
+tail 60 mm,red,24,JST-PH 8 plug pin 8,Battery INA228 clamp VIN- (in the tracker pod),Battery + after the monitor
+tail 60 mm,red,28,JST-SH 3 plug pin 1 (J_SOL),Solar INA228 clamp VIN- (in the tracker pod),Both panels after the monitor
+tail 60 mm,black,28,JST-SH 3 plug pin 2 (J_SOL),Near panel lead pin 3 (in the tracker pod),Near panel ground
+tail 60 mm,red,28,Anode of a second 1N5819. Its cathode goes to solar INA228 clamp VIN+,Near panel lead pin 1 (in the tracker pod),Near panel +
+microSD 1,red,30,Kit pin 40 (3.3 V) on its top pads,Card board 3V with 100 nF and 10 uF to GND and 10 k 1% to P0.20,Card power
+microSD 2,black,30,Kit pin 39 (GND),Card board GND,Ground
+microSD 3,,30,Kit pin 24 (P0.16),Card board CLK,SCK
+microSD 4,,30,Kit pin 25 (P0.17),Card board DI,Data to the card
+microSD 5,,30,Kit pin 26 (P0.18),Card board DO,Data from the card
+microSD 6,,30,Kit pin 27 (P0.19),Card board CS,Chip select
+microSD 7,,30,Kit pin 28 (P0.20 = AIN7),10 k at the card board and blue core 3,Thermistor 2 reading
+Qwiic 1,50 mm,,IMU board's free socket,Battery INA228 near socket,Main bus and 3.3 V
+Qwiic 2,50 mm,,Battery INA228 far socket,Solar INA228 left socket,Main bus and 3.3 V
+Qwiic 3,50 mm,,Solar INA228 right socket,SHT40 right socket,Main bus and 3.3 V
+coax,1.13 mm x 100 mm,,Kit GPS socket (U.FL),GNSS patch's own 44 mm lead,Kit GNSS
+note,,,,Battery lead: JST-PH 2 wire-side socket that takes the pack's own plug. Check + and - against the pack before ordering,
+note,,,,Panel leads: JST-PH 3 wire-side socket with pin 2 empty. The panels carry the matching plug,
+note,,,JST-PH 8 pins 2 and 6 and 7 and J_SOL pin 3 and CUE_R pins 1 and 3 and 4 stay empty,,
+note,,,Solder jumpers: close VBUS on both INA228 boards and A0 on the solar one,,
+note,,,The Kit's own USB charger must not run while J2 is connected to the carrier: unplug J2 before plugging in USB until this is tested,,
+note,,,Cable: igus CF98.PLUS.01.08 as 15A chose on 2026-12-23. Its eight cores have exactly these colours. 160 mm of jacket then 110 mm of loose cores at the tracker end and 90 mm at the battery end,,
+note,,,JST-SH contacts take 28 to 32 AWG only. Splice each SH plug on with its own 28 AWG lead and cover the joint with heat-shrink,,
+note,,,Fuse: Littelfuse 0251002.MXL. 2 A and 2.8 x 7.1 mm. The rating is a proposal,,

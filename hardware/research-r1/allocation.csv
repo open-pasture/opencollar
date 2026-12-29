@@ -1,0 +1,46 @@
+component,proposed_location,unit,R1-01 Falcon,R1-02 Wren,R1-03 Kestrel,R1-04 Osprey,R1-05 Swift,farm_kit,workshop,total_units,notes
+Makerdiary nRF9151 Connect Kit,Pod A,kit,1,1,1,1,1,0,0,5,"Includes LTE flex and GNSS patch with U.FL leads. Confirm A1 revision, headers and stock. One earlier kit may differ."
+Hologram Hyper nano-SIM (4FF),Pod A,card,1,1,1,1,1,0,0,5,Confirm coverage at the farm. One earlier SIM needs account and activation checks. Service is separate.
+Adafruit 4502 ISM330DHCX,Pod A,board,1,1,1,1,1,0,1,6,Six-axis IMU on every collar. Rigid mount with identical axis alignment. One prior order.
+Adafruit 4885 SHT40,Pod A,board,1,1,1,1,1,0,0,5,Monitor humidity and temperature inside A. Keep clear of heat sources and coating.
+Adafruit 4682 microSD SPI,Pod A,board,1,1,1,1,1,0,1,6,3.3 V only. Use short SPI runs and mechanical card retention. Test logging through supply dips.
+SanDisk High Endurance SDSQQNR-032G-GN6IA,Pod A,32 GB card,1,1,1,1,1,5,0,10,"Label each card to the collar. Verify lot, write endurance, cold restart and usable capacity."
+Adafruit 5580 MAX17048,Pod B,board,1,1,1,1,1,0,0,5,Single-cell state-of-charge estimate. Check indicated charge against measured pack energy.
+Adafruit 5832 INA228,B and Osprey A,board,2,2,2,3,2,0,1,12,Two monitors per collar for battery and solar. Osprey adds a third on the switched GNSS supply. Assign distinct bus addresses and check shunt drop.
+"Voltaic P124, 6 V ETFE",A and B,panel,2,2,2,2,2,0,0,10,One per upper cap. Solder pads need leads and strain relief. Two previously bought. Use the 10-panel tier when eligible.
+"Adafruit 353, protected 1S 6600 mAh",Pod B,pack,1,1,1,1,1,0,0,5,"Listed out of stock. Prior order of one. Check 69 × 54 × 18 mm envelope, leads, protection and thermal contact before substitution."
+Adafruit 4755 BQ24074,Pod B,board,1,1,1,1,1,0,0,5,One solar charger per collar. Prior order of one. Pack suitability and charge inhibition remain unresolved.
+"Adafruit 372, 10 kΩ NTC",Pod B,probe,2,2,2,2,2,0,2,12,One for charger sensing and one for temperature records. Separate readout circuit. One prior order.
+Pololu 4012 U3V40F5,Pod B,board,1,1,1,1,1,0,0,5,"Proposed 5 V rail for controller. Validate load transients, efficiency and service-power isolation."
+Pololu 2830 D24V10F3,Pod A,board,1,1,1,1,1,0,0,5,Candidate 3.3 V peripheral rail from 5 V. Confirm controller I/O at 3.3 V and avoid backfeeding.
+Independent charge guard and power isolation,Pod B,set,1,1,1,1,1,0,0,5,"Allowance for temperature guard, interlock, protection and support parts. No qualified circuit yet. Excludes design and test labor."
+SparkFun PRT-17259 flexible Qwiic 100 mm,A and B,lead,5,5,5,5,5,0,3,28,"Five I²C modules from carrier header. Check pull-ups, bus capacitance and cable lengths on the first build."
+Module carrier and keyed headers,Pod A,set,1,1,1,1,1,0,0,5,"Prototype material allowance for sockets, I²C header, SPI leads, bypass parts and mount. Routing and design work excluded."
+Sealed A–B harness and panel leads,A to B,set,1,1,1,1,1,0,0,5,"One sealed crossing carries power, panel output and data. Include panel isolation, two tails, strain relief and keyed connectors. Verify pinout and polarity."
+Internal mounts and insulation,A and B,set,1,1,1,1,1,0,0,5,"Electronics tray, pack cradle, retainers, pads, insulators and fasteners. Check assembly access before duplicating."
+Sealing and panel attachment,All pods,set,1,1,1,1,1,0,0,5,"Budget three perimeter seals, fastener seals, wire seals and panel adhesive. Bench cord alone does not qualify a water seal."
+PETG for Dimple 09D bench housings,Shells,g,612,612,612,612,612,0,600,3660,612 g per set rounds up the 611.36 g estimate with supports. Reserve covers fit coupons and some reprints. Field material remains open.
+Adafruit 4255 M3 × 4 brass insert,All pods,insert,24,24,24,24,24,0,12,132,"Eight per body, 50 per bag. Listed out of stock. Check the remainder of the prior 50-pack and test on scrap."
+M3 × 6 stainless button screw,All pods,screw,12,12,12,12,12,6,0,66,Four per lid. Confirm head fits 6.6 mm diameter by 2 mm recess. Check stock assortment by size.
+M3 × 10 or M3 × 12 stainless button screw,All pods,screw,12,12,12,12,12,6,0,66,Price assumes one length. Select after measuring compressed web and thread depth. Buy separate lengths if stacks differ.
+Heritage 48 in blue cow neck strap,Strap,strap,1,1,1,1,1,2,0,7,"Prior paid price. Check earlier strap. 44.45 mm web is a fit reference. Confirm adjustment, comfort and closure before field selection."
+Release and closure prototype,Strap,set,1,1,1,1,1,2,0,7,Incremental allowance for a validated release design. Strap hardware alone has no verified release rating.
+C cassette inert shims and retention,Pod C,set,1,1,1,1,1,0,0,5,Bench only. One set has up to eight smooth 104 × 44 × 1.4 mm shims and two ties. Final ballast depends on measured balance.
+Weather-resistant identification,Collar ID,set,1,1,1,1,1,0,1,6,Visible number plus matching internal ID and card label. Do not introduce snag points.
+Nordic NRF-PPK2 Power Profiler Kit II,Workshop,kit,0,0,0,0,0,0,1,1,One shared instrument for current profiles. Verify range and use suitable additional instrumentation for peaks and charging tests.
+Adafruit 939 USB microSD reader,Farm kit,reader,0,0,0,0,0,1,0,1,Shared card offload and verification. Skip if a compatible reader is available.
+USB-C service data cable,Farm kit,cable,0,0,0,0,0,2,0,2,Pack two verified data cables. Confirm service power isolation and compatibility with the kit.
+Measurement and fixture materials,Workshop,lot,0,0,0,0,0,0,1,1,"Calipers, scale, strap coupons, test leads and fixture consumables. Existing tools may cover part of this lot."
+SparkFun BOB-24474 Qwiic buzzer,Cue circuit,board,0,0,0,0,1,0,0,1,Swift only. Check the earlier board revision. Keep the cue power path physically open for tracking trials.
+Adafruit 2305 DRV2605L,Cue circuit,board,0,0,0,0,1,0,0,1,Swift only. Bench-test driver settings and interference with motion sensing.
+Adafruit 1201 vibrating mini motor,Cue circuit,motor,0,0,0,0,1,0,0,1,"Swift only. Check the ERM motor rating, attachment and retention on the bench."
+"Qwiic and motor leads, restraint",Cue circuit,set,0,0,0,0,1,0,0,1,"Two extra I²C leads, motor termination and restraint. Confirm clearances and secure the disconnected leads."
+Independent output timeout and inhibit,Cue circuit,set,0,0,0,0,1,0,0,1,Allowance only. Hardware and persistent shutoff verification needed before cue trials. No stimulation hardware.
+SparkFun GPS-18037 MAX-M10S breakout,Pod A,board,0,0,0,1,0,0,0,1,SMA version from the September cart. Confirm the ordered board and connector before applying credit. Keep the long bench antenna in the workshop.
+Compact GNSS antenna and short SMA lead,Pod A,set,0,0,0,1,0,0,0,1,"Osprey only. Match the receiver bias, cable and connector. Verify antenna separation and fit. No field part selected."
+"GNSS load switch, harness and retention",Pod A,set,0,0,0,1,0,0,0,1,Osprey only. Include a separately switched supply and local data leads for the receiver and third INA228. Check for backfeed.
+Field tool kit,Farm kit,kit,0,0,0,0,0,1,0,1,Match drivers to the final fasteners. Include a strap gauge and labeled pouch. Limit field work to the agreed service procedure.
+Replacement seals and mounting hardware,Farm kit,kit,0,0,0,0,0,1,0,1,Pack one set of replacement seals and retainers. Add the separately counted spare M3 screws. Verify lengths before packing.
+Collar identification card,Farm kit,card,0,0,0,0,0,5,0,5,"One per named collar. Match the enclosure, SIM record, storage card and firmware profile. Pack in the farm folder."
+Observation and recovery guide,Farm kit,copy,0,0,0,0,0,1,0,1,"Include contact, removal and return instructions plus an observation log for time, collar ID, cow ID and observed behavior."
+Return packaging for five collars,Farm kit,set,0,0,0,0,0,1,0,1,"Include separators, labels and card envelopes. Confirm the return method with the carrier. Postage is excluded."

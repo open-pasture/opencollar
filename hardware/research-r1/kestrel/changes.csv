@@ -1,0 +1,5 @@
+part,change_in_quantity,unit_price_usd,reason
+Any printed or bought part,0,,Kestrel is Falcon's collar. Every STL is the platform's own
+Kapton tape 1/2 in,"2 discs, 5 mm round, under each IMU standoff and 2 under the screw heads",,Already on the tool list. Keeps metal off the carrier's tracks at H5 and H6 (platform fault 1). Needed on all five collars unless the carrier is changed
+Low-strength threadlocker for M2 (Loctite 222 or the same),"4 drops, one bottle for the fleet",,"The four IMU screws are metal in metal with nothing to lock them. Apply before the boards go in the pod and keep it off the PETG"
+Paint pen,1 for the fleet,,One line across strap and both saddles shows afterwards if a pod moved

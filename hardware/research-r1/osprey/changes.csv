@@ -1,0 +1,16 @@
+part,change in quantity,unit price USD,reason
+TrackerShell.stl (osprey/stl),1 instead of the common one,,Two antenna slots in one nose. The only printed part that differs. 49.9 g and 1 h 55 min sliced
+Quectel YFGA025E3DM passive GNSS antenna with 100 mm lead,+2,5.94,One for each receiver so that the pair is identical. DigiKey price and stock seen in a search on 2026-12-23: check
+1575R-A patch that comes with the Kit,-1 (keep as a spare),,Replaced by the Quectel. Its size is a guess and its lead is too short
+U.FL extension 100 mm,-1,,The new antenna's own lead reaches
+SparkFun GPS-18037 MAX-M10S breakout,+1 (on hand),45.95,Second receiver. SparkFun list price
+SMA plug to U.FL jack adapter such as RF Solutions ADP-UFLM-SMAM,+1,,From the MAX-M10S's jack to the antenna's lead. No maker's drawing found: measure it
+Adafruit 5832 INA228,+1,,Third monitor at 0x45. Leave its terminal block off. Already in the owner's 12
+Qwiic cable 100 mm (Adafruit 4210),+1 (2 on hand),0.95,CUE_R to the third INA228
+2.54 mm male pin strip,+8 pins with pin 2 pulled out,,MAX-M10S 8-pin row. Its 4-pin row stays empty
+30 AWG silicone wire,+5 pieces of 15 to 20 mm,,INA228 pin row to the MAX-M10S
+1 mm double-sided foam tape and polyimide tape,+1 piece 20 x 25 mm,,Holds and insulates the INA228 under the MAX-M10S
+M3 male-female standoff 11 mm (Harwin R30-3001102),+2,,Hold the MAX-M10S and the carrier. Cut the stud to 5 mm
+M3 x 5 screw,0,,The two that go under the empty GNSS place on Falcon hold the MAX-M10S down on its standoffs
+Load switch,0,,Uses U3 (TPS2553) on the carrier. Nothing to buy
+Throat bar 2 x 4 3/4 x 1/2 in,1 instead of 4 1/2 in,,32 g more. Same holes and same printed clamp. Needed on a large neck

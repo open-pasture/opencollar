@@ -1,0 +1,7 @@
+part,change_in_quantity,unit_price_usd,reason
+Printed parts and every line of the allocation column,0,,Same as Falcon. verify.py writes the same fit.csv and balance.csv
+Green light on the IMU and SHT40 and both INA228 boards,-4 (cut the trace from its 10 k resistor),0,Saves 12.4 mAh a day by calculation. No jumper on these boards does it
+Carrier resistor R17 (10 k on EXT_READY),-1 (left unfitted),0,Saves 7.8 mAh a day by calculation. Firmware uses the pin's own pull-up while the cue bus is on
+Kit interface MCU firmware,v3.0.0 in place of v2.0.0,0,Stops a 2.3 mA drain after USB is unplugged. Needed on all five
+INA228 mode,firmware,0,Shut down except while GNSS or LTE runs. Saves about 30 mAh a day
+PROPOSED not made: card board's 3.3 V wire,moved from Kit pin 40 to CUE_L pin 2,not priced,Needs half a JST-SH 4-pin lead. Saves another 10.9 mAh a day. Not for Swift

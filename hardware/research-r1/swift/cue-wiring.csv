@@ -1,0 +1,21 @@
+net,from,to,value_or_note
+PINK,LIVE pin 2 (harness pink),U4 VIN,1 uF to GND. On only while P0.07 is high
+GND,LIVE pin 1 (harness green) and black tail,All GND and CUE pin 1,Black tail is spliced to green so the lock keeps its memory with the plug parked
+HSDA,LIVE pin 3 (harness white),Q2 drain,
+HSCL,LIVE pin 4 (harness yellow),Q3 drain,
+CUE3V3,U4 VOUT,CUE pin 2 and Q2 gate and Q3 gate,1 uF to GND. U4 QOD tied to VOUT drains it when off. 1 nF on CT
+CSDA,Q2 source,CUE pin 3,Pull-up is the 10 k on the driver board
+CSCL,Q3 source,CUE pin 4,Pull-up is the 10 k on the driver board
+PARK,PARK pins 1 to 4,Nothing,Must have no copper to any net
+VMEM,Red tail through 1 k,U1 V+ and U2 VCC and U3 VDD,1 uF and 100 nF. Resistor sits at the splice on red on the cable side of the charge guard and fuse
+PINK_SENSE,PINK through 100 k,Q1 gate,1 M to GND
+SENSE_N,Q1 drain,U1 IN,1 M to VMEM. Low while pink is on
+SET,U1 SET,GND,221 k 1%. Delay = 2^21 x R / 50 k x 1 us = 9.3 s
+DIV,U1 DIV,Divider from VMEM to GND,2 resistors. Pick longest range and POL = 1 (falling edge delayed) from the data sheet. NOT CONFIRMED
+LOCK_N,U1 OUT through D1 (cathode at OUT) and U3 RESET,U2 CLR,100 k to VMEM. Low means lock. It wins over the button
+ARM_N,Button through 100 nF,U2 PRE,100 k to VMEM. Button side has 1 M to VMEM and the button to GND. One 10 ms pulse per press
+ARMED,U2 Q,U4 ON,100 k to GND. U2 D and CLK to GND
+CUE lead,CUE socket,Driver board right socket,Qwiic 50 mm
+Cue link,Driver board left socket,Buzzer board,Qwiic 50 mm
+Motor,Driver board + and - pads,Motor leads,2 solder joints
+Carrier,CUE_L (J11),Empty and covered,It is NOT behind the timeout
