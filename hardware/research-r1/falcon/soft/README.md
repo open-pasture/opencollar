@@ -1,6 +1,6 @@
 # Falcon with soft parts
 
-**Falcon's current design, chosen by Cody on December 29, 2026.** It replaces the platform's lids with bars, its bridge, saddles and neoprene. It exists on the computer only: nothing here has been printed, fitted, powered or tested. **Keep it off animals.** It has no breakaway.
+**Falcon's current design, chosen by Cody on December 29, 2026.** It replaces the platform's lids with bars, its bridge, saddles and neoprene. Only the three ASA fit pieces have been printed, on December 29: Cody reports that they fit well and the real antenna goes in. Nothing else here has been printed, powered or tested. **Keep it off animals.** It has no breakaway.
 
 ![The whole collar](images/collar-3q.jpg)
 
@@ -49,7 +49,7 @@ Use 0.2 mm layers. Print each file as supplied.
 12% is a starting guess. The softness squares decide it.
 
 **Print these first:**
-1. [SealCornerBase](stl/coupons/SealCornerBase.stl), [SealCornerShell](stl/coupons/SealCornerShell.stl) and [NoseSlot](stl/coupons/NoseSlot.stl) in ASA: 18 g and 54 min. Check the seal, the nut and the real antenna. Measure the shrinkage.
+1. [SealCornerBase](stl/coupons/SealCornerBase.stl), [SealCornerShell](stl/coupons/SealCornerShell.stl) and [NoseSlot](stl/coupons/NoseSlot.stl) in ASA: 18 g and 54 min. Check the seal, the nut and the real antenna. Measure the shrinkage. **Printed December 29. They fit; the shrinkage was not reported.**
 2. The [three squares](stl/tests/) in TPU: 11 g and 1 h 2 min. One, two and three notches mean 8, 14 and 22% gyroid. The slicer needs that set for each square.
 
 Then follow the [test plan](TEST-PLAN.md).
@@ -58,7 +58,7 @@ Then follow the [test plan](TEST-PLAN.md).
 
 - **Bridge strength:** about 40 kg per pod end, a rough estimate from an assumed 10 MPa. It needs a pull test.
 - **ASA in the cold:** we found no impact figure.
-- **Antenna:** 8.5 mm thick, measured by Cody. Its length and width are still assumed to be 28 x 28 mm.
+- **Antenna:** 8.5 mm thick, measured by Cody, and it fits the printed slot. Its length and width were not measured; the drawing assumes 28 x 28 mm.
 - **Wire length:** one length does not suit all three necks. Two do.
 - **Battery:** no cell is chosen by part number, and its protection, plug and polarity are not checked.
 - **GPS** through the thicker nose and its cap is not tested.
