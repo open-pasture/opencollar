@@ -1,18 +1,32 @@
-# opencollar (alpha)
+# OpenCollar
 
-Open hardware virtual-fence collar. Off-the-shelf parts, open protocol, works with any software that speaks it.
+Open hardware virtual-fence collar. Off-the-shelf parts, open protocol, works with any software that speaks it. Started by [openpasture](https://openpasture.dev/opencollar).
 
-## Build with us
+**It's a prototype.** No working collar has been built, so please don't put one on an animal.
 
-We've started printing the first opencollar (alpha) housing. The goal is a cattle collar you can build with a home printer and off-the-shelf parts. Today's build is an **unpowered mechanical prototype**. You can check the fit before buying a single electronic component.
+## What we're building now
 
-[![Three Dimple 09D pods with two solar caps and a ballast cap, CAD render](hardware/alpha/images/family.jpg)](hardware/alpha/README.md)
+Five research collars, to track cattle inside a farm's existing fence. They only track: no sound, vibration or shock. [Read the plan](https://openpasture.dev/collar/first-deployment).
 
-**[Start with the two-piece fit test](hardware/alpha/README.md)** · [Illustrated build guide](hardware/alpha/BUILD.md) · [Parts list](hardware/alpha/BOM.csv) · [Report a build](https://github.com/open-pasture/opencollar/issues/new?template=alpha-build.md)
+<a href="hardware/research-r1/FLEET.md"><img src="hardware/research-r1/falcon/images/collar.jpg" width="360" alt="CAD render of Falcon, a research collar with two pods on a strap"></a>
 
-Help us find the first thing that doesn't fit. Share your printer, material, measurements and a photo of the joint. Keep tests on the bench. Animal use and field deployment are still open engineering work.
+As of December 31, 2026:
+
+- **Falcon's case is printed in ASA,** and so are Wren's pods. Three small test pieces fit. No case is assembled yet.
+- **The carrier board** hasn't been ordered or tested.
+- **Before one goes on a cow,** the case still needs soak, drop and freeze tests, and the strap needs a way to release if it snags.
+
+**[The five collars](hardware/research-r1/FLEET.md)** · [Falcon's newest case](https://github.com/open-pasture/opencollar/tree/f5c047c3efe2695566ac8dfa3679a111f5d0dca4/hardware/research-r1/falcon/soft) · [Parts list with prices](https://openpasture.dev/collar/build) · [Build guide for the earlier case](hardware/pannier15/README.md)
+
+## Help us test it
+
+Print one corner of Falcon's case and tell us if it closes. It takes under 18 g of ASA and about an hour. [Get the files](https://github.com/open-pasture/opencollar/tree/f5c047c3efe2695566ac8dfa3679a111f5d0dca4/hardware/research-r1/falcon/soft#print), then [report how it went](https://github.com/open-pasture/opencollar/issues/new?template=alpha-build.md).
+
+Tell us your printer, material and measurements, with a photo of the joint. There are [bigger jobs too](https://openpasture.dev/involved), like getting a collar online over cellular.
 
 ## Other experiments
+
+**[OpenCollar alpha](hardware/alpha/README.md)** is an earlier case, a mechanical prototype with no electronics. It has an [illustrated build guide](hardware/alpha/BUILD.md).
 
 [open-pasture/opencollar](https://github.com/open-pasture/opencollar) is the source repository. Use `main` for merged work and [open pull requests](https://github.com/open-pasture/opencollar/pulls) for proposed changes.
 
@@ -34,7 +48,9 @@ Run `python3 -I hardware/raptor1/verify.py` from the repository root to check th
 | [`docs/starling/`](docs/starling/) | Starling collar docs (same) |
 | [`docs/assembly/`](docs/assembly/) | Assembly pointers |
 | [`docs/firmware/`](docs/firmware/) | Pilot firmware spec and Rook gap list |
-| [opencollar (alpha)](hardware/alpha/) | Current printable build, Dimple 09D CAD, parts and fit checks |
+| [`hardware/research-r1/`](hardware/research-r1/) | The five research collars: shared platform, each collar's fit, parts and wiring |
+| [`hardware/pannier15/`](hardware/pannier15/) | The two-pod case the research collars started from |
+| [OpenCollar alpha](hardware/alpha/) | An earlier printable case, Dimple 09D CAD, parts and fit checks |
 | [Raptor 1](hardware/raptor1/) | Bench card, batch estimates, fit template, synthetic data and offline checks |
 | [`hardware/common/`](hardware/common/) | Shared CAD (`dims`, strap/clamp/insert), shared STLs |
 | [`hardware/rook/`](hardware/rook/) | Rook Node V1 CAD, STLs, print profiles, fit audit |

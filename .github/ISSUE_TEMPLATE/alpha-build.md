@@ -1,7 +1,7 @@
 ---
-name: opencollar (alpha) build report
+name: Print or build report
 about: Share a fit check, a failed print or a reproducible improvement
-title: "[opencollar (alpha)] "
+title: "[print] "
 ---
 
 ## What did you try?
